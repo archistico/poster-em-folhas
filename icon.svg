@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Pôster em folhas</title>
+  <defs>
+    <clipPath id="folha"><rect x="252" y="190" width="520" height="644" rx="24"/></clipPath>
+  </defs>
+  <rect width="1024" height="1024" rx="225" fill="#c2410c"/>
+  <g fill="none" stroke="#faf9f5" stroke-width="28" stroke-linecap="round">
+    <path d="M150 242V150h92"/>
+    <path d="M782 150h92v92"/>
+    <path d="M874 782v92h-92"/>
+    <path d="M242 874h-92v-92"/>
+  </g>
+  <rect x="252" y="190" width="520" height="644" rx="24" fill="#fffdf9"/>
+  <g clip-path="url(#folha)">
+    <circle cx="680" cy="325" r="55" fill="#e8a55a"/>
+    <polygon points="252,834 470,560 650,834" fill="#211d18"/>
+    <polygon points="520,834 670,660 772,834" fill="#2f6f6a"/>
+    <g stroke="#c2410c" stroke-width="17" stroke-dasharray="36 28">
+      <line x1="425" y1="205" x2="425" y2="820"/>
+      <line x1="599" y1="205" x2="599" y2="820"/>
+      <line x1="267" y1="512" x2="757" y2="512"/>
+    </g>
+  </g>
+</svg>

@@ -1,9 +1,9 @@
 // Service worker: guarda o app no cache para funcionar offline.
 // Ao alterar qualquer arquivo, aumente o número da versão abaixo.
-const CACHE = 'poster-v27';
+const CACHE = 'poster-v28';
 // O leitor de PDF entra no pacote inicial: quem instala o app sem nunca ter
 // aberto um PDF precisa conseguir abrir o primeiro já offline.
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon.svg',
   './vendor/pdfjs/pdf.min.mjs', './vendor/pdfjs/pdf.worker.min.mjs'];
 
 self.addEventListener('install', e => {

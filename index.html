@@ -15,7 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pôster em folhas","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"pt-BR","license":"https://www.gnu.org/licenses/agpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#eceef1;--card:#fff;--tx:#16181d;--mu:#667080;--bd:#dde1e7;--ac:#c2410c;--on:#fff;--warn:#c2410c;--grid:#16181d0d;--table:#e3e6eb;
@@ -123,46 +124,128 @@ dialog[open]{animation:pop .15s ease}@keyframes pop{from{opacity:0;transform:sca
 .seg button{border:0;background:var(--bg);color:var(--mu);font:inherit;font-size:12.5px;padding:4px 10px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ac);color:var(--on);font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Identidade visual: referência quente tipo papel =====
+   Direção: mesa de trabalho de papelaria precisa. Papel creme, tinta quente, terracota do próprio
+   projeto (#c2410c, contraste 5,18:1 com branco) e marcas de corte como linguagem visual.
+   Fontes só do sistema (Georgia + sans do aparelho): zero download, offline preservado. */
+:root{--bg:#faf9f5;--card:#fffdf9;--tx:#1c1a17;--mu:#655f55;--bd:#e3dacb;--grid:#faf9f514;--table:#211d18;
+--serif:Georgia,"Times New Roman",serif;--shadow:0 1px 2px #3d2c1a12,0 16px 40px -24px #3d2c1a45}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171512;--card:#201d19;--tx:#f3efe7;--mu:#b3aa9c;--bd:#38322a;--grid:#faf9f50f;--table:#100e0c;--warn:#fb923c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171512;--card:#201d19;--tx:#f3efe7;--mu:#b3aa9c;--bd:#38322a;--grid:#faf9f50f;--table:#100e0c;--warn:#fb923c;color-scheme:dark}
+body{font-size:15.5px}
+main{max-width:1120px;padding:26px 22px 64px}
+.skip{position:absolute;left:16px;top:-60px;z-index:20;background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;transition:top .15s}
+.skip:focus-visible{top:12px}
+
+.top{align-items:flex-start;gap:16px;margin-bottom:30px}
+.logo{width:52px;height:52px;border-radius:14px;box-shadow:var(--shadow)}
+h1{font-family:var(--serif);font-size:37px;font-weight:400;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.s{margin-top:6px;font-size:16px;max-width:34em;text-wrap:pretty}
+.tools{gap:9px;padding-top:4px}
+.theme{width:44px;height:44px;border-radius:999px;background:var(--card);box-shadow:0 1px 2px #3d2c1a10}
+.theme.pill{border-radius:999px}
+.g{grid-template-columns:348px 1fr;gap:22px}
+.panel{border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.grp+.grp{margin-top:24px;padding-top:22px}
+.gt{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:14px}
+label{font-size:13.5px;font-weight:550;color:var(--tx);margin:14px 0 6px}
+select,input[type=number]{height:44px;border-radius:8px;background:var(--bg);font-variant-numeric:tabular-nums}
+select:focus-visible,input:focus-visible,button:focus-visible,#drop:focus-visible,summary:focus-visible,a:focus-visible{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 30%,transparent)}
+summary{border-radius:6px}
+button,a,summary,.k{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#drop{position:relative;border:1.5px dashed color-mix(in srgb,var(--ac) 55%,var(--bd));border-radius:14px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--ac) 4%,var(--card)))}
+#drop::before,#drop::after{content:"";position:absolute;width:18px;height:18px;border-color:var(--ac);border-style:solid;opacity:.85}
+#drop::before{left:10px;top:10px;border-width:2px 0 0 2px;border-top-left-radius:4px}
+#drop::after{right:10px;bottom:10px;border-width:0 2px 2px 0;border-bottom-right-radius:4px}
+#drop strong{font-size:16.5px;letter-spacing:-.01em}
+.vazio .g{max-width:700px;margin-top:4vh}
+.vazio #drop{padding:84px 28px;border-radius:18px;box-shadow:var(--shadow)}
+.vazio #drop svg{width:54px;height:54px}
+.vazio #drop strong{font-family:var(--serif);font-size:27px;font-weight:400;letter-spacing:-.015em}
+.vazio .note{font-size:14px;margin-top:18px}
+#go{height:50px;border-radius:10px;font-size:15.5px;letter-spacing:.005em;box-shadow:0 10px 22px -12px color-mix(in srgb,var(--ac) 75%,transparent)}
+.trash{width:50px;height:50px;border-radius:10px}
+.stage{border-radius:16px;box-shadow:var(--shadow)}
+.table{min-height:500px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.ph{color:#d8d0c2}
+.ph svg{width:150px;margin-bottom:18px}
+.ph svg g{fill:#2a251f;stroke:#8f8574}
+.bar{padding:10px 18px;min-height:58px}
+#info{font-variant-numeric:tabular-nums}
+.mini{height:40px;padding:0 15px;border-radius:8px}
+.seg{border-radius:8px}
+.seg button{padding:8px 13px;min-height:36px}
+.k{min-height:32px}
+article{max-width:700px;margin-top:72px}
+article h2{font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:-.015em;margin:40px 0 10px;text-wrap:balance}
+article p,article li{font-size:15.5px}
+dialog{border-radius:16px;overscroll-behavior:contain}
+.dlg-in h2{font-family:var(--serif);font-weight:400;font-size:22px}
+.vh-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vazio .panel{box-shadow:none}
+.top>div{min-width:0}
+@media(max-width:560px){.top{gap:11px}.logo{width:44px;height:44px}.theme{width:40px;height:40px}.tools{gap:6px}.s{font-size:14.5px}.top{flex-wrap:wrap}.tools{flex-basis:100%;justify-content:flex-end;margin-left:0;padding-top:0}}
+@media(max-width:820px){.g{grid-template-columns:1fr}h1{font-size:29px}.table{min-height:320px}.vazio #drop{padding:60px 20px}.vazio #drop strong{font-size:23px}main{padding:20px 16px 52px}}
+
+
+.logo{width:56px;height:56px}
+h1{font-size:32px}
+.s{margin-top:3px;font-size:15px}
+.top{align-items:center}
+@media(max-width:560px){.logo{width:52px;height:52px}h1{font-size:27px}.s{font-size:14px}.top{align-items:flex-start}.top>div:not(.tools){flex:1 1 0;min-width:0}.top>.tools{flex:0 0 100%}}
+
+.gear{display:none}
+.tool-lbl{display:none}
+@media(max-width:560px){
+.gear{display:grid;place-items:center;margin-left:auto;flex:none}
+.top>.tools{display:none}
+.top>.tools.open{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 14px;flex:0 0 100%;margin-left:0;padding:14px 16px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--shadow)}
+.tool-lbl{display:block;font-size:14.5px;font-weight:550}
+.tools .theme{justify-self:end}
+.tools .pop{top:calc(100% + 8px)}
+}
 </style>
 </head>
 <body class="vazio">
-<main>
-<header class="top"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="var(--ac)"/><g fill="var(--on)"><rect x="9" y="10" width="8.5" height="11" rx="1.5"/><rect x="18.7" y="10" width="8.5" height="11" rx="1.5"/><rect x="28.4" y="10" width="8.5" height="11" rx="1.5"/><rect x="9" y="23" width="8.5" height="11" rx="1.5"/><rect x="18.7" y="23" width="8.5" height="11" rx="1.5"/><rect x="28.4" y="23" width="8.5" height="11" rx="1.5"/></g></svg><div><h1 data-i18n="h1">Pôster em folhas</h1><p class="s" data-i18n="subtitle">Divida uma imagem ou PDF em folhas e imprima em tamanho gigante.</p></div><div class="tools"><button id="instalar" class="theme pill" type="button" hidden title="Instalar como app" aria-label="Instalar como app" data-i18n-title="installTitle" data-i18n-aria="installTitle"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg><span class="lbl" data-i18n="installLbl">Instalar app</span></button><button id="idioma" class="theme pill" type="button" title="Mudar para inglês" aria-label="Mudar para inglês">EN</button><button id="corbtn" class="theme" type="button" aria-label="Cor de destaque" title="Cor de destaque" aria-expanded="false" data-i18n-title="corBtn" data-i18n-aria="corBtn"><span class="dot"></span></button><button id="tema" class="theme" type="button" aria-label="Alternar entre tema claro e escuro" data-i18n-aria="temaAria"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button><div id="paleta" class="pop" hidden><p data-i18n="paletaTitle">Cor de destaque</p><div class="sws" id="sws"></div><div class="cl"><p data-i18n="customTitle">Personalizadas</p><button id="limparcor" class="link" type="button" style="margin:0" hidden data-i18n="limpar">Limpar</button></div><div class="sws" id="cus"></div><div class="hexrow"><span id="hexsw" class="hexdot"></span><input id="hex" type="text" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#RRGGBB" aria-label="Código da cor, por exemplo #E53935" data-i18n-aria="hexAria"><button id="conta" class="mini" type="button" title="Capturar cor da tela" aria-label="Capturar cor da tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5l3 3M4 20l1-4 8.5-8.5 3 3L8 19l-4 1zM15.5 5.5l1-1a2.1 2.1 0 013 3l-1 1"/></svg></button></div>
-<p id="hexerr" class="hint" style="margin:6px 0 0" hidden data-i18n="hexErr">Use um código como #E53935.</p><input id="cor" class="vh" type="color" value="#c2410c" tabindex="-1" aria-hidden="true"></div></div></header>
+<a class="skip" href="#conteudo" data-i18n="skipTool">Pular para a ferramenta</a>
+<main id="conteudo">
+<header class="top"><svg class="logo" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="225" fill="#c2410c"/><g fill="none" stroke="#faf9f5" stroke-width="34" stroke-linecap="round"><path d="M150 242V150h92"/><path d="M782 150h92v92"/><path d="M874 782v92h-92"/><path d="M242 874h-92v-92"/></g><rect x="252" y="190" width="520" height="644" rx="24" fill="#fffdf9"/><circle cx="680" cy="325" r="55" fill="#e8a55a"/><polygon points="252,834 470,560 650,834" fill="#211d18"/><polygon points="520,834 670,660 772,834" fill="#2f6f6a"/><g stroke="#c2410c" stroke-width="20" stroke-dasharray="36 28"><line x1="425" y1="205" x2="425" y2="820"/><line x1="599" y1="205" x2="599" y2="820"/><line x1="267" y1="512" x2="757" y2="512"/></g></svg><div><h1 data-i18n="h1">Pôster em folhas</h1><p class="s" data-i18n="subtitle">Divida uma imagem ou PDF em folhas e imprima em tamanho gigante.</p></div><button id="engrenagem" class="theme gear" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools" title="Configurações" aria-label="Configurações" data-i18n-title="cfgBtn" data-i18n-aria="cfgBtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></svg></button><div class="tools" id="tools"><span class="tool-lbl" id="instalarLbl" hidden data-i18n="installLbl">Instalar app</span><button id="instalar" class="theme pill" type="button" hidden title="Instalar como app" aria-label="Instalar como app" data-i18n-title="installTitle" data-i18n-aria="installTitle"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg><span class="lbl" data-i18n="installLbl">Instalar app</span></button><span class="tool-lbl" data-i18n="idiomaLbl">Idioma</span><button id="idioma" class="theme pill" type="button" title="Mudar para inglês" aria-label="Mudar para inglês">EN</button><span class="tool-lbl" data-i18n="corBtn">Cor de destaque</span><button id="corbtn" class="theme" type="button" aria-label="Cor de destaque" title="Cor de destaque" aria-expanded="false" data-i18n-title="corBtn" data-i18n-aria="corBtn"><span class="dot"></span></button><span class="tool-lbl" data-i18n="temaLbl">Tema</span><button id="tema" class="theme" type="button" aria-label="Alternar entre tema claro e escuro" data-i18n-aria="temaAria"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button><div id="paleta" class="pop" hidden><p data-i18n="paletaTitle">Cor de destaque</p><div class="sws" id="sws"></div><div class="cl"><p data-i18n="customTitle">Personalizadas</p><button id="limparcor" class="link" type="button" style="margin:0" hidden data-i18n="limpar">Limpar</button></div><div class="sws" id="cus"></div><div class="hexrow"><span id="hexsw" class="hexdot"></span><input id="hex" type="text" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#RRGGBB" aria-label="Código da cor, por exemplo #E53935" data-i18n-aria="hexAria"><button id="conta" class="mini" type="button" title="Capturar cor da tela" aria-label="Capturar cor da tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5l3 3M4 20l1-4 8.5-8.5 3 3L8 19l-4 1zM15.5 5.5l1-1a2.1 2.1 0 013 3l-1 1"/></svg></button></div>
+<p id="hexerr" class="hint" aria-live="polite" style="margin:6px 0 0" hidden data-i18n="hexErr">Use um código como #E53935.</p><input id="cor" class="vh" type="color" value="#c2410c" tabindex="-1" aria-hidden="true"></div></div></header>
 <div class="g">
 <aside class="panel">
 <section class="grp"><h2 class="gt" data-i18n="arquivo">Arquivo</h2>
-<div id="drop" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg><strong data-i18n="dropStrong">Escolher imagem ou PDF</strong><span data-i18n="dropSpan">ou arraste para cá</span><input id="f" type="file" accept="image/*,application/pdf" hidden></div>
-<p id="note" class="note" data-i18n="noteDefault">Tudo é processado no seu navegador. Você também pode colar com Ctrl+V.</p><div id="pdfbox" hidden><label><span data-i18n="pdfPage">Página do PDF</span> (<span data-i18n="pdfOf">de</span> <span id="pn"></span>)</label><input id="pg" type="number" min="1" value="1"><label class="k" id="allRow" hidden><input id="allpages" type="checkbox"><span data-i18n="pdfAll">Todas as páginas</span></label></div></section>
+<div id="drop" tabindex="0" role="button" aria-label="Escolher imagem ou PDF" data-i18n-aria="dropStrong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg><strong data-i18n="dropStrong">Escolher imagem ou PDF</strong><span data-i18n="dropSpan">ou arraste para cá</span><input id="f" name="arquivo" type="file" accept="image/*,application/pdf" hidden></div>
+<p id="note" class="note" aria-live="polite" data-i18n="noteDefault">Tudo é processado no seu navegador. Você também pode colar com Ctrl+V.</p><div id="pdfbox" hidden><label><span data-i18n="pdfPage">Página do PDF</span> (<span data-i18n="pdfOf">de</span> <span id="pn"></span>)</label><input id="pg" name="pg" inputmode="decimal" autocomplete="off" type="number" min="1" value="1"><label class="k" id="allRow" hidden><input id="allpages" type="checkbox"><span data-i18n="pdfAll">Todas as páginas</span></label></div></section>
 <section class="grp"><h2 class="gt" data-i18n="folhas">Folhas</h2>
-<div class="r"><div><label data-i18n="papel">Papel</label><select id="paper"><option value="210,297">A4</option><option value="297,420">A3</option><option value="148,210">A5</option><option value="215.9,279.4" data-i18n="carta">Carta</option><option value="279.4,431.8" data-i18n="tabloid">Tabloid (11×17 pol)</option><option value="custom" data-i18n="papelCustom">Personalizado</option></select></div>
-<div><label data-i18n="orientacao">Orientação</label><select id="ori"><option value="p" data-i18n="retrato">Retrato</option><option value="l" data-i18n="paisagem">Paisagem</option></select></div>
+<div class="r"><div><label for="paper" data-i18n="papel">Papel</label><select id="paper" name="paper" autocomplete="off"><option value="210,297">A4</option><option value="297,420">A3</option><option value="148,210">A5</option><option value="215.9,279.4" data-i18n="carta">Carta</option><option value="279.4,431.8" data-i18n="tabloid">Tabloid (11×17 pol)</option><option value="custom" data-i18n="papelCustom">Personalizado</option></select></div>
+<div><label for="ori" data-i18n="orientacao">Orientação</label><select id="ori" name="ori" autocomplete="off"><option value="p" data-i18n="retrato">Retrato</option><option value="l" data-i18n="paisagem">Paisagem</option></select></div>
 </div>
-<div class="r" id="rowPaper" hidden><div><label id="lpaperW">Largura (cm)</label><input id="paperW" type="number" min="5" max="200" step="0.1" value="21"></div><div><label id="lpaperH">Altura (cm)</label><input id="paperH" type="number" min="5" max="200" step="0.1" value="29.7"></div></div>
-<div class="defrow"><label data-i18n="definirPor">Definir por</label><div class="seg" role="group" aria-label="Unidade do tamanho final" data-i18n-aria="unitGroupAria"><button id="ucm" type="button" aria-pressed="true" aria-label="Centímetros" data-i18n-aria="unitCmAria">cm</button><button id="uin" type="button" aria-pressed="false" aria-label="Polegadas" data-i18n-aria="unitInAria">in</button></div></div><select id="modo"><option value="folhas" data-i18n="modoFolhas">Número de folhas</option><option value="cm" id="modoCm">Tamanho final (cm)</option></select>
-<div class="r" id="rowF"><div><label data-i18n="colunas">Colunas</label><input id="cols" type="number" min="1" max="20" value="3"></div><div><label data-i18n="linhas">Linhas</label><input id="rows" type="number" min="1" max="20" value="2"></div></div>
-<div class="r" id="rowC" hidden><div><label id="lwcm">Largura (cm)</label><input id="wcm" type="number" min="10" step="1" value="60"></div><div><label id="lhcm">Altura (cm)</label><input id="hcm" type="number" min="10" step="1" value="60"></div></div></section>
+<div class="r" id="rowPaper" hidden><div><label id="lpaperW" for="paperW">Largura (cm)</label><input id="paperW" name="paperW" inputmode="decimal" autocomplete="off" type="number" min="5" max="200" step="0.1" value="21"></div><div><label id="lpaperH" for="paperH">Altura (cm)</label><input id="paperH" name="paperH" inputmode="decimal" autocomplete="off" type="number" min="5" max="200" step="0.1" value="29.7"></div></div>
+<div class="defrow"><label data-i18n="definirPor">Definir por</label><div class="seg" role="group" aria-label="Unidade do tamanho final" data-i18n-aria="unitGroupAria"><button id="ucm" type="button" aria-pressed="true" aria-label="Centímetros" data-i18n-aria="unitCmAria">cm</button><button id="uin" type="button" aria-pressed="false" aria-label="Polegadas" data-i18n-aria="unitInAria">in</button></div></div><label class="vh-label" for="modo">Modo de definir o tamanho</label><select id="modo" name="modo" autocomplete="off" aria-label="Modo de definir o tamanho" data-i18n-aria="modoLbl"><option value="folhas" data-i18n="modoFolhas">Número de folhas</option><option value="cm" id="modoCm">Tamanho final (cm)</option></select>
+<div class="r" id="rowF"><div><label for="cols" data-i18n="colunas">Colunas</label><input id="cols" name="cols" inputmode="decimal" autocomplete="off" type="number" min="1" max="20" value="3"></div><div><label for="rows" data-i18n="linhas">Linhas</label><input id="rows" name="rows" inputmode="decimal" autocomplete="off" type="number" min="1" max="20" value="2"></div></div>
+<div class="r" id="rowC" hidden><div><label id="lwcm" for="wcm">Largura (cm)</label><input id="wcm" name="wcm" inputmode="decimal" autocomplete="off" type="number" min="10" step="1" value="60"></div><div><label id="lhcm" for="hcm">Altura (cm)</label><input id="hcm" name="hcm" inputmode="decimal" autocomplete="off" type="number" min="10" step="1" value="60"></div></div></section>
 <details id="adv" class="grp adv"><summary id="advt" data-i18n="advTitle">Ajuste fino</summary>
 <p class="hint" data-i18n="advHint">Opcional: os valores padrão já funcionam bem.</p>
 <h2 class="gt" data-i18n="impressao">Impressão</h2>
-<div class="r"><div><label data-i18n="margem">Margem (mm)</label><input id="mar" type="number" min="0" max="30" value="5"></div>
-<div><label data-i18n="sobreposicao">Sobreposição (mm)</label><input id="ov" type="number" min="0" max="40" value="0"></div>
-<div><label data-i18n="resolucao">Resolução (dpi)</label><input id="dpi" type="number" min="72" max="300" value="150"></div></div>
+<div class="r"><div><label for="mar" data-i18n="margem">Margem (mm)</label><input id="mar" name="mar" inputmode="decimal" autocomplete="off" type="number" min="0" max="30" value="5"></div>
+<div><label for="ov" data-i18n="sobreposicao">Sobreposição (mm)</label><input id="ov" name="ov" inputmode="decimal" autocomplete="off" type="number" min="0" max="40" value="0"></div>
+<div><label for="dpi" data-i18n="resolucao">Resolução (dpi)</label><input id="dpi" name="dpi" inputmode="decimal" autocomplete="off" type="number" min="72" max="300" value="150"></div></div>
 <p class="hint" data-i18n="ovHint">Sobreposição repete uma faixa entre folhas vizinhas para facilitar a colagem. Com 0, as folhas se unem borda a borda.</p>
-<label data-i18n="ajusteImagem">Ajuste da imagem</label>
-<select id="fit"><option value="cover" data-i18n="fitCover">Preencher (corta as bordas)</option><option value="contain" data-i18n="fitContain">Caber inteira (sobra branco)</option><option value="stretch" data-i18n="fitStretch">Esticar</option></select>
+<label for="fit" data-i18n="ajusteImagem">Ajuste da imagem</label>
+<select id="fit" name="fit" autocomplete="off"><option value="cover" data-i18n="fitCover">Preencher (corta as bordas)</option><option value="contain" data-i18n="fitContain">Caber inteira (sobra branco)</option><option value="stretch" data-i18n="fitStretch">Esticar</option></select>
 <label class="k"><input id="guides" type="checkbox" checked><span data-i18n="guidesLbl">Imprimir guias e numeração nas folhas</span></label>
 <label class="k"><input id="mapa" type="checkbox" checked><span data-i18n="mapaLbl">Mapa de montagem na 1ª página</span></label>
 <label class="k"><input id="pb" type="checkbox"><span data-i18n="pbLbl">Imprimir em preto e branco</span></label>
 <p class="hint" data-i18n="guidesHint">A prévia sempre mostra as divisões. Guias e mapa afetam só o PDF; o preto e branco aparece também na prévia.</p>
 <div style="margin-top:12px"><button id="calib" class="mini" type="button" data-i18n="calibBtn">Página de calibração</button></div>
 <p class="hint" data-i18n="calibHint">Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.</p>
-<h2 class="gt" style="margin-top:20px" data-i18n="enquadramento">Enquadramento</h2><label data-i18n="zoom">Zoom</label><input id="zoom" type="range" min="50" max="500" value="100"><p class="hint" data-i18n="zoomHint">Arraste a prévia para mover a imagem — funciona sempre, sem precisar abrir esta seção. A roda do mouse também dá zoom quando esta seção está aberta. Para voltar ao automático, use "Centralizar imagem".</p></details>
+<h2 class="gt" style="margin-top:20px" data-i18n="enquadramento">Enquadramento</h2><label for="zoom" data-i18n="zoom">Zoom</label><input id="zoom" name="zoom" type="range" min="50" max="500" value="100"><p class="hint" data-i18n="zoomHint">Arraste a prévia para mover a imagem — funciona sempre, sem precisar abrir esta seção. A roda do mouse também dá zoom quando esta seção está aberta. Para voltar ao automático, use "Centralizar imagem".</p></details>
 <div class="acts"><button id="go" disabled data-i18n="go">Gerar PDF</button><button id="limpar" class="trash" type="button" title="Remover imagem e escolher outra" aria-label="Remover imagem e escolher outra" data-i18n-title="limparTitle" data-i18n-aria="limparTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12a1.5 1.5 0 001.5 1.4h6.4a1.5 1.5 0 001.5-1.4l.8-12M10 11v5.5M14 11v5.5"/></svg></button></div>
 <p class="priv"><span data-i18n="privText">Tudo é processado no seu navegador. Nada é enviado.</span> <a href="https://github.com/leviss64/poster-em-folhas" style="color:inherit" data-i18n="sourceLink">Código-fonte (AGPLv3)</a></p>
 <button id="reset" class="link" type="button" title="Volta as configurações de folhas e impressão. A cor de destaque não muda." data-i18n-title="resetTitle" data-i18n="reset">Restaurar padrões</button>
 </aside>
-<section class="stage"><div class="table"><div id="ph" class="ph"><svg viewBox="0 0 96 70" aria-hidden="true"><g fill="var(--card)" stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"><rect x="6" y="3" width="26" height="32" rx="2"/><rect x="35" y="3" width="26" height="32" rx="2"/><rect x="64" y="3" width="26" height="32" rx="2"/><rect x="6" y="35" width="26" height="32" rx="2"/><rect x="35" y="35" width="26" height="32" rx="2"/><rect x="64" y="35" width="26" height="32" rx="2"/></g></svg><div data-i18n="phText">Sua prévia aparece aqui, já dividida em folhas.</div></div><canvas id="pv" hidden title="Arraste para mover a imagem" data-i18n-title="pvTitle"></canvas></div><div class="bar"><p id="info"></p><button id="centro" class="mini" type="button" disabled data-i18n="centro">Centralizar imagem</button></div></section>
+<section class="stage"><div class="table"><div id="ph" class="ph"><svg viewBox="0 0 96 70" aria-hidden="true"><g fill="var(--card)" stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"><rect x="6" y="3" width="26" height="32" rx="2"/><rect x="35" y="3" width="26" height="32" rx="2"/><rect x="64" y="3" width="26" height="32" rx="2"/><rect x="6" y="35" width="26" height="32" rx="2"/><rect x="35" y="35" width="26" height="32" rx="2"/><rect x="64" y="35" width="26" height="32" rx="2"/></g></svg><div data-i18n="phText">Sua prévia aparece aqui, já dividida em folhas.</div></div><canvas id="pv" hidden role="img" aria-label="Prévia do pôster dividida em folhas. Arraste para mover a imagem." data-i18n-aria="pvAria" title="Arraste para mover a imagem" data-i18n-title="pvTitle"></canvas></div><div class="bar"><p id="info" aria-live="polite"></p><button id="centro" class="mini" type="button" disabled data-i18n="centro">Centralizar imagem</button></div></section>
 </div>
 <article>
 <h2 data-i18n="artH2">Como imprimir uma imagem ou PDF em tamanho de pôster</h2>
@@ -199,8 +282,8 @@ const I18N={
 pt:{
 docTitle:'Pôster em folhas: divida imagem ou PDF em folhas A4 para imprimir',
 metaDesc:'Transforme uma imagem ou PDF em pôster: divida em folhas A4, A3 ou Carta, gere o PDF para imprimir e monte. Grátis, privado e funciona offline.',
-h1:'Pôster em folhas',subtitle:'Divida uma imagem ou PDF em folhas e imprima em tamanho gigante.',
-installTitle:'Instalar como app',installLbl:'Instalar app',langBtn:'Mudar para inglês',
+h1:'Pôster em folhas',skipTool:'Pular para a ferramenta',modoLbl:'Modo de definir o tamanho',pvAria:'Prévia do pôster dividida em folhas. Arraste para mover a imagem.',subtitle:'Divida uma imagem ou PDF em folhas e imprima em tamanho gigante.',
+installTitle:'Instalar como app',installLbl:'Instalar app',cfgBtn:'Configurações',idiomaLbl:'Idioma',temaLbl:'Tema',langBtn:'Mudar para inglês',
 corBtn:'Cor de destaque',temaAria:'Alternar entre tema claro e escuro',themeLight:'Mudar para o tema claro',themeDark:'Mudar para o tema escuro',
 paletaTitle:'Cor de destaque',customTitle:'Personalizadas',limpar:'Limpar',hexAria:'Código da cor, por exemplo #E53935',hexErr:'Use um código como #E53935.',
 captureColor:'Capturar cor da tela',pickColor:'Escolher cor',color:'Cor',
@@ -259,8 +342,8 @@ sheetLabelPage:'Pagina {p} - Folha {n} - linha {r}, coluna {c}'
 en:{
 docTitle:'Poster in Sheets: split an image or PDF into A4 sheets to print',
 metaDesc:'Turn an image or PDF into a poster: split it into A4, A3 or Letter sheets, generate the PDF to print, and assemble it. Free, private, and works offline.',
-h1:'Poster in sheets',subtitle:'Split an image or PDF into sheets and print it at a giant size.',
-installTitle:'Install as an app',installLbl:'Install app',langBtn:'Switch to Portuguese',
+h1:'Poster in sheets',skipTool:'Skip to the tool',modoLbl:'How to set the size',pvAria:'Preview of the poster split into sheets. Drag to move the image.',subtitle:'Split an image or PDF into sheets and print it at a giant size.',
+installTitle:'Install as an app',installLbl:'Install app',cfgBtn:'Settings',idiomaLbl:'Language',temaLbl:'Theme',langBtn:'Switch to Portuguese',
 corBtn:'Accent color',temaAria:'Toggle between light and dark theme',themeLight:'Switch to the light theme',themeDark:'Switch to the dark theme',
 paletaTitle:'Accent color',customTitle:'Custom',limpar:'Clear',hexAria:'Color code, for example #E53935',hexErr:'Use a code like #E53935.',
 captureColor:'Pick a color from the screen',pickColor:'Choose a color',color:'Color',
@@ -854,6 +937,11 @@ if('EyeDropper' in window){$('conta').onclick=async()=>{try{setCor((await new Ey
 else{$('conta').title=t('pickColor');$('conta').setAttribute('aria-label',t('pickColor'));$('conta').onclick=()=>$('cor').click();} // outros navegadores: seletor nativo
 document.addEventListener('click',e=>{if(!e.target.closest('.tools'))paleta(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')paleta(false);});
+const cfgPainel=open=>{$('tools').classList.toggle('open',open);$('engrenagem').setAttribute('aria-expanded',open);if(!open)paleta(false);};
+$('engrenagem').onclick=()=>cfgPainel(!$('tools').classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('.tools')&&!e.target.closest('#engrenagem'))cfgPainel(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tools').classList.contains('open')){cfgPainel(false);$('engrenagem').focus();}});
+
 function removerImagem(){ // remove a imagem e volta à tela inicial
   revokeSrc(); img=null; pdf=null; pdfAspects=null; capped=false; asp=null; hcmManual=false; lastPdfPage=0; rtoken++; clearTimeout(rtimer);
   resetView(); $('f').value=''; $('pv').hidden=true; $('ph').hidden=false; $('pdfbox').hidden=true; $('allpages').checked=false;
@@ -875,11 +963,11 @@ try{indexedDB.deleteDatabase('poster');}catch(e){}
 let evi=null;
 const stand=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();evi=e;if(!stand)$('instalar').hidden=false;});
-addEventListener('appinstalled',()=>{evi=null;$('instalar').hidden=true;});
-if(ios&&!stand)$('instalar').hidden=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();evi=e;if(!stand){$('instalar').hidden=false;$('instalarLbl').hidden=false;}});
+addEventListener('appinstalled',()=>{evi=null;$('instalar').hidden=true;$('instalarLbl').hidden=true;});
+if(ios&&!stand){$('instalar').hidden=false;$('instalarLbl').hidden=false;}
 $('instalar').onclick=async()=>{
-  if(evi){evi.prompt();try{await evi.userChoice;}catch(e){}evi=null;$('instalar').hidden=true;}
+  if(evi){evi.prompt();try{await evi.userChoice;}catch(e){}evi=null;$('instalar').hidden=true;$('instalarLbl').hidden=true;}
   else $('inst').showModal();
 };
 $('ok').onclick=()=>$('inst').close();
