@@ -87,7 +87,6 @@ body:not(.vazio):not(.pdf) .panel>.grp:first-child+.grp{margin-top:0;padding-top
 .aviso[hidden]{display:none}
 .info-box{display:flex;gap:11px;align-items:flex-start;background:color-mix(in srgb,var(--ac) 7%,var(--card));border:1.5px solid color-mix(in srgb,var(--ac) 40%,var(--card));border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.5;color:var(--tx);text-align:left}
 .info-box svg{width:22px;height:22px;stroke:var(--ac);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;margin-top:1px}
-#novaVersao{align-items:center}#novaVersao .mini{margin-left:auto;flex:none}
 .info-tab{width:calc(100% - 36px);border-collapse:separate;border-spacing:0;margin:14px 18px 0;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
 .info-tab[hidden]{display:none}
 .info-tab th{background:color-mix(in srgb,var(--ac) 6%,var(--card));color:var(--mu);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;text-align:center;border-bottom:1px solid var(--bd);font-weight:600}
@@ -287,7 +286,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
 
 </aside>
-<section class="stage"><div class="table"><div id="ph" class="ph"><svg viewBox="0 0 96 70" aria-hidden="true"><g fill="var(--card)" stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"><rect x="6" y="3" width="26" height="32" rx="2"/><rect x="35" y="3" width="26" height="32" rx="2"/><rect x="64" y="3" width="26" height="32" rx="2"/><rect x="6" y="35" width="26" height="32" rx="2"/><rect x="35" y="35" width="26" height="32" rx="2"/><rect x="64" y="35" width="26" height="32" rx="2"/></g></svg><div data-i18n="phText">Sua prévia aparece aqui, já dividida em folhas.</div></div><canvas id="pv" hidden role="img" aria-label="Prévia do pôster dividida em folhas. Arraste para mover a imagem." data-i18n-aria="pvAria" title="Arraste para mover a imagem" data-i18n-title="pvTitle"></canvas></div><div id="novaVersao" class="aviso" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 9A8.5 8.5 0 1 0 21 13.5"/><path d="M21 4v5h-5"/></svg><span data-i18n="novaVersao">Nova versão disponível.</span><button id="atualizarApp" class="mini" type="button" data-i18n="atualizar">Atualizar</button></div><div id="aviso" class="aviso" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20H2z"/><line x1="12" y1="10" x2="12" y2="14.5"/><circle cx="12" cy="17.4" r=".5"/></svg><span id="avisoTx"></span></div><table class="info-tab" id="faixa" hidden><tr><th data-i18n="statFolhas">Folhas</th><th data-i18n="statTamanho">Tamanho final</th><th data-i18n="statResolucao">Resolução</th></tr><tr><td id="statFolhas">–</td><td id="statTamanho">–</td><td id="statResolucao">–</td></tr></table><div class="acoes-info" id="acoesInfo" hidden><button id="girar" class="mini" type="button" disabled data-i18n="girar">Girar 90°</button><button id="centro" class="mini" type="button" disabled data-i18n="centro">Centralizar imagem</button></div><p id="info" aria-live="polite"></p></section>
+<section class="stage"><div class="table"><div id="ph" class="ph"><svg viewBox="0 0 96 70" aria-hidden="true"><g fill="var(--card)" stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"><rect x="6" y="3" width="26" height="32" rx="2"/><rect x="35" y="3" width="26" height="32" rx="2"/><rect x="64" y="3" width="26" height="32" rx="2"/><rect x="6" y="35" width="26" height="32" rx="2"/><rect x="35" y="35" width="26" height="32" rx="2"/><rect x="64" y="35" width="26" height="32" rx="2"/></g></svg><div data-i18n="phText">Sua prévia aparece aqui, já dividida em folhas.</div></div><canvas id="pv" hidden role="img" aria-label="Prévia do pôster dividida em folhas. Arraste para mover a imagem." data-i18n-aria="pvAria" title="Arraste para mover a imagem" data-i18n-title="pvTitle"></canvas></div><div id="aviso" class="aviso" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20H2z"/><line x1="12" y1="10" x2="12" y2="14.5"/><circle cx="12" cy="17.4" r=".5"/></svg><span id="avisoTx"></span></div><table class="info-tab" id="faixa" hidden><tr><th data-i18n="statFolhas">Folhas</th><th data-i18n="statTamanho">Tamanho final</th><th data-i18n="statResolucao">Resolução</th></tr><tr><td id="statFolhas">–</td><td id="statTamanho">–</td><td id="statResolucao">–</td></tr></table><div class="acoes-info" id="acoesInfo" hidden><button id="girar" class="mini" type="button" disabled data-i18n="girar">Girar 90°</button><button id="centro" class="mini" type="button" disabled data-i18n="centro">Centralizar imagem</button></div><p id="info" aria-live="polite"></p></section>
 </div>
 <article>
 <h2 data-i18n="artH2">Como imprimir uma imagem ou PDF em tamanho de pôster</h2>
@@ -1190,14 +1189,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   // Atualização automática: o service worker novo já assume sozinho
   // (skipWaiting + claim); aqui só conferimos de tempos em tempos e
   // avisamos, sem recarregar no meio do trabalho de ninguém.
-  let tinhaControlador=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{
-    if(tinhaControlador)$('novaVersao').hidden=false; // primeira instalação não é atualização
-    tinhaControlador=true;
-  });
   const instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   if(instalado)$('autoUpd').hidden=false;
-  $('atualizarApp').onclick=()=>location.reload();
   const dlgUpdate=$('confirmaUpdate');
   $('autoUpd').onclick=()=>{if(dlgUpdate.showModal)dlgUpdate.showModal();else location.reload();};
   $('updateNao').onclick=()=>dlgUpdate.close();
