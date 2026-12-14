@@ -27,10 +27,10 @@ da primeira visita.
 - Imagem ou PDF por seletor de arquivo, arrastar e soltar ou colar (Ctrl+V). Em PDF com várias páginas, dá para gerar uma página só ou **todas de uma vez**, em um único arquivo, com cada folha identificada pela página de origem.
 - Papel A4, A3, A5, Carta, Tabloid (11×17 pol) ou **personalizado**, em retrato ou paisagem.
 - Tamanho definido pelo número de folhas ou pelo tamanho final, em **centímetros ou polegadas** (o valor exato é guardado em milímetros; alternar a unidade não arredonda o tamanho).
-- Margem, sobreposição para colagem, resolução de 72 a 300 dpi, ajuste preencher/caber/esticar, zoom e arrastar para enquadrar.
+- Margem e sobreposição para colagem acompanhando a unidade escolhida, resolução de 72 a 300 dpi, ajuste preencher/caber/esticar com **aviso quando o Preencher corta uma parte grande da imagem**, e enquadramento arrastando a prévia ou com pinça de dois dedos para dar zoom.
 - Guias de corte e numeração nas folhas, **mapa de montagem** na primeira página de cada pôster e opção de imprimir em **preto e branco**.
 - **Página de calibração** com réguas e linha de referência de 100 mm, para conferir com uma régua de verdade se a impressora está imprimindo em 100%.
-- Português e inglês (abre no idioma do navegador, botão EN/PT no topo), tema claro/escuro e cor de destaque personalizável.
+- Português e inglês (abre no idioma do navegador; em inglês, os padrões já vêm em polegadas e papel Carta), tema claro/escuro e cor de destaque personalizável.
 - Instalável como aplicativo e offline de verdade: o leitor de PDF já vem no pacote inicial, então até o primeiro PDF abre sem internet.
 
 ## Em breve
