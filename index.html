@@ -280,7 +280,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 <label class="k"><input id="mapa" type="checkbox" checked><span data-i18n="mapaLbl">Mapa de montagem na 1ª página</span></label>
 <label class="k"><input id="pb" type="checkbox"><span data-i18n="pbLbl">Imprimir em preto e branco</span></label>
 <p class="hint" data-i18n="guidesHint">A prévia sempre mostra as divisões. Guias e mapa afetam só o PDF; o preto e branco aparece também na prévia.</p>
-<div class="calib-row"><button id="calib" class="mini" type="button" data-i18n="calibBtn">Página de calibração</button><div class="campo-calib"><input id="calibMedido" name="calibMedido" inputmode="decimal" autocomplete="off" type="number" min="50" max="150" step="0.5" placeholder="valor medido" aria-label="Valor medido da linha de 100 mm, em milímetros" data-i18n-ph="calibMedidoPh" data-i18n-aria="calibMedidoLbl"><button id="calibAjuda" class="q-btn" type="button" aria-label="Como funciona a calibração" data-i18n-aria="calibAjudaLbl">?</button><span id="calibBalao" class="balao" role="tooltip" hidden data-i18n="calibAjuda">Imprima a página de calibração em 100%, meça a linha de referência com uma régua de verdade e digite aqui quanto ela mediu, em milímetros. O site calcula a escala de impressão que compensa o desvio da sua impressora.</span></div></div><p class="hint" data-i18n="calibHint">Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.</p><p class="hint" id="calibResultado" aria-live="polite"></p>
+<div class="calib-row"><button id="calib" class="mini" type="button" data-i18n="calibBtn">Página de calibração</button><div class="campo-calib"><input id="calibMedido" name="calibMedido" inputmode="decimal" autocomplete="off" type="number" min="50" max="150" step="0.5" placeholder="valor medido" aria-label="Valor medido da linha de 100 mm, em milímetros" data-i18n-ph="calibMedidoPh" data-i18n-aria="calibMedidoLbl"><button id="calibAjuda" class="q-btn" type="button" aria-label="Como funciona a calibração" data-i18n-aria="calibAjudaLbl">?</button><span id="calibBalao" class="balao" role="tooltip" hidden data-i18n="calibAjuda">Imprima a página de calibração em 100%, meça a linha de referência com uma régua de verdade e digite aqui quanto ela mediu, em milímetros. O site aplica a compensação automaticamente no PDF gerado, para você imprimir em 100% e o tamanho sair o escolhido.</span></div></div><p class="hint" data-i18n="calibHint">Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.</p><label class="chk" id="calibSalvarRow" hidden><input id="calibSalvar" type="checkbox"> <span data-i18n="calibSalvarLbl">Salvar o valor para as próximas impressões</span></label><p class="hint" id="calibResultado" aria-live="polite"></p>
 <h2 class="gt" style="margin-top:20px" data-i18n="enquadramento">Enquadramento</h2><p class="hint" data-i18n="zoomHint">Arraste a prévia para mover a imagem — funciona sempre, sem precisar abrir esta seção. A roda do mouse também dá zoom quando esta seção está aberta. Para voltar ao automático, use "Centralizar imagem".</p></details>
 <div class="acts"><button id="go" disabled data-i18n="go">Gerar PDF</button><button id="reset" class="trash" type="button" title="Restaurar configurações" aria-label="Restaurar configurações" data-i18n-title="resetBtn" data-i18n-aria="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 9A8.5 8.5 0 1 0 21 13.5"/><path d="M21 4v5h-5"/></svg></button><button id="limpar" class="trash" type="button" title="Remover imagem e escolher outra" aria-label="Remover imagem e escolher outra" data-i18n-title="limparTitle" data-i18n-aria="limparTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12a1.5 1.5 0 001.5 1.4h6.4a1.5 1.5 0 001.5-1.4l.8-12M10 11v5.5M14 11v5.5"/></svg></button></div>
 
@@ -345,7 +345,7 @@ ovHint:'Sobreposição repete uma faixa entre folhas vizinhas para facilitar a c
 ajusteImagem:'Ajuste da imagem',fitCover:'Preencher (corta as bordas)',fitContain:'Caber inteira (sobra branco)',fitStretch:'Esticar',
 guidesLbl:'Imprimir guias e numeração nas folhas',guiaEstilo:'Estilo das guias',guiaTracejada:'Tracejada',guiaPontilhada:'Pontilhada',mapaLbl:'Mapa de montagem na 1ª página',pbLbl:'Imprimir em preto e branco',
 guidesHint:'A prévia sempre mostra as divisões. Guias e mapa afetam só o PDF; o preto e branco aparece também na prévia.',
-calibBtn:'Página de calibração',calibMedidoLbl:'Quanto mediu a linha de 100 mm, em milímetros',calibMedidoPh:'valor medido',calibAjudaLbl:'Como funciona a calibração',calibAjuda:'Imprima a página de calibração em 100%, meça a linha de referência com uma régua de verdade e digite aqui quanto ela mediu, em milímetros. O site calcula a escala de impressão que compensa o desvio da sua impressora.',calibOk:'Perfeito: sua impressora imprime em tamanho real. Imprima o pôster em 100%.',calibEscala:'Imprima o pôster com escala de {pct}% na janela de impressão para compensar. Assim o tamanho final sai o escolhido.',calibHint:'Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.',
+calibBtn:'Página de calibração',calibMedidoLbl:'Quanto mediu a linha de 100 mm, em milímetros',calibMedidoPh:'valor medido',calibAjudaLbl:'Como funciona a calibração',calibSalvarLbl:'Salvar o valor para as próximas impressões',calibAjuda:'Imprima a página de calibração em 100%, meça a linha de referência com uma régua de verdade e digite aqui quanto ela mediu, em milímetros. O site aplica a compensação automaticamente no PDF gerado, para você imprimir em 100% e o tamanho sair o escolhido.',calibOk:'Perfeito: sua impressora imprime em tamanho real, nenhuma compensação necessária.',calibEscala:'Compensação de {pct}% aplicada automaticamente ao PDF gerado. Imprima em 100% (tamanho real) e o tamanho final sai o escolhido.',calibHint:'Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.',
 calibTitle:'Página de calibração',calibRef:'{mm} mm',calibFile:'calibracao.pdf',
 calibHow:'Imprima esta página em 100% (tamanho real), sem “ajustar à página”. Meça a linha abaixo com uma régua: ela tem exatamente {mm} mm. Se medir outro valor, ajuste a escala na janela de impressão. Exemplo: mediu 97 mm numa linha de 100 mm, imprima com escala de 103% (100 ÷ 97 × 100).',
 enquadramento:'Enquadramento',zoom:'Zoom',
@@ -405,7 +405,7 @@ ovHint:'Overlap repeats a strip between neighboring sheets to make gluing easier
 ajusteImagem:'Image fit',fitCover:'Fill (crops the edges)',fitContain:'Fit whole image (white space)',fitStretch:'Stretch',
 guidesLbl:'Print guides and numbering on the sheets',guiaEstilo:'Guide style',guiaTracejada:'Dashed',guiaPontilhada:'Dotted',mapaLbl:'Assembly map on the 1st page',pbLbl:'Print in black and white',
 guidesHint:'The preview always shows the divisions. Guides and map affect only the PDF; black and white also shows in the preview.',
-calibBtn:'Calibration page',calibMedidoLbl:'How long did the 100 mm line measure, in millimetres',calibMedidoPh:'measured value',calibAjudaLbl:'How calibration works',calibAjuda:'Print the calibration page at 100%, measure the reference line with a real ruler, and type here how long it measured, in millimetres. The site calculates the print scale that compensates for your printer deviation.',calibOk:'Perfect: your printer prints at actual size. Print the poster at 100%.',calibEscala:'Print the poster at {pct}% scale in the print dialog to compensate. The final size will then match what you chose.',calibHint:'Downloads a sheet with rulers so you can check, with a real ruler, whether your printer prints at 100% before printing the poster.',
+calibBtn:'Calibration page',calibMedidoLbl:'How long did the 100 mm line measure, in millimetres',calibMedidoPh:'measured value',calibAjudaLbl:'How calibration works',calibSalvarLbl:'Save the value for future prints',calibAjuda:'Print the calibration page at 100%, measure the reference line with a real ruler, and type here how long it measured, in millimetres. The site applies the compensation automatically to the generated PDF, so you print at 100% and the size comes out as chosen.',calibOk:'Perfect: your printer prints at actual size. Print the poster at 100%.',calibEscala:'Print the poster at {pct}% scale in the print dialog to compensate. The final size will then match what you chose.',calibHint:'Downloads a sheet with rulers so you can check, with a real ruler, whether your printer prints at 100% before printing the poster.',
 calibTitle:'Calibration page',calibRef:'{mm} mm',calibFile:'calibration.pdf',
 calibHow:'Print this page at 100% (actual size), without “fit to page”. Measure the line below with a ruler: it is exactly {mm} mm ({inch} in). If it measures differently, adjust the scale in the print dialog. Example: if a 100 mm line measures 97 mm, print at 103% scale (100 ÷ 97 × 100).',
 enquadramento:'Framing',zoom:'Zoom',
@@ -730,8 +730,8 @@ $('allpages').addEventListener('change',async()=>{
 });
 
 // Gerador mínimo de PDF (uma imagem JPEG por página), sem bibliotecas
-function buildPDF(pages,c,g){
-  const K=72/25.4, W=c.w*K, H=c.h*K, f=v=>(+v).toFixed(2);
+function buildPDF(pages,c,g,escala){
+  const K=72/25.4*(escala||calibFator()), W=c.w*K, H=c.h*K, f=v=>(+v).toFixed(2);
   const parts=[], offs=[]; let len=0;
   const add=d=>{
     if(typeof d==='string'){const u=new Uint8Array(d.length);for(let i=0;i<d.length;i++)u[i]=d.charCodeAt(i)&255;d=u;}
@@ -875,7 +875,7 @@ async function calibPage(c){
 }
 $('calib').onclick=async()=>{
   const c=cfg(), page=await calibPage(c);
-  const url=URL.createObjectURL(buildPDF([page],{...c,m:0,pw:c.w,ph:c.h},false));
+  const url=URL.createObjectURL(buildPDF([page],{...c,m:0,pw:c.w,ph:c.h},false,1));
   const a=document.createElement('a'); a.href=url; a.download=t('calibFile'); a.click();
   setTimeout(()=>URL.revokeObjectURL(url),5000);
 };
@@ -1121,12 +1121,25 @@ applyLang(lang,false);
 // calculamos a escala de impressão que compensa o desvio da impressora.
 $('calibMedido').addEventListener('input',()=>{
   document.querySelector('.campo-calib').classList.toggle('digitando',!!$('calibMedido').value);
+  try{if($('calibSalvar').checked)localStorage.setItem('calibMedido',$('calibMedido').value);}catch(e){}
   const v=parseFloat($('calibMedido').value), out=$('calibResultado');
+  $('calibSalvarRow').hidden=!(isFinite(v)&&v>=50&&v<=150);
   if(!v||v<50||v>150){out.textContent='';return;}
   const pct=Math.round(100/v*1000)/10;
   out.textContent=Math.abs(v-100)<.05?t('calibOk'):t('calibEscala',{pct:pct.toLocaleString(lang==='pt'?'pt-BR':'en-US')});
 });
 
+try{const cm=localStorage.getItem('calibMedido');if(cm){$('calibSalvar').checked=true;$('calibMedido').value=cm;$('calibMedido').dispatchEvent(new Event('input'));}}catch(e){}
+const calibFator=()=>{
+  const v=parseFloat($('calibMedido').value);
+  return (isFinite(v)&&v>=50&&v<=150)?100/v:1;
+};
+$('calibSalvar').addEventListener('change',()=>{
+  try{
+    if($('calibSalvar').checked)localStorage.setItem('calibMedido',$('calibMedido').value);
+    else localStorage.removeItem('calibMedido');
+  }catch(e){}
+});
 // Balão de ajuda: no PC aparece ao passar o mouse; no celular, ao tocar,
 // fica tempo suficiente para ler e some sozinho ou ao tocar fora.
 const balao=$('calibBalao'); let balaoTimer=null;
