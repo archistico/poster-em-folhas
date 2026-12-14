@@ -81,8 +81,18 @@ body:not(.vazio):not(.pdf) .panel>.grp:first-child+.grp{margin-top:0;padding-top
 #pv{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;margin:0 auto;background:#fff;border-radius:2px;box-shadow:0 1px 2px #0003,0 12px 32px -8px #0004}
 .ph{text-align:center;color:var(--mu);max-width:260px}
 .ph svg{width:96px;height:auto;margin-bottom:12px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;border-top:1px solid var(--bd);min-height:52px}
-#info{margin:0;font-size:13.5px;color:var(--mu)}
+.aviso{display:flex;gap:11px;align-items:flex-start;margin:14px 18px 0;background:color-mix(in srgb,var(--warn) 10%,var(--card));border:1.5px solid color-mix(in srgb,var(--warn) 55%,var(--card));border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.5;color:var(--tx)}
+.aviso svg{width:22px;height:22px;stroke:var(--warn);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;margin-top:1px}
+.aviso[hidden]{display:none}
+.info-tab{width:calc(100% - 36px);border-collapse:separate;border-spacing:0;margin:14px 18px 0;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.info-tab[hidden]{display:none}
+.info-tab th{background:color-mix(in srgb,var(--ac) 6%,var(--card));color:var(--mu);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;text-align:center;border-bottom:1px solid var(--bd);font-weight:600}
+.info-tab td{padding:11px 12px;text-align:center;font-weight:700;font-size:16px;white-space:nowrap}
+.info-tab th+th,.info-tab td+td{border-left:1px solid var(--bd)}
+.acoes-info{display:flex;gap:8px;justify-content:flex-end;margin:12px 18px 16px}
+.acoes-info[hidden]{display:none}
+@media(max-width:640px){.info-tab td{font-size:14.5px;padding:10px 6px}.info-tab th{padding:8px 6px}.acoes-info .mini{flex:1}}.faixa .acoes{margin-left:0;width:100%}.faixa .acoes .mini{flex:1}}
+#info{margin:10px 18px 14px;font-size:13.5px;color:var(--mu)}#info:empty{display:none}
 .mini{flex:none;height:32px;padding:0 12px;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--tx);font:inherit;font-size:13px;cursor:pointer;transition:border-color .15s}
 .mini:hover:not(:disabled){border-color:var(--ac)}.mini:disabled{opacity:.4;cursor:default}
 .note{display:none;margin:14px 0 0;text-align:center;color:var(--mu);font-size:13.5px}
@@ -239,6 +249,7 @@ h1{font-size:32px}
 <label for="fit" data-i18n="ajusteImagem">Ajuste da imagem</label>
 <select id="fit" name="fit" autocomplete="off"><option value="cover" data-i18n="fitCover">Preencher (corta as bordas)</option><option value="contain" data-i18n="fitContain">Caber inteira (sobra branco)</option><option value="stretch" data-i18n="fitStretch">Esticar</option></select>
 <label class="k"><input id="guides" type="checkbox" checked><span data-i18n="guidesLbl">Imprimir guias e numeração nas folhas</span></label>
+<label for="guiaEstilo" data-i18n="guiaEstilo">Estilo das guias</label><select id="guiaEstilo" name="guiaEstilo" autocomplete="off"><option value="tracejada" data-i18n="guiaTracejada">Tracejada</option><option value="pontilhada" data-i18n="guiaPontilhada">Pontilhada</option></select>
 <label class="k"><input id="mapa" type="checkbox" checked><span data-i18n="mapaLbl">Mapa de montagem na 1ª página</span></label>
 <label class="k"><input id="pb" type="checkbox"><span data-i18n="pbLbl">Imprimir em preto e branco</span></label>
 <p class="hint" data-i18n="guidesHint">A prévia sempre mostra as divisões. Guias e mapa afetam só o PDF; o preto e branco aparece também na prévia.</p>
@@ -249,7 +260,7 @@ h1{font-size:32px}
 <p class="priv"><span data-i18n="privText">Tudo é processado no seu navegador. Nada é enviado.</span> <a href="https://github.com/leviss64/poster-em-folhas" style="color:inherit" data-i18n="sourceLink">Código-fonte (AGPLv3)</a></p>
 <button id="reset" class="link" type="button" title="Volta as configurações de folhas e impressão. A cor de destaque não muda." data-i18n-title="resetTitle" data-i18n="reset">Restaurar padrões</button>
 </aside>
-<section class="stage"><div class="table"><div id="ph" class="ph"><svg viewBox="0 0 96 70" aria-hidden="true"><g fill="var(--card)" stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"><rect x="6" y="3" width="26" height="32" rx="2"/><rect x="35" y="3" width="26" height="32" rx="2"/><rect x="64" y="3" width="26" height="32" rx="2"/><rect x="6" y="35" width="26" height="32" rx="2"/><rect x="35" y="35" width="26" height="32" rx="2"/><rect x="64" y="35" width="26" height="32" rx="2"/></g></svg><div data-i18n="phText">Sua prévia aparece aqui, já dividida em folhas.</div></div><canvas id="pv" hidden role="img" aria-label="Prévia do pôster dividida em folhas. Arraste para mover a imagem." data-i18n-aria="pvAria" title="Arraste para mover a imagem" data-i18n-title="pvTitle"></canvas></div><div class="bar"><p id="info" aria-live="polite"></p><button id="centro" class="mini" type="button" disabled data-i18n="centro">Centralizar imagem</button></div></section>
+<section class="stage"><div class="table"><div id="ph" class="ph"><svg viewBox="0 0 96 70" aria-hidden="true"><g fill="var(--card)" stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"><rect x="6" y="3" width="26" height="32" rx="2"/><rect x="35" y="3" width="26" height="32" rx="2"/><rect x="64" y="3" width="26" height="32" rx="2"/><rect x="6" y="35" width="26" height="32" rx="2"/><rect x="35" y="35" width="26" height="32" rx="2"/><rect x="64" y="35" width="26" height="32" rx="2"/></g></svg><div data-i18n="phText">Sua prévia aparece aqui, já dividida em folhas.</div></div><canvas id="pv" hidden role="img" aria-label="Prévia do pôster dividida em folhas. Arraste para mover a imagem." data-i18n-aria="pvAria" title="Arraste para mover a imagem" data-i18n-title="pvTitle"></canvas></div><div id="aviso" class="aviso" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20H2z"/><line x1="12" y1="10" x2="12" y2="14.5"/><circle cx="12" cy="17.4" r=".5"/></svg><span id="avisoTx"></span></div><table class="info-tab" id="faixa" hidden><tr><th data-i18n="statFolhas">Folhas</th><th data-i18n="statTamanho">Tamanho final</th><th data-i18n="statResolucao">Resolução</th></tr><tr><td id="statFolhas">–</td><td id="statTamanho">–</td><td id="statResolucao">–</td></tr></table><div class="acoes-info" id="acoesInfo" hidden><button id="girar" class="mini" type="button" disabled data-i18n="girar">Girar 90°</button><button id="centro" class="mini" type="button" disabled data-i18n="centro">Centralizar imagem</button></div><p id="info" aria-live="polite"></p></section>
 </div>
 <article>
 <h2 data-i18n="artH2">Como imprimir uma imagem ou PDF em tamanho de pôster</h2>
@@ -270,7 +281,7 @@ h1{font-size:32px}
 <script>
 const $=id=>document.getElementById(id);
 let img=null, srcUrl=null, hcmManual=false, lastPdfPage=0;
-let view={z:1,x:0,y:0}, asp=null;
+let view={z:1,x:0,y:0}, asp=null, rot=0, gradeManual=false; // rot: quartos de volta no sentido horário, só do arquivo atual
 // Idioma (PT/EN) e unidade do tamanho final (cm/polegadas), salvos neste navegador
 let lang='pt', unit='cm';
 try{const l=localStorage.getItem('idioma');lang=(l==='pt'||l==='en')?l:((navigator.language||'').toLowerCase().indexOf('pt')===0?'pt':'en');}catch(e){}
@@ -304,7 +315,7 @@ advTitle:'Ajuste fino',advChanged:'Ajuste fino (enquadramento alterado)',advHint
 impressao:'Impressão',margem:'Margem ({u})',sobreposicao:'Sobreposição ({u})',resolucao:'Resolução (dpi)',
 ovHint:'Sobreposição repete uma faixa entre folhas vizinhas para facilitar a colagem. Com 0, as folhas se unem borda a borda.',
 ajusteImagem:'Ajuste da imagem',fitCover:'Preencher (corta as bordas)',fitContain:'Caber inteira (sobra branco)',fitStretch:'Esticar',
-guidesLbl:'Imprimir guias e numeração nas folhas',mapaLbl:'Mapa de montagem na 1ª página',pbLbl:'Imprimir em preto e branco',
+guidesLbl:'Imprimir guias e numeração nas folhas',guiaEstilo:'Estilo das guias',guiaTracejada:'Tracejada',guiaPontilhada:'Pontilhada',mapaLbl:'Mapa de montagem na 1ª página',pbLbl:'Imprimir em preto e branco',
 guidesHint:'A prévia sempre mostra as divisões. Guias e mapa afetam só o PDF; o preto e branco aparece também na prévia.',
 calibBtn:'Página de calibração',calibHint:'Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.',
 calibTitle:'Página de calibração',calibRef:'{mm} mm',calibFile:'calibracao.pdf',
@@ -314,7 +325,7 @@ zoomHint:'Arraste a prévia para mover a imagem e use dois dedos (ou a roda do m
 go:'Gerar PDF',generating:'Gerando folha {n} de {total}...',generatingPage:'Gerando página {p} de {tp}, folha {n} de {total}...',genError:'Não foi possível gerar o PDF. Tente de novo.',limparTitle:'Remover imagem e escolher outra',
 privText:'Tudo é processado no seu navegador. Nada é enviado.',sourceLink:'Código-fonte (AGPLv3)',
 reset:'Restaurar padrões',resetTitle:'Volta as configurações de folhas e impressão. A cor de destaque não muda.',
-phText:'Sua prévia aparece aqui, já dividida em folhas.',pvTitle:'Arraste para mover a imagem',centro:'Centralizar imagem',
+phText:'Sua prévia aparece aqui, já dividida em folhas.',pvTitle:'Arraste para mover a imagem',centro:'Centralizar imagem',girar:'Girar 90°',statFolhas:'Folhas',statTamanho:'Tamanho final',statResolucao:'Resolução',
 artH2:'Como imprimir uma imagem ou PDF em tamanho de pôster',
 artP:'Esta ferramenta divide uma imagem ou um PDF (uma página ou todas de uma vez) em várias folhas comuns de impressora. Você imprime cada folha, recorta as margens ao longo das guias e cola as bordas para formar o pôster.',
 artLi1:'Carregue a imagem ou o PDF.',artLi2:'Escolha o papel e defina o tamanho final em centímetros ou o número de folhas.',
@@ -336,7 +347,7 @@ sheet:'folha',sheets:'folhas',
 infoMain:'{n} {sheet} ({cols} × {rows}). Pôster final de {size}.',
 infoAdjusted:' Ajustado a um número inteiro de folhas (pedido: {size}).',
 infoDpi:' Resolução efetiva: ~{eff} dpi.',infoCapped:' Limitada pelo navegador.',infoLow:' Baixa para este tamanho.',
-infoBatch:' Lote: {tp} páginas, {total} folhas no total.',infoCrop:' Atenção: o modo Preencher está cortando cerca de {pct}% da imagem. No Ajuste fino dá para caber inteira ou enquadrar.',
+infoBatch:' Lote: {tp} páginas, {total} folhas no total.',infoCrop:'Atenção: o modo Preencher está cortando cerca de {pct}% da imagem. No Ajuste fino dá para caber inteira ou enquadrar.',infoLowBanner:'Atenção: a resolução efetiva está baixa para este tamanho (~{eff} dpi). A imagem pode sair borrada; um pôster menor ou uma imagem maior ajuda.',
 unsupported:'Formato não suportado. Use uma imagem ou PDF.',imgError:'Não foi possível abrir a imagem.',
 pdfLoading:'Carregando PDF...',pdfPassword:'PDF protegido por senha.',
 pdfError:'Não foi possível abrir o PDF. Use o site publicado ou http://localhost (file:// bloqueia o leitor de PDF).',
@@ -364,7 +375,7 @@ advTitle:'Fine tuning',advChanged:'Fine tuning (framing changed)',advHint:'Optio
 impressao:'Printing',margem:'Margin ({u})',sobreposicao:'Overlap ({u})',resolucao:'Resolution (dpi)',
 ovHint:'Overlap repeats a strip between neighboring sheets to make gluing easier. At 0, sheets meet edge to edge.',
 ajusteImagem:'Image fit',fitCover:'Fill (crops the edges)',fitContain:'Fit whole image (white space)',fitStretch:'Stretch',
-guidesLbl:'Print guides and numbering on the sheets',mapaLbl:'Assembly map on the 1st page',pbLbl:'Print in black and white',
+guidesLbl:'Print guides and numbering on the sheets',guiaEstilo:'Guide style',guiaTracejada:'Dashed',guiaPontilhada:'Dotted',mapaLbl:'Assembly map on the 1st page',pbLbl:'Print in black and white',
 guidesHint:'The preview always shows the divisions. Guides and map affect only the PDF; black and white also shows in the preview.',
 calibBtn:'Calibration page',calibHint:'Downloads a sheet with rulers so you can check, with a real ruler, whether your printer prints at 100% before printing the poster.',
 calibTitle:'Calibration page',calibRef:'{mm} mm',calibFile:'calibration.pdf',
@@ -374,7 +385,7 @@ zoomHint:'Drag the preview to move the image and pinch with two fingers (or use 
 go:'Generate PDF',generating:'Generating sheet {n} of {total}...',generatingPage:'Generating page {p} of {tp}, sheet {n} of {total}...',genError:'Could not generate the PDF. Please try again.',limparTitle:'Remove image and choose another',
 privText:'Everything is processed in your browser. Nothing is uploaded.',sourceLink:'Source code (AGPLv3)',
 reset:'Restore defaults',resetTitle:'Restores the sheet and printing settings. The accent color does not change.',
-phText:'Your preview appears here, already split into sheets.',pvTitle:'Drag to move the image',centro:'Center image',
+phText:'Your preview appears here, already split into sheets.',pvTitle:'Drag to move the image',centro:'Center image',girar:'Rotate 90°',statFolhas:'Sheets',statTamanho:'Final size',statResolucao:'Resolution',
 artH2:'How to print an image or PDF at poster size',
 artP:'This tool splits an image or a PDF (one page, or all of them at once) into several ordinary printer sheets. You print each sheet, trim the margins along the guides, and glue the edges together to form the poster.',
 artLi1:'Load the image or PDF.',artLi2:'Choose the paper and set the final size in inches or the number of sheets.',
@@ -396,7 +407,7 @@ sheet:'sheet',sheets:'sheets',
 infoMain:'{n} {sheet} ({cols} × {rows}). Final poster: {size}.',
 infoAdjusted:' Adjusted to a whole number of sheets (requested: {size}).',
 infoDpi:' Effective resolution: ~{eff} dpi.',infoCapped:' Limited by the browser.',infoLow:' Low for this size.',
-infoBatch:' Batch: {tp} pages, {total} sheets in total.',infoCrop:' Warning: Fill mode is cropping about {pct}% of the image. Under Fine tuning you can fit the whole image or reframe it.',
+infoBatch:' Batch: {tp} pages, {total} sheets in total.',infoCrop:'Warning: Fill mode is cropping about {pct}% of the image. Under Fine tuning you can fit the whole image or reframe it.',infoLowBanner:'Warning: the effective resolution is low for this size (~{eff} dpi). The image may come out blurry; a smaller poster or a larger image helps.',
 unsupported:'Unsupported format. Use an image or PDF.',imgError:'Could not open the image.',
 pdfLoading:'Loading PDF...',pdfPassword:'Password-protected PDF.',
 pdfError:'Could not open the PDF. Use the published site or http://localhost (file:// blocks the PDF reader).',
@@ -484,7 +495,10 @@ function cfg(){
   return {w,h,m,ov,pw,ph,sx,sy,cols,rows,W,H,req,gW:cols*sx+ov,gH:rows*sy+ov};
 }
 // posição da imagem (mm) no pôster, com zoom e deslocamento do enquadramento
-function place(c,iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height){
+const rotImpar=()=>rot%2===1;
+const dimsEfetivas=(w,h)=>rotImpar()?[h,w]:[w,h];
+function place(c,iw0=img.naturalWidth||img.width,ih0=img.naturalHeight||img.height){
+  const [iw,ih]=dimsEfetivas(iw0,ih0);
   const mode=$('fit').value; let dw=c.W, dh=c.H;
   if(mode!=='stretch'){const s=(mode==='cover'?Math.max:Math.min)(c.W/iw,c.H/ih);dw=iw*s;dh=ih*s;}
   dw*=view.z; dh*=view.z;
@@ -507,7 +521,14 @@ function toGray(x,w,h){ // caminho manual, chamado logo após desenhar o pôster
 function drawPoster(x,c,p,S,tx=0,ty=0){ // desenha a imagem recortada à área do pôster
   x.save();x.beginPath();x.rect(-tx*S,-ty*S,c.W*S,c.H*S);x.clip();
   if(FILTER_OK&&$('pb').checked)x.filter='grayscale(1)';
-  x.drawImage(img,(p.x-tx)*S,(p.y-ty)*S,p.dw*S,p.dh*S);x.restore();
+  if(rot===0){x.drawImage(img,(p.x-tx)*S,(p.y-ty)*S,p.dw*S,p.dh*S);}
+  else{
+    const cx=(p.x+p.dw/2-tx)*S, cy=(p.y+p.dh/2-ty)*S;
+    const dw=(rotImpar()?p.dh:p.dw)*S, dh=(rotImpar()?p.dw:p.dh)*S;
+    x.translate(cx,cy); x.rotate(rot*Math.PI/2);
+    x.drawImage(img,-dw/2,-dh/2,dw,dh);
+  }
+  x.restore();
 }
 // "Todas as páginas": estado do arquivo atual (não persiste). O total do lote
 // é exato mesmo com páginas de tamanhos diferentes: usa a proporção de cada
@@ -515,7 +536,7 @@ function drawPoster(x,c,p,S,tx=0,ty=0){ // desenha a imagem recortada à área d
 const allPagesOn=()=>!!(pdf&&pdf.numPages>1&&$('allpages').checked);
 function sheetsForAspect(aspect,c){
   if($('modo').value!=='cm')return c.cols*c.rows;
-  const reqH=hcmManual?sizeMM.h:sizeMM.w*aspect[1]/aspect[0];
+  const [aw,ah]=dimsEfetivas(aspect[0],aspect[1]); const reqH=hcmManual?sizeMM.h:sizeMM.w*ah/aw;
   return c.cols*Math.max(1,Math.round((Math.max(100,reqH)-c.ov)/c.sy));
 }
 function batchTotal(c){
@@ -528,6 +549,10 @@ async function ensureAspects(){ // proporções de todas as páginas, só quando
   for(let n=1;n<=doc.numPages;n++){const v=(await doc.getPage(n)).getViewport({scale:1});list.push([v.width,v.height]);}
   if(pdf===doc)pdfAspects=list;
 }
+// Estilo das guias: tracejada (padrão, fácil de seguir no corte) ou
+// pontilhada (mais discreta sobre a imagem), a pedido de um usuário.
+function guiaDash(x,w){const pt=$('guiaEstilo').value==='pontilhada';
+  x.lineWidth=pt?w+1:w; x.lineCap=pt?'round':'butt'; x.setLineDash(pt?[.1,7]:[8,6]);}
 function preview(){
   if(!img)return;
   document.body.classList.remove('vazio'); document.body.classList.toggle('pdf',!!pdf);
@@ -536,7 +561,7 @@ function preview(){
   const x=cv.getContext('2d');
   x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height);
   drawPoster(x,c,p,S); toGray(x,cv.width,cv.height);
-  x.strokeStyle='rgba(220,38,38,.85)'; x.lineWidth=2; x.setLineDash([8,6]);
+  x.strokeStyle='rgba(220,38,38,.85)'; guiaDash(x,2);
   x.font='bold 16px system-ui'; x.fillStyle='rgba(220,38,38,.95)';
   for(let j=0;j<c.rows;j++)for(let i=0;i<c.cols;i++){
     x.strokeRect(i*c.sx*S,j*c.sy*S,c.pw*S,c.ph*S);
@@ -544,21 +569,53 @@ function preview(){
   }
   $('pv').hidden=false; $('ph').hidden=true;
   const ch=view.z!==1||Math.abs(view.x)>.01||Math.abs(view.y)>.01;
-  $('advt').textContent=t(ch?'advChanged':'advTitle'); $('centro').disabled=!ch;
-  const eff=Math.round((img.naturalWidth||img.width)/(p.dw/25.4));
+  $('advt').textContent=t(ch?'advChanged':'advTitle'); $('centro').disabled=!ch; $('girar').disabled=busy;
+  const eff=Math.round(dimsEfetivas(img.naturalWidth||img.width,img.naturalHeight||img.height)[0]/(p.dw/25.4));
   // Corte do modo Preencher: fração da imagem fora da área do pôster.
   // Avisar quando é grande, para ninguém imprimir achando que coube tudo.
   const crop=$('fit').value==='cover'?Math.round((1-Math.min(1,c.W/p.dw)*Math.min(1,c.H/p.dh))*100):0;
   const n=c.cols*c.rows, lote=batchTotal(c);
-  msg(t('infoMain',{n,sheet:t(n===1?'sheet':'sheets'),cols:c.cols,rows:c.rows,size:sizePair(c.W,c.H)})
-    +(c.req&&(Math.abs(c.req[0]-c.W)>5||Math.abs(c.req[1]-c.H)>5)?t('infoAdjusted',{size:sizePair(c.req[0],c.req[1])}):'')
-    +t('infoDpi',{eff})+(capped?t('infoCapped'):'')+(eff<100?t('infoLow'):'')
-    +(lote!==null?t('infoBatch',{tp:pdf.numPages,total:lote}):'')
-    +(crop>=10?t('infoCrop',{pct:crop}):''),eff<100||crop>=10);
+  $('statFolhas').textContent=n+' · '+c.cols+' × '+c.rows;
+  $('statTamanho').textContent=sizePair(c.W,c.H);
+  $('statResolucao').textContent='~'+eff+' dpi';
+  $('faixa').hidden=false; $('acoesInfo').hidden=false;
+  msg(((c.req&&(Math.abs(c.req[0]-c.W)>5||Math.abs(c.req[1]-c.H)>5)?t('infoAdjusted',{size:sizePair(c.req[0],c.req[1])}).trim():'')
+    +(capped?t('infoCapped'):'')
+    +(lote!==null?t('infoBatch',{tp:pdf.numPages,total:lote}):'')).trim(),false);
+  // Avisos importantes ganham faixa própria com ícone: em letra miúda
+  // na linha de informações, passavam batido.
+  const avisos=[];
+  if(crop>=10)avisos.push(t('infoCrop',{pct:crop}));
+  if(eff<100)avisos.push(t('infoLowBanner',{eff}));
+  $('avisoTx').textContent=avisos.join(' ');
+  $('aviso').hidden=!avisos.length;
 }
 function resetView(){view={z:1,x:0,y:0};}
 function setZoom(z){if(busy)return;view.z=Math.min(5,Math.max(.5,z));preview();schedRender();}
-function autoH(w,h){asp=[w,h];if($('modo').value==='cm'&&!hcmManual){sizeMM.h=sizeMM.w*h/w;renderSize('hcm');}}
+// Grade inicial pelo formato da imagem: entre grades de 1 a 8 por lado e as
+// duas orientações, escolhe a que menos corta no Preencher, com uma pequena
+// penalidade por afastar do total de folhas atual. Só age enquanto a pessoa
+// não mexer em colunas, linhas ou orientação; escolha manual nunca é desfeita.
+function gradeInteligente(){
+  if(gradeManual||$('modo').value!=='folhas'||!asp)return;
+  const alvo=asp[0]/asp[1], totalAtual=(+$('cols').value||3)*(+$('rows').value||2);
+  let [pw,ph]=$('paper').value==='custom'?[paperMM.w,paperMM.h]:$('paper').value.split(',').map(Number);
+  if(!isFinite(pw)||!isFinite(ph)||pw<=0||ph<=0){pw=210;ph=297;}
+  const m=Math.min(30,Math.max(0,marMM||0)), ov=Math.min(Math.max(0,ovMM||0),Math.min(pw,ph)/2);
+  let melhor=null;
+  for(const ori of ['p','l']){
+    const [w,h]=ori==='l'?[ph,pw]:[pw,ph];
+    const sx=Math.max(10,w-2*m)-ov, sy=Math.max(10,h-2*m)-ov;
+    for(let cols=1;cols<=8;cols++)for(let rows=1;rows<=8;rows++){
+      const aspecto=(cols*sx+ov)/(rows*sy+ov);
+      const corte=1-Math.min(alvo,aspecto)/Math.max(alvo,aspecto);
+      const nota=corte+0.03*Math.abs(cols*rows-totalAtual);
+      if(!melhor||nota<melhor.nota)melhor={nota,ori,cols,rows};
+    }
+  }
+  if(melhor){$('ori').value=melhor.ori;$('cols').value=melhor.cols;$('rows').value=melhor.rows;}
+}
+function autoH(w,h){const [ew,eh]=dimsEfetivas(w,h);asp=[ew,eh];if($('modo').value==='cm'&&!hcmManual){sizeMM.h=sizeMM.w*eh/ew;renderSize('hcm');}}
 // Reduz a imagem de origem uma só vez (fotos de celular passam de 8000 px e pesam na memória);
 // o pôster raramente precisa de mais que isso, e cada folha passava a redesenhar a imagem inteira.
 const MAXSRC=8000;
@@ -573,7 +630,7 @@ function downscaleIfHuge(im){
 function revokeSrc(){if(srcUrl){URL.revokeObjectURL(srcUrl);srcUrl=null;}}
 let pdf=null, rtimer=0, rtoken=0, capped=false, pdfAspects=null, busy=false; // busy: gerando o PDF (trava trocas no meio do lote)
 const MAXSIDE=16000, MAXPX=80e6; // limites seguros de canvas
-function msg(text,warn,key,params){lastMsg=key?{key,params,warn}:null;for(const id of ['info','note']){const e=$(id);e.textContent=text;e.style.color=warn?'var(--warn)':'';}}
+function msg(text,warn,key,params){lastMsg=key?{key,params,warn}:null;const av=$('aviso');if(av)av.hidden=true;for(const id of ['info','note']){const e=$(id);e.textContent=text;e.style.color=warn?'var(--warn)':'';}}
 function load(file){
   if(!file||busy)return;
   if(file.type==='application/pdf'||/\.pdf$/i.test(file.name))return loadPdf(file);
@@ -581,7 +638,7 @@ function load(file){
   pdf=null; pdfAspects=null; capped=false; lastPdfPage=0; $('pdfbox').hidden=true; $('allpages').checked=false;
   revokeSrc();
   const im=new Image();
-  im.onload=()=>{revokeSrc();hcmManual=false;resetView();autoH(im.naturalWidth,im.naturalHeight);img=downscaleIfHuge(im);$('go').disabled=false;preview();};
+  im.onload=()=>{revokeSrc();hcmManual=false;rot=0;resetView();autoH(im.naturalWidth,im.naturalHeight);gradeInteligente();img=downscaleIfHuge(im);$('go').disabled=false;preview();};
   im.onerror=()=>{revokeSrc();msg(t('imgError'),true,'imgError');};
   srcUrl=URL.createObjectURL(file); im.src=srcUrl;
 }
@@ -594,7 +651,7 @@ async function loadPdf(file){
     pdfAspects=null; $('allpages').checked=false; // arquivo novo volta à página única
     $('pg').max=pdf.numPages; $('pg').value=1; $('pn').textContent=pdf.numPages; $('pdfbox').hidden=false;
     $('allRow').hidden=pdf.numPages<=1; // "todas" só faz sentido com mais de uma página
-    resetView(); const v=(await pdf.getPage(1)).getViewport({scale:1}); hcmManual=false; lastPdfPage=1; autoH(v.width,v.height);
+    rot=0; resetView(); const v=(await pdf.getPage(1)).getViewport({scale:1}); hcmManual=false; lastPdfPage=1; autoH(v.width,v.height); gradeInteligente();
     await renderPdf();
   }catch(e){
     pdf=null; pdfAspects=null; $('allpages').checked=false; $('pdfbox').hidden=true;
@@ -609,7 +666,7 @@ async function rasterPage(n,autoSempre,tk,onSize){
   const page=await pdf.getPage(n), v1=page.getViewport({scale:1});
   if(autoSempre)autoH(v1.width,v1.height);
   const c=cfg(), p=place(c,v1.width,v1.height);
-  let sc=p.dw/25.4*(+$('dpi').value||150)/v1.width;
+  let sc=p.dw/25.4*(+$('dpi').value||150)/dimsEfetivas(v1.width,v1.height)[0];
   const lim=Math.min(MAXSIDE/(Math.max(v1.width,v1.height)*sc),Math.sqrt(MAXPX/(v1.width*v1.height*sc*sc)));
   capped=lim<1; if(capped)sc*=lim;
   const vp=page.getViewport({scale:sc}), cv=document.createElement('canvas');
@@ -663,8 +720,8 @@ function buildPDF(pages,c,g){
     obj(P,()=>add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+f(W)+' '+f(H)+'] /Resources << /XObject << /Im '+I+' 0 R >> /Font << /F1 3 0 R >> >> /Contents '+C+' 0 R >>'));
     let s='q '+f(w)+' 0 0 '+f(h)+' '+f(m)+' '+f(y)+' cm /Im Do Q\n';
     if(g&&!pg.nog){
-      s+='0.4 w 0.45 G '+f(m)+' '+f(y)+' '+f(w)+' '+f(h)+' re S\n';
-      (pg.ln||[]).forEach(l=>{s+='[3 3] 0 d '+f(m+l[0]*K)+' '+f(H-m-l[1]*K)+' m '+f(m+l[2]*K)+' '+f(H-m-l[3]*K)+' l S [] 0 d\n';});
+      s+=($('guiaEstilo').value==='pontilhada'?'1 J 0.8 w [0.01 4] 0 d 0.45 G ':'0.4 w 0.45 G ')+f(m)+' '+f(y)+' '+f(w)+' '+f(h)+' re S [] 0 d\n';
+      (pg.ln||[]).forEach(l=>{s+=($('guiaEstilo').value==='pontilhada'?'1 J 0.8 w [0.01 4] 0 d ':'[3 3] 0 d ')+f(m+l[0]*K)+' '+f(H-m-l[1]*K)+' m '+f(m+l[2]*K)+' '+f(H-m-l[3]*K)+' l S [] 0 d\n';});
       if(c.m>=4)s+='BT /F1 7 Tf 0.35 g '+f(m)+' '+f(y+h+3)+' Td ('+pg.label+') Tj ET\n';
     }
     // Lote "todas as páginas": o rótulo com a página de origem sai sempre,
@@ -697,13 +754,13 @@ async function mapPage(c,p,srcPage){ // miniatura do pôster com a numeração d
   x.fillText(t('mapSub',{cols:c.cols,rows:c.rows,size:sizePair(c.W,c.H)})+(c.ov?t('mapOverlap',{ov:fmtDec(c.ov,0)}):''),pad,88);
   x.fillText(t('mapHow'),pad,110);
   x.save(); x.translate((cv.width-c.gW*S)/2,top); drawPoster(x,c,p,S); toGray(x,cv.width,cv.height);
-  x.strokeStyle='#dc2626'; x.lineWidth=2; x.setLineDash([8,6]); x.textAlign='center'; x.textBaseline='middle';
+  x.strokeStyle='#dc2626'; guiaDash(x,2); x.textAlign='center'; x.textBaseline='middle';
   x.font='bold '+Math.round(Math.min(c.pw,c.ph)*S*.3)+'px sans-serif'; x.lineJoin='round';
   for(let j=0;j<c.rows;j++)for(let i=0;i<c.cols;i++){
     x.strokeRect(i*c.sx*S,j*c.sy*S,c.pw*S,c.ph*S);
     const cx=(i*c.sx+c.pw/2)*S, cy=(j*c.sy+c.ph/2)*S, t=String(j*c.cols+i+1);
     x.setLineDash([]); x.lineWidth=8; x.strokeStyle='#fff'; x.strokeText(t,cx,cy); x.fillStyle='#dc2626'; x.fillText(t,cx,cy);
-    x.setLineDash([8,6]); x.lineWidth=2; x.strokeStyle='#dc2626';
+    guiaDash(x,2); x.strokeStyle='#dc2626';
   }
   x.restore();
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));
@@ -862,7 +919,7 @@ $('go').onclick=async()=>{
 };
 
 // Configurações salvas neste navegador (inclui a cor de destaque)
-const IDS=['paper','paperW','paperH','ori','cols','rows','mar','ov','dpi','fit','guides','mapa','pb','modo','wcm','hcm','cor'];
+const IDS=['paper','paperW','paperH','ori','cols','rows','mar','ov','dpi','fit','guides','guiaEstilo','mapa','pb','modo','wcm','hcm','cor'];
 function setVals(o){IDS.forEach(i=>{if(!(i in o))return;const e=$(i);if(e.type==='checkbox')e.checked=!!o[i];else e.value=o[i];});}
 function saveCfg(){const o={v:2,unidade:unit,sizeMM:[sizeMM.w,sizeMM.h],paperMM:[paperMM.w,paperMM.h],marMM,ovMM};IDS.forEach(i=>{const e=$(i);o[i]=e.type==='checkbox'?e.checked:e.value;});try{localStorage.setItem('poster-cfg',JSON.stringify(o));}catch(e){}}
 function loadCfg(){try{const o=JSON.parse(localStorage.getItem('poster-cfg')||'{}');if(o.v!==2)delete o.ov;
@@ -899,20 +956,27 @@ function modoUI(){const cm=$('modo').value==='cm';$('rowF').hidden=cm;$('rowC').
 // na hora de desenhar): não precisam re-rasterizar o PDF.
 const RASTER_IDS=new Set(['paper','paperW','paperH','ori','cols','rows','mar','ov','dpi','fit','modo','wcm','hcm']);
 IDS.filter(i=>i!=='cor').forEach(id=>$(id).addEventListener('input',()=>{
+  if(id==='cols'||id==='rows'||id==='ori')gradeManual=true; // escolha da pessoa: a grade automática não desfaz
   if(id==='wcm'||id==='hcm')syncSize(id); // digitou: o valor exato passa a ser o digitado, na unidade exibida
   if(id==='paperW'||id==='paperH')syncPaper(id);
   if(id==='mar'||id==='ov')syncMarOv(id);
-  if(id==='modo'){hcmManual=false;if(asp)autoH(asp[0],asp[1]);}
+  if(id==='modo'){hcmManual=false;if(asp){const [rw,rh]=dimsEfetivas(asp[0],asp[1]);autoH(rw,rh);}}
   modoUI();paperUI();preview();if(RASTER_IDS.has(id))schedRender();saveCfg();
 }));
 $('hcm').addEventListener('input',()=>{hcmManual=true;}); // altura digitada à mão não é mais sobrescrita pela largura
-$('wcm').addEventListener('input',()=>{if(asp)autoH(asp[0],asp[1]);preview();});
+$('wcm').addEventListener('input',()=>{if(asp){const [rw,rh]=dimsEfetivas(asp[0],asp[1]);autoH(rw,rh);}preview();});
 $('cor').addEventListener('input',()=>{applyCor();saveCfg();});
 $('centro').onclick=()=>{if(busy)return;resetView();preview();schedRender();};
+$('girar').onclick=()=>{if(busy||!img)return;
+  const bruta=asp?(rotImpar()?[asp[1],asp[0]]:asp):null; // asp guarda a proporção efetiva da rotação atual
+  rot=(rot+1)%4;resetView();
+  // altura automática acompanha a nova proporção; altura manual fica como a pessoa deixou
+  if(bruta){autoH(bruta[0],bruta[1]);gradeInteligente();}
+  preview();schedRender();};
 $('reset').onclick=()=>{ // volta só os parâmetros; a imagem carregada continua
   const {cor,...padrao}=DEF; // a cor de destaque não é um parâmetro do pôster: continua como está
-  hcmManual=false; if(lang==='en')padrao.paper='215.9,279.4'; setVals(padrao); sizeMM={w:600,h:600}; paperMM={w:210,h:297}; marMM=5; ovMM=0; renderSize(); renderPaper(); renderMarOv();
-  modoUI(); paperUI(); resetView(); saveCfg(); preview(); schedRender();
+  hcmManual=false; gradeManual=false; if(lang==='en')padrao.paper='215.9,279.4'; setVals(padrao); sizeMM={w:600,h:600}; paperMM={w:210,h:297}; marMM=5; ovMM=0; renderSize(); renderPaper(); renderMarOv();
+  modoUI(); paperUI(); resetView(); gradeInteligente(); saveCfg(); preview(); schedRender();
 };
 let drag=null; const dedos=new Map(); let pinca=0;
 $('pv').addEventListener('pointerdown',e=>{if(!img)return;dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});try{$('pv').setPointerCapture(e.pointerId);}catch(_){}
@@ -976,9 +1040,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('.tools')&&!e.target.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tools').classList.contains('open')){cfgPainel(false);$('engrenagem').focus();}});
 
 function removerImagem(){ // remove a imagem e volta à tela inicial
-  revokeSrc(); img=null; pdf=null; pdfAspects=null; capped=false; asp=null; hcmManual=false; lastPdfPage=0; rtoken++; clearTimeout(rtimer);
+  revokeSrc(); rot=0; img=null; pdf=null; pdfAspects=null; capped=false; asp=null; hcmManual=false; lastPdfPage=0; rtoken++; clearTimeout(rtimer);
   resetView(); $('f').value=''; $('pv').hidden=true; $('ph').hidden=false; $('pdfbox').hidden=true; $('allpages').checked=false;
-  $('go').disabled=true; $('centro').disabled=true; $('advt').textContent=t('advTitle'); $('info').textContent=''; lastMsg=null;
+  $('go').disabled=true; $('centro').disabled=true; $('girar').disabled=true; $('faixa').hidden=true; $('acoesInfo').hidden=true; $('advt').textContent=t('advTitle'); $('info').textContent=''; lastMsg=null;
   $('note').textContent=t('noteDefault'); $('note').style.color='';
   document.body.classList.add('vazio'); document.body.classList.remove('pdf');
 }
