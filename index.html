@@ -78,7 +78,7 @@ body:not(.vazio):not(.pdf) .panel>.grp:first-child+.grp{margin-top:0;padding-top
 .priv{font-size:12.5px;color:var(--mu);text-align:center;margin:10px 0 0}
 .stage{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow:hidden}
 .table{display:flex;align-items:center;justify-content:center;min-height:440px;padding:28px;background-color:var(--table);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
-#pv{display:block;max-width:100%;height:auto;background:#fff;border-radius:2px;box-shadow:0 1px 2px #0003,0 12px 32px -8px #0004}
+#pv{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;margin:0 auto;background:#fff;border-radius:2px;box-shadow:0 1px 2px #0003,0 12px 32px -8px #0004}
 .ph{text-align:center;color:var(--mu);max-width:260px}
 .ph svg{width:96px;height:auto;margin-bottom:12px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;border-top:1px solid var(--bd);min-height:52px}
@@ -244,7 +244,7 @@ h1{font-size:32px}
 <p class="hint" data-i18n="guidesHint">A prévia sempre mostra as divisões. Guias e mapa afetam só o PDF; o preto e branco aparece também na prévia.</p>
 <div style="margin-top:12px"><button id="calib" class="mini" type="button" data-i18n="calibBtn">Página de calibração</button></div>
 <p class="hint" data-i18n="calibHint">Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.</p>
-<h2 class="gt" style="margin-top:20px" data-i18n="enquadramento">Enquadramento</h2><label for="zoom" data-i18n="zoom">Zoom</label><input id="zoom" name="zoom" type="range" min="50" max="500" value="100"><p class="hint" data-i18n="zoomHint">Arraste a prévia para mover a imagem — funciona sempre, sem precisar abrir esta seção. A roda do mouse também dá zoom quando esta seção está aberta. Para voltar ao automático, use "Centralizar imagem".</p></details>
+<h2 class="gt" style="margin-top:20px" data-i18n="enquadramento">Enquadramento</h2><p class="hint" data-i18n="zoomHint">Arraste a prévia para mover a imagem — funciona sempre, sem precisar abrir esta seção. A roda do mouse também dá zoom quando esta seção está aberta. Para voltar ao automático, use "Centralizar imagem".</p></details>
 <div class="acts"><button id="go" disabled data-i18n="go">Gerar PDF</button><button id="limpar" class="trash" type="button" title="Remover imagem e escolher outra" aria-label="Remover imagem e escolher outra" data-i18n-title="limparTitle" data-i18n-aria="limparTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12a1.5 1.5 0 001.5 1.4h6.4a1.5 1.5 0 001.5-1.4l.8-12M10 11v5.5M14 11v5.5"/></svg></button></div>
 <p class="priv"><span data-i18n="privText">Tudo é processado no seu navegador. Nada é enviado.</span> <a href="https://github.com/leviss64/poster-em-folhas" style="color:inherit" data-i18n="sourceLink">Código-fonte (AGPLv3)</a></p>
 <button id="reset" class="link" type="button" title="Volta as configurações de folhas e impressão. A cor de destaque não muda." data-i18n-title="resetTitle" data-i18n="reset">Restaurar padrões</button>
@@ -310,7 +310,7 @@ calibBtn:'Página de calibração',calibHint:'Baixa uma folha com réguas para c
 calibTitle:'Página de calibração',calibRef:'{mm} mm',calibFile:'calibracao.pdf',
 calibHow:'Imprima esta página em 100% (tamanho real), sem “ajustar à página”. Meça a linha abaixo com uma régua: ela tem exatamente {mm} mm. Se medir outro valor, ajuste a escala na janela de impressão. Exemplo: mediu 97 mm numa linha de 100 mm, imprima com escala de 103% (100 ÷ 97 × 100).',
 enquadramento:'Enquadramento',zoom:'Zoom',
-zoomHint:'Arraste a prévia para mover a imagem — funciona sempre, sem precisar abrir esta seção. A roda do mouse também dá zoom quando esta seção está aberta. Para voltar ao automático, use "Centralizar imagem".',
+zoomHint:'Arraste a prévia para mover a imagem e use dois dedos (ou a roda do mouse com esta seção aberta) para dar zoom. Para voltar ao automático, use "Centralizar imagem".',
 go:'Gerar PDF',generating:'Gerando folha {n} de {total}...',generatingPage:'Gerando página {p} de {tp}, folha {n} de {total}...',genError:'Não foi possível gerar o PDF. Tente de novo.',limparTitle:'Remover imagem e escolher outra',
 privText:'Tudo é processado no seu navegador. Nada é enviado.',sourceLink:'Código-fonte (AGPLv3)',
 reset:'Restaurar padrões',resetTitle:'Volta as configurações de folhas e impressão. A cor de destaque não muda.',
@@ -370,7 +370,7 @@ calibBtn:'Calibration page',calibHint:'Downloads a sheet with rulers so you can 
 calibTitle:'Calibration page',calibRef:'{mm} mm',calibFile:'calibration.pdf',
 calibHow:'Print this page at 100% (actual size), without “fit to page”. Measure the line below with a ruler: it is exactly {mm} mm ({inch} in). If it measures differently, adjust the scale in the print dialog. Example: if a 100 mm line measures 97 mm, print at 103% scale (100 ÷ 97 × 100).',
 enquadramento:'Framing',zoom:'Zoom',
-zoomHint:'Drag the preview to move the image — it always works, no need to open this section. The mouse wheel also zooms while this section is open. To return to automatic framing, use "Center image".',
+zoomHint:'Drag the preview to move the image and pinch with two fingers (or use the mouse wheel while this section is open) to zoom. To return to automatic framing, use "Center image".',
 go:'Generate PDF',generating:'Generating sheet {n} of {total}...',generatingPage:'Generating page {p} of {tp}, sheet {n} of {total}...',genError:'Could not generate the PDF. Please try again.',limparTitle:'Remove image and choose another',
 privText:'Everything is processed in your browser. Nothing is uploaded.',sourceLink:'Source code (AGPLv3)',
 reset:'Restore defaults',resetTitle:'Restores the sheet and printing settings. The accent color does not change.',
@@ -556,8 +556,8 @@ function preview(){
     +(lote!==null?t('infoBatch',{tp:pdf.numPages,total:lote}):'')
     +(crop>=10?t('infoCrop',{pct:crop}):''),eff<100||crop>=10);
 }
-function resetView(){view={z:1,x:0,y:0};$('zoom').value=100;}
-function setZoom(z){if(busy)return;view.z=Math.min(5,Math.max(.5,z));$('zoom').value=Math.round(view.z*100);preview();schedRender();}
+function resetView(){view={z:1,x:0,y:0};}
+function setZoom(z){if(busy)return;view.z=Math.min(5,Math.max(.5,z));preview();schedRender();}
 function autoH(w,h){asp=[w,h];if($('modo').value==='cm'&&!hcmManual){sizeMM.h=sizeMM.w*h/w;renderSize('hcm');}}
 // Reduz a imagem de origem uma só vez (fotos de celular passam de 8000 px e pesam na memória);
 // o pôster raramente precisa de mais que isso, e cada folha passava a redesenhar a imagem inteira.
@@ -908,21 +908,28 @@ IDS.filter(i=>i!=='cor').forEach(id=>$(id).addEventListener('input',()=>{
 $('hcm').addEventListener('input',()=>{hcmManual=true;}); // altura digitada à mão não é mais sobrescrita pela largura
 $('wcm').addEventListener('input',()=>{if(asp)autoH(asp[0],asp[1]);preview();});
 $('cor').addEventListener('input',()=>{applyCor();saveCfg();});
-$('zoom').addEventListener('input',()=>setZoom($('zoom').value/100));
 $('centro').onclick=()=>{if(busy)return;resetView();preview();schedRender();};
 $('reset').onclick=()=>{ // volta só os parâmetros; a imagem carregada continua
   const {cor,...padrao}=DEF; // a cor de destaque não é um parâmetro do pôster: continua como está
   hcmManual=false; if(lang==='en')padrao.paper='215.9,279.4'; setVals(padrao); sizeMM={w:600,h:600}; paperMM={w:210,h:297}; marMM=5; ovMM=0; renderSize(); renderPaper(); renderMarOv();
   modoUI(); paperUI(); resetView(); saveCfg(); preview(); schedRender();
 };
-let drag=null;
-$('pv').addEventListener('pointerdown',e=>{if(!img)return;drag={x:e.clientX,y:e.clientY};$('pv').setPointerCapture(e.pointerId);});
+let drag=null; const dedos=new Map(); let pinca=0;
+$('pv').addEventListener('pointerdown',e=>{if(!img)return;dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});try{$('pv').setPointerCapture(e.pointerId);}catch(_){}
+  if(dedos.size===2){const [a,b]=[...dedos.values()];pinca=Math.hypot(a.x-b.x,a.y-b.y);drag=null;}
+  else drag={x:e.clientX,y:e.clientY};});
 $('pv').addEventListener('pointermove',e=>{
-  if(!drag||!img)return;
+  if(!dedos.has(e.pointerId))return; dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(dedos.size===2&&pinca){const [a,b]=[...dedos.values()],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d>0){setZoom(view.z*d/pinca);pinca=d;}return;}
+  if(!drag)return;
   const f=cfg().gW/$('pv').clientWidth;
   view.x+=(e.clientX-drag.x)*f; view.y+=(e.clientY-drag.y)*f; drag={x:e.clientX,y:e.clientY}; preview();
 });
-$('pv').addEventListener('pointerup',()=>{if(drag){drag=null;schedRender();}});
+const soltaDedo=e=>{dedos.delete(e.pointerId);if(dedos.size<2)pinca=0;
+  if(dedos.size===1){const [a]=[...dedos.values()];drag={x:a.x,y:a.y};}else{drag=null;schedRender();}};
+$('pv').addEventListener('pointerup',soltaDedo);
+$('pv').addEventListener('pointercancel',soltaDedo);
 $('pv').addEventListener('wheel',e=>{if(!$('adv').open)return;e.preventDefault();setZoom(view.z*(e.deltaY<0?1.08:1/1.08));},{passive:false});
 addEventListener('paste',e=>{ // Ctrl+V com imagem ou PDF copiado
   const f=[...(e.clipboardData?e.clipboardData.files:[])].find(f=>f.type.startsWith('image/')||f.type==='application/pdf');
