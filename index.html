@@ -228,8 +228,8 @@ h1{font-size:32px}
 <details id="adv" class="grp adv"><summary id="advt" data-i18n="advTitle">Ajuste fino</summary>
 <p class="hint" data-i18n="advHint">Opcional: os valores padrão já funcionam bem.</p>
 <h2 class="gt" data-i18n="impressao">Impressão</h2>
-<div class="r"><div><label for="mar" data-i18n="margem">Margem (mm)</label><input id="mar" name="mar" inputmode="decimal" autocomplete="off" type="number" min="0" max="30" value="5"></div>
-<div><label for="ov" data-i18n="sobreposicao">Sobreposição (mm)</label><input id="ov" name="ov" inputmode="decimal" autocomplete="off" type="number" min="0" max="40" value="0"></div>
+<div class="r"><div><label for="mar" id="lmar">Margem (mm)</label><input id="mar" name="mar" inputmode="decimal" autocomplete="off" type="number" min="0" max="30" value="5"></div>
+<div><label for="ov" id="lov">Sobreposição (mm)</label><input id="ov" name="ov" inputmode="decimal" autocomplete="off" type="number" min="0" max="40" value="0"></div>
 <div><label for="dpi" data-i18n="resolucao">Resolução (dpi)</label><input id="dpi" name="dpi" inputmode="decimal" autocomplete="off" type="number" min="72" max="300" value="150"></div></div>
 <p class="hint" data-i18n="ovHint">Sobreposição repete uma faixa entre folhas vizinhas para facilitar a colagem. Com 0, as folhas se unem borda a borda.</p>
 <label for="fit" data-i18n="ajusteImagem">Ajuste da imagem</label>
@@ -278,6 +278,9 @@ let sizeMM={w:600,h:600};
 // Papel personalizado exato em mm, mesmo espírito: alternar a unidade só muda a
 // exibição arredondada. Padrão A4, para partir de um tamanho conhecido.
 let paperMM={w:210,h:297};
+// Margem e sobreposição exatas em mm, mesmo espírito: em polegadas os campos
+// mostram o valor convertido, sem degradar o exato ao alternar a unidade.
+let marMM=5, ovMM=0;
 const I18N={
 pt:{
 docTitle:'Pôster em folhas: divida imagem ou PDF em folhas A4 para imprimir',
@@ -294,7 +297,7 @@ pdfPage:'Página do PDF',pdfOf:'de',pdfAll:'Todas as páginas',folhas:'Folhas',p
 definirPor:'Definir por',unitGroupAria:'Unidade do tamanho final',unitCmAria:'Centímetros',unitInAria:'Polegadas',
 modoFolhas:'Número de folhas',modoCm:'Tamanho final ({u})',colunas:'Colunas',linhas:'Linhas',width:'Largura ({u})',height:'Altura ({u})',
 advTitle:'Ajuste fino',advChanged:'Ajuste fino (enquadramento alterado)',advHint:'Opcional: os valores padrão já funcionam bem.',
-impressao:'Impressão',margem:'Margem (mm)',sobreposicao:'Sobreposição (mm)',resolucao:'Resolução (dpi)',
+impressao:'Impressão',margem:'Margem ({u})',sobreposicao:'Sobreposição ({u})',resolucao:'Resolução (dpi)',
 ovHint:'Sobreposição repete uma faixa entre folhas vizinhas para facilitar a colagem. Com 0, as folhas se unem borda a borda.',
 ajusteImagem:'Ajuste da imagem',fitCover:'Preencher (corta as bordas)',fitContain:'Caber inteira (sobra branco)',fitStretch:'Esticar',
 guidesLbl:'Imprimir guias e numeração nas folhas',mapaLbl:'Mapa de montagem na 1ª página',pbLbl:'Imprimir em preto e branco',
@@ -329,7 +332,7 @@ sheet:'folha',sheets:'folhas',
 infoMain:'{n} {sheet} ({cols} × {rows}). Pôster final de {size}.',
 infoAdjusted:' Ajustado a um número inteiro de folhas (pedido: {size}).',
 infoDpi:' Resolução efetiva: ~{eff} dpi.',infoCapped:' Limitada pelo navegador.',infoLow:' Baixa para este tamanho.',
-infoBatch:' Lote: {tp} páginas, {total} folhas no total.',
+infoBatch:' Lote: {tp} páginas, {total} folhas no total.',infoCrop:' Atenção: o modo Preencher está cortando cerca de {pct}% da imagem. No Ajuste fino dá para caber inteira ou enquadrar.',
 unsupported:'Formato não suportado. Use uma imagem ou PDF.',imgError:'Não foi possível abrir a imagem.',
 pdfLoading:'Carregando PDF...',pdfPassword:'PDF protegido por senha.',
 pdfError:'Não foi possível abrir o PDF. Use o site publicado ou http://localhost (file:// bloqueia o leitor de PDF).',
@@ -354,7 +357,7 @@ pdfPage:'PDF page',pdfOf:'of',pdfAll:'All pages',folhas:'Sheets',papel:'Paper',c
 definirPor:'Define by',unitGroupAria:'Final size unit',unitCmAria:'Centimeters',unitInAria:'Inches',
 modoFolhas:'Number of sheets',modoCm:'Final size ({u})',colunas:'Columns',linhas:'Rows',width:'Width ({u})',height:'Height ({u})',
 advTitle:'Fine tuning',advChanged:'Fine tuning (framing changed)',advHint:'Optional: the default values already work well.',
-impressao:'Printing',margem:'Margin (mm)',sobreposicao:'Overlap (mm)',resolucao:'Resolution (dpi)',
+impressao:'Printing',margem:'Margin ({u})',sobreposicao:'Overlap ({u})',resolucao:'Resolution (dpi)',
 ovHint:'Overlap repeats a strip between neighboring sheets to make gluing easier. At 0, sheets meet edge to edge.',
 ajusteImagem:'Image fit',fitCover:'Fill (crops the edges)',fitContain:'Fit whole image (white space)',fitStretch:'Stretch',
 guidesLbl:'Print guides and numbering on the sheets',mapaLbl:'Assembly map on the 1st page',pbLbl:'Print in black and white',
@@ -373,7 +376,7 @@ artP:'This tool splits an image or a PDF (one page, or all of them at once) into
 artLi1:'Load the image or PDF.',artLi2:'Choose the paper and set the final size in inches or the number of sheets.',
 artLi3:'Check the preview: the dashed lines show the cuts and the numbers show the order.',
 artLi4:'Click “Generate PDF”, print at 100% (without “fit to page”), and assemble.',
-artEx:'Example: 3 columns × 2 rows of A4 sheets in portrait, with a 5 mm margin, make a poster of about 23.6 × 22.4 in.',
+artEx:'Example: 3 columns × 2 rows of A4 sheets in portrait, with a 5 mm margin, make a poster of about 23.6 × 22.6 in.',
 faqH2:'Frequently asked questions',
 faq1q:'Are my files uploaded to a server?',faq1a:'No. All processing happens in your browser; the image or PDF never leaves your device.',
 faq2q:'Does it work without internet?',faq2a:'Yes. After the first visit, the site can be installed as an app (“Install app” button, at the top) and used offline. The PDF reader is included from the start, so even your first PDF opens without internet.',
@@ -389,7 +392,7 @@ sheet:'sheet',sheets:'sheets',
 infoMain:'{n} {sheet} ({cols} × {rows}). Final poster: {size}.',
 infoAdjusted:' Adjusted to a whole number of sheets (requested: {size}).',
 infoDpi:' Effective resolution: ~{eff} dpi.',infoCapped:' Limited by the browser.',infoLow:' Low for this size.',
-infoBatch:' Batch: {tp} pages, {total} sheets in total.',
+infoBatch:' Batch: {tp} pages, {total} sheets in total.',infoCrop:' Warning: Fill mode is cropping about {pct}% of the image. Under Fine tuning you can fit the whole image or reframe it.',
 unsupported:'Unsupported format. Use an image or PDF.',imgError:'Could not open the image.',
 pdfLoading:'Loading PDF...',pdfPassword:'Password-protected PDF.',
 pdfError:'Could not open the PDF. Use the published site or http://localhost (file:// blocks the PDF reader).',
@@ -412,6 +415,8 @@ const clampPaper=v=>Math.min(2000,Math.max(50,v));
 function renderPaper(){for(const [id,k] of [['paperW','w'],['paperH','h']])$(id).value=Math.round(paperMM[k]/unitF()*10)/10;}
 function syncPaper(id){const v=parseFloat($(id).value);if(isFinite(v)&&v>0)paperMM[id==='paperW'?'w':'h']=clampPaper(v*unitF());}
 function paperUI(){$('rowPaper').hidden=$('paper').value!=='custom';}
+function renderMarOv(){$('mar').value=unit==='in'?Math.round(marMM/25.4*100)/100:marMM;$('ov').value=unit==='in'?Math.round(ovMM/25.4*100)/100:ovMM;}
+function syncMarOv(id){const v=parseFloat($(id).value);if(isFinite(v)&&v>=0){const mm=unit==='in'?v*25.4:v;if(id==='mar')marMM=Math.min(30,mm);else ovMM=Math.min(40,mm);}}
 let lastMsg=null, generando=null;
 function syncTema(){const r=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
   const dark=r.dataset.theme?r.dataset.theme==='dark':mq.matches;
@@ -420,6 +425,9 @@ function syncUnitUI(){
   $('ucm').setAttribute('aria-pressed',unit==='cm'); $('uin').setAttribute('aria-pressed',unit==='in');
   $('lwcm').textContent=t('width',{u:unitLbl()}); $('lhcm').textContent=t('height',{u:unitLbl()});
   $('lpaperW').textContent=t('width',{u:unitLbl()}); $('lpaperH').textContent=t('height',{u:unitLbl()});
+  $('lmar').textContent=t('margem',{u:unit==='in'?unitLbl():'mm'}); $('lov').textContent=t('sobreposicao',{u:unit==='in'?unitLbl():'mm'});
+  $('mar').max=unit==='in'?1.18:30; $('mar').step=unit==='in'?0.01:1;
+  $('ov').max=unit==='in'?1.57:40; $('ov').step=unit==='in'?0.01:1;
   $('modoCm').textContent=t('modoCm',{u:unitLbl()});
   for(const id of ['wcm','hcm']){const e=$(id);e.min=unit==='in'?4:10;e.step=unit==='in'?0.1:1;}
   for(const id of ['paperW','paperH']){const e=$(id);e.min=unit==='in'?2:5;e.max=unit==='in'?78.7:200;e.step=0.1;}
@@ -427,7 +435,7 @@ function syncUnitUI(){
 function setUnit(u,convert=true){
   if(u!=='cm'&&u!=='in')return;
   unit=u; try{localStorage.setItem('unidade',u);}catch(e){}
-  renderSize(); renderPaper(); syncUnitUI(); // só reexibe os tamanhos exatos na nova unidade, sem arredondar os valores guardados
+  renderSize(); renderPaper(); renderMarOv(); syncUnitUI(); // só reexibe os tamanhos exatos na nova unidade, sem arredondar os valores guardados
   if(convert){preview();schedRender();saveCfg();}
 }
 function applyLang(l,save=true){
@@ -455,11 +463,11 @@ function cfg(){
   if(!isFinite(w)||!isFinite(h)||w<=0||h<=0){w=210;h=297;} // valor inesperado no select: volta ao A4, nunca NaN
   w=clampPaper(w); h=clampPaper(h);
   if($('ori').value==='l')[w,h]=[h,w];
-  const m=Math.min(30,Math.max(0,+$('mar').value||0));
+  const m=Math.min(30,Math.max(0,marMM||0));
   // Área imprimível mínima de 10 mm: papel pequeno com margem grande não gera
   // pw/ph zero ou negativos (que quebrariam prévia, mapa e geração).
   const pw=Math.max(10,w-2*m), ph=Math.max(10,h-2*m);
-  const ov=Math.min(Math.max(0,+$('ov').value||0),Math.min(pw,ph)/2), sx=pw-ov, sy=ph-ov;
+  const ov=Math.min(Math.max(0,ovMM||0),Math.min(pw,ph)/2), sx=pw-ov, sy=ph-ov;
   let cols,rows,W,H,req=null;
   if($('modo').value==='cm'){
     req=[Math.max(100,sizeMM.w),Math.max(100,sizeMM.h)]; // tamanho exato guardado, sem passar pelo arredondamento da exibição
@@ -534,11 +542,15 @@ function preview(){
   const ch=view.z!==1||Math.abs(view.x)>.01||Math.abs(view.y)>.01;
   $('advt').textContent=t(ch?'advChanged':'advTitle'); $('centro').disabled=!ch;
   const eff=Math.round((img.naturalWidth||img.width)/(p.dw/25.4));
+  // Corte do modo Preencher: fração da imagem fora da área do pôster.
+  // Avisar quando é grande, para ninguém imprimir achando que coube tudo.
+  const crop=$('fit').value==='cover'?Math.round((1-Math.min(1,c.W/p.dw)*Math.min(1,c.H/p.dh))*100):0;
   const n=c.cols*c.rows, lote=batchTotal(c);
   msg(t('infoMain',{n,sheet:t(n===1?'sheet':'sheets'),cols:c.cols,rows:c.rows,size:sizePair(c.W,c.H)})
     +(c.req&&(Math.abs(c.req[0]-c.W)>5||Math.abs(c.req[1]-c.H)>5)?t('infoAdjusted',{size:sizePair(c.req[0],c.req[1])}):'')
     +t('infoDpi',{eff})+(capped?t('infoCapped'):'')+(eff<100?t('infoLow'):'')
-    +(lote!==null?t('infoBatch',{tp:pdf.numPages,total:lote}):''),eff<100);
+    +(lote!==null?t('infoBatch',{tp:pdf.numPages,total:lote}):'')
+    +(crop>=10?t('infoCrop',{pct:crop}):''),eff<100||crop>=10);
 }
 function resetView(){view={z:1,x:0,y:0};$('zoom').value=100;}
 function setZoom(z){if(busy)return;view.z=Math.min(5,Math.max(.5,z));$('zoom').value=Math.round(view.z*100);preview();schedRender();}
@@ -848,19 +860,22 @@ $('go').onclick=async()=>{
 // Configurações salvas neste navegador (inclui a cor de destaque)
 const IDS=['paper','paperW','paperH','ori','cols','rows','mar','ov','dpi','fit','guides','mapa','pb','modo','wcm','hcm','cor'];
 function setVals(o){IDS.forEach(i=>{if(!(i in o))return;const e=$(i);if(e.type==='checkbox')e.checked=!!o[i];else e.value=o[i];});}
-function saveCfg(){const o={v:2,unidade:unit,sizeMM:[sizeMM.w,sizeMM.h],paperMM:[paperMM.w,paperMM.h]};IDS.forEach(i=>{const e=$(i);o[i]=e.type==='checkbox'?e.checked:e.value;});try{localStorage.setItem('poster-cfg',JSON.stringify(o));}catch(e){}}
+function saveCfg(){const o={v:2,unidade:unit,sizeMM:[sizeMM.w,sizeMM.h],paperMM:[paperMM.w,paperMM.h],marMM,ovMM};IDS.forEach(i=>{const e=$(i);o[i]=e.type==='checkbox'?e.checked:e.value;});try{localStorage.setItem('poster-cfg',JSON.stringify(o));}catch(e){}}
 function loadCfg(){try{const o=JSON.parse(localStorage.getItem('poster-cfg')||'{}');if(o.v!==2)delete o.ov;
   const src=(o.unidade==='cm'||o.unidade==='in')?o.unidade:'cm'; // cfg antigo, sem unidade, foi salvo em cm
   setVals(o);
+  if(!('paper' in o)&&lang==='en')$('paper').value='215.9,279.4'; // primeira visita em inglês: Carta, o papel de lá
   if($('paper').value==='')$('paper').value='210,297'; // papel salvo que não existe mais nas opções: A4
+  marMM=isFinite(o.marMM)?Math.min(30,Math.max(0,o.marMM)):(isFinite(parseFloat(o.mar))?Math.min(30,Math.max(0,parseFloat(o.mar))):5);
+  ovMM=isFinite(o.ovMM)?Math.min(40,Math.max(0,o.ovMM)):(o.v===2&&isFinite(parseFloat(o.ov))?Math.min(40,Math.max(0,parseFloat(o.ov))):0);
   if(Array.isArray(o.sizeMM)&&o.sizeMM.length===2&&o.sizeMM.every(v=>isFinite(v)&&v>0))sizeMM={w:o.sizeMM[0],h:o.sizeMM[1]};
   else{const f=src==='in'?25.4:10,wv=parseFloat(o.wcm),hv=parseFloat(o.hcm);
     sizeMM={w:isFinite(wv)&&wv>0?wv*f:600,h:isFinite(hv)&&hv>0?hv*f:600};}
   if(Array.isArray(o.paperMM)&&o.paperMM.length===2&&o.paperMM.every(v=>isFinite(v)&&v>0))paperMM={w:clampPaper(o.paperMM[0]),h:clampPaper(o.paperMM[1])};
   else{const f=src==='in'?25.4:10,wv=parseFloat(o.paperW),hv=parseFloat(o.paperH);
     paperMM={w:isFinite(wv)&&wv>0?clampPaper(wv*f):210,h:isFinite(hv)&&hv>0?clampPaper(hv*f):297};}
-  renderSize(); renderPaper(); paperUI();
-}catch(e){renderSize();renderPaper();paperUI();}} // v2: ignora a sobreposição salva por versões antigas
+  renderSize(); renderPaper(); renderMarOv(); paperUI();
+}catch(e){renderSize();renderPaper();renderMarOv();paperUI();}} // v2: ignora a sobreposição salva por versões antigas
 const TC=document.querySelector('meta[name="theme-color"]');
 function applyCor(){
   const v=$('cor').value, n=parseInt(v.slice(1),16), L=.299*(n>>16)+.587*(n>>8&255)+.114*(n&255), r=document.documentElement.style;
@@ -882,6 +897,7 @@ const RASTER_IDS=new Set(['paper','paperW','paperH','ori','cols','rows','mar','o
 IDS.filter(i=>i!=='cor').forEach(id=>$(id).addEventListener('input',()=>{
   if(id==='wcm'||id==='hcm')syncSize(id); // digitou: o valor exato passa a ser o digitado, na unidade exibida
   if(id==='paperW'||id==='paperH')syncPaper(id);
+  if(id==='mar'||id==='ov')syncMarOv(id);
   if(id==='modo'){hcmManual=false;if(asp)autoH(asp[0],asp[1]);}
   modoUI();paperUI();preview();if(RASTER_IDS.has(id))schedRender();saveCfg();
 }));
@@ -892,7 +908,7 @@ $('zoom').addEventListener('input',()=>setZoom($('zoom').value/100));
 $('centro').onclick=()=>{if(busy)return;resetView();preview();schedRender();};
 $('reset').onclick=()=>{ // volta só os parâmetros; a imagem carregada continua
   const {cor,...padrao}=DEF; // a cor de destaque não é um parâmetro do pôster: continua como está
-  hcmManual=false; setVals(padrao); sizeMM={w:600,h:600}; paperMM={w:210,h:297}; renderSize(); renderPaper();
+  hcmManual=false; if(lang==='en')padrao.paper='215.9,279.4'; setVals(padrao); sizeMM={w:600,h:600}; paperMM={w:210,h:297}; marMM=5; ovMM=0; renderSize(); renderPaper(); renderMarOv();
   modoUI(); paperUI(); resetView(); saveCfg(); preview(); schedRender();
 };
 let drag=null;
