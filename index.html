@@ -633,7 +633,7 @@ function preview(){
   }
   $('pv').hidden=false; $('ph').hidden=true;
   const ch=view.z!==1||Math.abs(view.x)>.01||Math.abs(view.y)>.01;
-  $('advt').textContent=t(ch?'advChanged':'advTitle'); $('centro').disabled=!ch; $('girar').disabled=busy; $('girarEsq').disabled=busy;
+  $('advt').textContent=t('advTitle'); $('centro').disabled=!ch; $('girar').disabled=busy; $('girarEsq').disabled=busy;
   const eff=Math.round(dimsEfetivas(img.naturalWidth||img.width,img.naturalHeight||img.height)[0]/(p.dw/25.4));
   // Corte do modo Preencher: fração da imagem fora da área do pôster.
   // Avisar quando é grande, para ninguém imprimir achando que coube tudo.
