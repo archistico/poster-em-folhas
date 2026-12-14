@@ -82,19 +82,23 @@ body:not(.vazio):not(.pdf) .panel>.grp:first-child+.grp{margin-top:0;padding-top
 #pv{display:block;max-width:100%;max-height:100%;width:auto;height:auto;margin:0 auto;background:#fff;border-radius:2px;box-shadow:0 1px 2px #0003,0 12px 32px -8px #0004}
 .ph{text-align:center;color:var(--mu);max-width:260px}
 .ph svg{width:96px;height:auto;margin-bottom:12px}
-.aviso{display:flex;gap:11px;align-items:flex-start;margin:14px 18px 0;background:color-mix(in srgb,var(--warn) 10%,var(--card));border:1.5px solid color-mix(in srgb,var(--warn) 55%,var(--card));border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.5;color:var(--tx)}
+.aviso{display:flex;gap:11px;align-items:flex-start;margin:14px 18px 0;background:color-mix(in srgb,var(--warn) 10%,var(--card));border:1.5px solid color-mix(in srgb,var(--warn) 55%,var(--card));border-radius:12px;padding:13px 15px;font-size:15.5px;line-height:1.5;color:var(--tx)}
 .aviso svg{width:22px;height:22px;stroke:var(--warn);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;margin-top:1px}
 .aviso[hidden]{display:none}
 .info-box{display:flex;gap:11px;align-items:flex-start;background:color-mix(in srgb,var(--ac) 7%,var(--card));border:1.5px solid color-mix(in srgb,var(--ac) 40%,var(--card));border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.5;color:var(--tx);text-align:left}
 .info-box svg{width:22px;height:22px;stroke:var(--ac);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;margin-top:1px}
-.info-tab{width:calc(100% - 36px);border-collapse:separate;border-spacing:0;margin:14px 18px 0;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.info-tab{display:grid;grid-template-columns:repeat(4,1fr);margin:18px;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
 .info-tab[hidden]{display:none}
-.info-tab th{background:color-mix(in srgb,var(--ac) 6%,var(--card));color:var(--mu);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;text-align:center;border-bottom:1px solid var(--bd);font-weight:600}
-.info-tab td{padding:11px 12px;text-align:center;font-weight:700;font-size:16px;white-space:nowrap}
-.info-tab th+th,.info-tab td+td{border-left:1px solid var(--bd)}
-.acoes-info{display:flex;gap:8px;justify-content:flex-end;margin:12px 18px 16px}
+.info-tab .cel{padding:14px 12px;text-align:center}
+.info-tab .cel+.cel{border-left:1px solid var(--bd)}
+.info-tab .rot{display:block;color:var(--mu);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.info-tab .val{display:block;font-weight:700;font-size:18px;white-space:nowrap}
+.table{position:relative}
+.acoes-info{position:absolute;top:18px;right:18px;display:flex;gap:8px;z-index:5}
+.acoes-info .mini{width:42px;height:42px;padding:0;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(4px)}
+.acoes-info .mini svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .acoes-info[hidden]{display:none}
-@media(max-width:640px){.info-tab td{font-size:14.5px;padding:10px 6px}.info-tab th{padding:8px 6px}.acoes-info .mini{flex:1}}.faixa .acoes{margin-left:0;width:100%}.faixa .acoes .mini{flex:1}}
+@media(max-width:640px){.info-tab{grid-template-columns:1fr 1fr}.info-tab .cel{padding:14px 8px}.info-tab .cel:nth-child(3){border-left:none}.info-tab .cel:nth-child(n+3){border-top:1px solid var(--bd)}.info-tab .val{font-size:17px}}.faixa .acoes{margin-left:0;width:100%}.faixa .acoes .mini{flex:1}}
 #info{margin:10px 18px 14px;font-size:13.5px;color:var(--mu)}#info:empty{display:none}
 .mini{flex:none;height:32px;padding:0 12px;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--tx);font:inherit;font-size:13px;cursor:pointer;transition:border-color .15s}
 .mini:hover:not(:disabled){border-color:var(--ac)}.mini:disabled{opacity:.4;cursor:default}
@@ -226,7 +230,7 @@ h1{font-size:32px}
 .stepper .passos svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
-.calib-row{display:flex;gap:10px;align-items:center;margin-top:12px}.calib-row .mini{flex:0 1 auto;height:46px;padding:0 9px;border-radius:12px;font-size:12.5px;font-weight:550;white-space:nowrap}
+.calib-row{display:flex;gap:12px;align-items:center;margin-top:0}.calib-row .mini{flex:0 1 auto;height:46px;padding:0 9px;border-radius:12px;font-size:12.5px;font-weight:550;white-space:nowrap}
 .campo-calib{position:relative;flex:1 1 140px;min-width:132px}
 .campo-calib input{padding-right:44px;padding-left:12px}.campo-calib input::placeholder{font-size:13px}
 .q-btn{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:999px;border:1px solid var(--bd);background:color-mix(in srgb,var(--ac) 8%,var(--card));color:var(--ac);font-weight:700;font-size:14px;display:grid;place-items:center;cursor:pointer;transition:opacity .15s}
@@ -246,6 +250,32 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .tools .theme{justify-self:end}
 .tools .pop{top:calc(100% + 8px)}
 }
+
+/* Escala única de espaçamento: 6 / 12 / 18 / 24 */
+main{padding:24px 24px 72px}
+.top{margin-bottom:24px}
+.g{gap:24px}
+.panel{padding:24px}
+.grp+.grp{margin-top:24px;padding-top:24px}
+.gt{margin-bottom:12px}
+label{margin:12px 0 6px}
+.r{gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.r>div{min-width:0}.stepper{min-width:0}.stepper input{min-width:0}
+.defrow{margin:12px 0 6px}
+.acts{gap:12px;margin-top:24px}
+.adv>summary{padding:12px 18px}
+.adv .hint{margin:12px 0}
+.table{padding:24px}
+.aviso{margin:18px 18px 0;padding:12px 18px;gap:12px}
+.info-box{padding:12px 18px;gap:12px}
+.info-tab{margin:18px}
+.info-tab .cel{padding:18px 12px}
+.info-tab .rot{margin-bottom:6px}
+.acoes-info{top:18px;right:18px;gap:12px}
+#info{margin:0 18px 18px}
+.chk{margin:12px 0}
+.hint{margin:12px 0}
+.calib-row{gap:12px}
+@media(max-width:820px){main{padding:24px 18px 60px}.table{padding:18px}}
 </style>
 </head>
 <body class="vazio">
@@ -280,13 +310,13 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 <label class="k"><input id="mapa" type="checkbox" checked><span data-i18n="mapaLbl">Mapa de montagem na 1ª página</span></label>
 <label class="k"><input id="pb" type="checkbox"><span data-i18n="pbLbl">Imprimir em preto e branco</span></label>
 <p class="hint" data-i18n="guidesHint">A prévia sempre mostra as divisões. Guias e mapa afetam só o PDF; o preto e branco aparece também na prévia.</p>
-<div class="calib-row"><button id="calib" class="mini" type="button" data-i18n="calibBtn">Página de calibração</button><div class="campo-calib"><input id="calibMedido" name="calibMedido" inputmode="decimal" autocomplete="off" type="number" min="50" max="150" step="0.5" placeholder="valor medido" aria-label="Valor medido da linha de 100 mm, em milímetros" data-i18n-ph="calibMedidoPh" data-i18n-aria="calibMedidoLbl"><button id="calibAjuda" class="q-btn" type="button" aria-label="Como funciona a calibração" data-i18n-aria="calibAjudaLbl">?</button><span id="calibBalao" class="balao" role="tooltip" hidden data-i18n="calibAjuda">Imprima a página de calibração em 100%, meça a linha de referência com uma régua de verdade e digite aqui quanto ela mediu, em milímetros. O site aplica a compensação automaticamente no PDF gerado, para você imprimir em 100% e o tamanho sair o escolhido. A folha continua do tamanho do papel: a margem absorve a diferença, então quanto maior a compensação, menor a margem que sobra.</span></div></div><p class="hint" data-i18n="calibHint">Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.</p><label class="chk" id="calibSalvarRow" hidden><input id="calibSalvar" type="checkbox"> <span data-i18n="calibSalvarLbl">Salvar o valor para as próximas impressões</span></label><p class="hint" id="calibResultado" aria-live="polite"></p>
 </details>
+<section class="grp"><h2 class="gt" data-i18n="calibGrp">Calibração da impressora</h2><div class="calib-row"><button id="calib" class="mini" type="button" data-i18n="calibBtn">Página de calibração</button><div class="campo-calib"><input id="calibMedido" name="calibMedido" inputmode="decimal" autocomplete="off" type="number" min="50" max="150" step="0.5" placeholder="valor medido" aria-label="Valor medido da linha de 100 mm, em milímetros" data-i18n-ph="calibMedidoPh" data-i18n-aria="calibMedidoLbl"><button id="calibAjuda" class="q-btn" type="button" aria-label="Como funciona a calibração" data-i18n-aria="calibAjudaLbl">?</button><span id="calibBalao" class="balao" role="tooltip" hidden data-i18n="calibAjuda">Imprima a página de calibração em 100%, meça a linha de referência com uma régua de verdade e digite aqui quanto ela mediu, em milímetros. O site aplica a compensação automaticamente no PDF gerado, para você imprimir em 100% e o tamanho sair o escolhido. A folha continua do tamanho do papel: a margem absorve a diferença, então quanto maior a compensação, menor a margem que sobra.</span></div></div><p class="hint" data-i18n="calibHint">Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.</p><label class="chk" id="calibSalvarRow" hidden><input id="calibSalvar" type="checkbox"> <span data-i18n="calibSalvarLbl">Salvar o valor para as próximas impressões</span></label><p class="hint" id="calibResultado" aria-live="polite"></p></section>
 <div class="acts"><button id="go" disabled data-i18n="go">Gerar PDF</button><button id="reset" class="trash" type="button" title="Restaurar configurações" aria-label="Restaurar configurações" data-i18n-title="resetBtn" data-i18n-aria="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 9A8.5 8.5 0 1 0 21 13.5"/><path d="M21 4v5h-5"/></svg></button><button id="limpar" class="trash" type="button" title="Remover imagem e escolher outra" aria-label="Remover imagem e escolher outra" data-i18n-title="limparTitle" data-i18n-aria="limparTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12a1.5 1.5 0 001.5 1.4h6.4a1.5 1.5 0 001.5-1.4l.8-12M10 11v5.5M14 11v5.5"/></svg></button></div>
 
 
 </aside>
-<section class="stage"><div class="table"><div id="ph" class="ph"><svg viewBox="0 0 96 70" aria-hidden="true"><g fill="var(--card)" stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"><rect x="6" y="3" width="26" height="32" rx="2"/><rect x="35" y="3" width="26" height="32" rx="2"/><rect x="64" y="3" width="26" height="32" rx="2"/><rect x="6" y="35" width="26" height="32" rx="2"/><rect x="35" y="35" width="26" height="32" rx="2"/><rect x="64" y="35" width="26" height="32" rx="2"/></g></svg><div data-i18n="phText">Sua prévia aparece aqui, já dividida em folhas.</div></div><canvas id="pv" hidden role="img" aria-label="Prévia do pôster dividida em folhas. Arraste para mover a imagem." data-i18n-aria="pvAria" title="Arraste para mover a imagem" data-i18n-title="pvTitle"></canvas></div><div id="aviso" class="aviso" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20H2z"/><line x1="12" y1="10" x2="12" y2="14.5"/><circle cx="12" cy="17.4" r=".5"/></svg><span id="avisoTx"></span></div><table class="info-tab" id="faixa" hidden><tr><th data-i18n="statFolhas">Folhas</th><th data-i18n="statTamanho">Tamanho final</th><th data-i18n="statResolucao">Resolução</th></tr><tr><td id="statFolhas">–</td><td id="statTamanho">–</td><td id="statResolucao">–</td></tr></table><div class="acoes-info" id="acoesInfo" hidden><button id="girar" class="mini" type="button" disabled data-i18n="girar">Girar 90°</button><button id="centro" class="mini" type="button" disabled data-i18n="centro">Centralizar imagem</button></div><p id="info" aria-live="polite"></p></section>
+<section class="stage"><div class="table"><div id="ph" class="ph"><svg viewBox="0 0 96 70" aria-hidden="true"><g fill="var(--card)" stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"><rect x="6" y="3" width="26" height="32" rx="2"/><rect x="35" y="3" width="26" height="32" rx="2"/><rect x="64" y="3" width="26" height="32" rx="2"/><rect x="6" y="35" width="26" height="32" rx="2"/><rect x="35" y="35" width="26" height="32" rx="2"/><rect x="64" y="35" width="26" height="32" rx="2"/></g></svg><div data-i18n="phText">Sua prévia aparece aqui, já dividida em folhas.</div></div><canvas id="pv" hidden role="img" aria-label="Prévia do pôster dividida em folhas. Arraste para mover a imagem." data-i18n-aria="pvAria" title="Arraste para mover a imagem" data-i18n-title="pvTitle"></canvas><div class="acoes-info" id="acoesInfo" hidden><button id="girarEsq" class="mini" type="button" disabled title="Girar 90° para a esquerda" aria-label="Girar 90° para a esquerda" data-i18n-title="girarEsq" data-i18n-aria="girarEsq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9A8.5 8.5 0 1 1 3 13.5"/><path d="M3 4v5h5"/></svg></button><button id="girar" class="mini" type="button" disabled title="Girar 90° para a direita" aria-label="Girar 90° para a direita" data-i18n-title="girarDir" data-i18n-aria="girarDir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 9A8.5 8.5 0 1 0 21 13.5"/><path d="M21 4v5h-5"/></svg></button><button id="centro" class="mini" type="button" disabled title="Centralizar imagem" aria-label="Centralizar imagem" data-i18n-title="centro" data-i18n-aria="centro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></button></div></div><div id="aviso" class="aviso" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20H2z"/><line x1="12" y1="10" x2="12" y2="14.5"/><circle cx="12" cy="17.4" r=".5"/></svg><span id="avisoTx"></span></div><div class="info-tab" id="faixa" hidden><div class="cel"><span class="rot" data-i18n="statFolhas">Folhas</span><span class="val" id="statFolhas">–</span></div><div class="cel"><span class="rot" data-i18n="papel">Papel</span><span class="val" id="statPapel">–</span></div><div class="cel"><span class="rot" data-i18n="statTamanho">Tamanho final</span><span class="val" id="statTamanho">–</span></div><div class="cel"><span class="rot" data-i18n="statResolucao">Resolução</span><span class="val" id="statResolucao">–</span></div></div><p id="info" aria-live="polite"></p></section>
 </div>
 <article>
 <h2 data-i18n="artH2">Como imprimir uma imagem ou PDF em tamanho de pôster</h2>
@@ -346,14 +376,14 @@ ajusteImagem:'Ajuste da imagem',fitCover:'Preencher (corta as bordas)',fitContai
 guidesLbl:'Imprimir guias e numeração nas folhas',guiaEstilo:'Estilo das guias',guiaTracejada:'Tracejada',guiaPontilhada:'Pontilhada',mapaLbl:'Mapa de montagem na 1ª página',pbLbl:'Imprimir em preto e branco',
 guidesHint:'A prévia sempre mostra as divisões. Guias e mapa afetam só o PDF; o preto e branco aparece também na prévia.',
 calibBtn:'Página de calibração',calibMedidoLbl:'Quanto mediu a linha de 100 mm, em milímetros',calibMedidoPh:'valor medido',calibAjudaLbl:'Como funciona a calibração',calibSalvarLbl:'Salvar o valor para as próximas impressões',calibAjuda:'Imprima a página de calibração em 100%, meça a linha de referência com uma régua de verdade e digite aqui quanto ela mediu, em milímetros. O site aplica a compensação automaticamente no PDF gerado, para você imprimir em 100% e o tamanho sair o escolhido. A folha continua do tamanho do papel: a margem absorve a diferença, então quanto maior a compensação, menor a margem que sobra.',calibOk:'Perfeito: sua impressora imprime em tamanho real, nenhuma compensação necessária.',calibEscala:'Compensação de {pct}% aplicada automaticamente ao PDF gerado. Imprima em 100% (tamanho real) e o tamanho final sai o escolhido.',calibHint:'Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.',
-calibTitle:'Página de calibração',calibRef:'{mm} mm',calibFile:'calibracao.pdf',
+calibGrp:'Calibração da impressora',calibTitle:'Página de calibração',calibRef:'{mm} mm',calibFile:'calibracao.pdf',
 calibHow:'Imprima esta página em 100% (tamanho real), sem “ajustar à página”. Meça a linha abaixo com uma régua: ela tem exatamente {mm} mm. Se medir outro valor, ajuste a escala na janela de impressão. Exemplo: mediu 97 mm numa linha de 100 mm, imprima com escala de 103% (100 ÷ 97 × 100).',
 enquadramento:'Enquadramento',zoom:'Zoom',
 zoomHint:'Arraste a prévia para mover a imagem e use dois dedos (ou a roda do mouse com esta seção aberta) para dar zoom. Para voltar ao automático, use "Centralizar imagem".',
 go:'Gerar PDF',generating:'Gerando folha {n} de {total}...',generatingPage:'Gerando página {p} de {tp}, folha {n} de {total}...',genError:'Não foi possível gerar o PDF. Tente de novo.',limparTitle:'Remover imagem e escolher outra',
 privText:'Tudo é processado no seu navegador. Nada é enviado.',sourceLink:'Código-fonte (AGPLv3)',
 reset:'Restaurar padrões',resetBtn:'Restaurar configurações',resetTitle:'Volta as configurações de folhas e impressão. A cor de destaque não muda.',
-phText:'Sua prévia aparece aqui, já dividida em folhas.',pvTitle:'Arraste para mover a imagem',centro:'Centralizar imagem',girar:'Girar 90°',diminuir:'Diminuir',aumentar:'Aumentar',novaVersao:'Nova versão disponível.',atualizar:'Atualizar',autoUpdLbl:'Atualizações automáticas',recarregarLbl:'Verificar atualizações',dlgUpdateH:'Verificar atualizações?',dlgUpdateP:'O app vai recarregar para buscar a versão mais recente. Se houver uma imagem ou PDF carregado, o trabalho atual será perdido. As configurações continuam salvas.',recarregarBtn:'Recarregar',recarregarTitle:'Recarrega o app para verificar se há uma versão mais recente',autoUpdTitle:'Verificar automaticamente se há uma versão mais recente',sim:'Sim',nao:'Não',statFolhas:'Folhas',statTamanho:'Tamanho final',statResolucao:'Resolução',
+phText:'Sua prévia aparece aqui, já dividida em folhas.',pvTitle:'Arraste para mover a imagem',centro:'Centralizar imagem',girar:'Girar 90°',girarEsq:'Girar 90° para a esquerda',girarDir:'Girar 90° para a direita',diminuir:'Diminuir',aumentar:'Aumentar',novaVersao:'Nova versão disponível.',atualizar:'Atualizar',autoUpdLbl:'Atualizações automáticas',recarregarLbl:'Verificar atualizações',dlgUpdateH:'Verificar atualizações?',dlgUpdateP:'O app vai recarregar para buscar a versão mais recente. Se houver uma imagem ou PDF carregado, o trabalho atual será perdido. As configurações continuam salvas.',recarregarBtn:'Recarregar',recarregarTitle:'Recarrega o app para verificar se há uma versão mais recente',autoUpdTitle:'Verificar automaticamente se há uma versão mais recente',sim:'Sim',nao:'Não',statFolhas:'Folhas',statTamanho:'Tamanho final',statResolucao:'Resolução',
 artH2:'Como imprimir uma imagem ou PDF em tamanho de pôster',
 artP:'Esta ferramenta divide uma imagem ou um PDF (uma página ou todas de uma vez) em várias folhas comuns de impressora. Você imprime cada folha, recorta as margens ao longo das guias e cola as bordas para formar o pôster.',
 artLi1:'Carregue a imagem ou o PDF.',artLi2:'Escolha o papel e defina o tamanho final em centímetros ou polegadas, ou o número de folhas.',
@@ -406,14 +436,14 @@ ajusteImagem:'Image fit',fitCover:'Fill (crops the edges)',fitContain:'Fit whole
 guidesLbl:'Print guides and numbering on the sheets',guiaEstilo:'Guide style',guiaTracejada:'Dashed',guiaPontilhada:'Dotted',mapaLbl:'Assembly map on the 1st page',pbLbl:'Print in black and white',
 guidesHint:'The preview always shows the divisions. Guides and map affect only the PDF; black and white also shows in the preview.',
 calibBtn:'Calibration page',calibMedidoLbl:'How long did the 100 mm line measure, in millimetres',calibMedidoPh:'measured value',calibAjudaLbl:'How calibration works',calibSalvarLbl:'Save the value for future prints',calibAjuda:'Print the calibration page at 100%, measure the reference line with a real ruler, and type here how long it measured, in millimetres. The site applies the compensation automatically to the generated PDF, so you print at 100% and the size comes out as chosen. The sheet stays paper-sized: the margin absorbs the difference, so the bigger the compensation, the less margin is left.',calibOk:'Perfect: your printer prints at actual size, no compensation needed.',calibEscala:'{pct}% compensation applied automatically to the generated PDF. Print at 100% (actual size) and the final size comes out as chosen.',calibHint:'Downloads a sheet with rulers so you can check, with a real ruler, whether your printer prints at 100% before printing the poster.',
-calibTitle:'Calibration page',calibRef:'{mm} mm',calibFile:'calibration.pdf',
+calibGrp:'Printer calibration',calibTitle:'Calibration page',calibRef:'{mm} mm',calibFile:'calibration.pdf',
 calibHow:'Print this page at 100% (actual size), without “fit to page”. Measure the line below with a ruler: it is exactly {mm} mm ({inch} in). If it measures differently, adjust the scale in the print dialog. Example: if a 100 mm line measures 97 mm, print at 103% scale (100 ÷ 97 × 100).',
 enquadramento:'Framing',zoom:'Zoom',
 zoomHint:'Drag the preview to move the image and pinch with two fingers (or use the mouse wheel while this section is open) to zoom. To return to automatic framing, use "Center image".',
 go:'Generate PDF',generating:'Generating sheet {n} of {total}...',generatingPage:'Generating page {p} of {tp}, sheet {n} of {total}...',genError:'Could not generate the PDF. Please try again.',limparTitle:'Remove image and choose another',
 privText:'Everything is processed in your browser. Nothing is uploaded.',sourceLink:'Source code (AGPLv3)',
 reset:'Restore defaults',resetBtn:'Restore settings',resetTitle:'Restores the sheet and printing settings. The accent color does not change.',
-phText:'Your preview appears here, already split into sheets.',pvTitle:'Drag to move the image',centro:'Center image',girar:'Rotate 90°',diminuir:'Decrease',aumentar:'Increase',novaVersao:'A new version is available.',atualizar:'Update',autoUpdLbl:'Automatic updates',recarregarLbl:'Check for updates',dlgUpdateH:'Check for updates?',dlgUpdateP:'The app will reload to fetch the newest version. If an image or PDF is loaded, the current work will be lost. Your settings stay saved.',recarregarBtn:'Reload',recarregarTitle:'Reloads the app to check for a newer version',autoUpdTitle:'Automatically check for a newer version',sim:'Yes',nao:'No',statFolhas:'Sheets',statTamanho:'Final size',statResolucao:'Resolution',
+phText:'Your preview appears here, already split into sheets.',pvTitle:'Drag to move the image',centro:'Center image',girar:'Rotate 90°',girarEsq:'Rotate 90° left',girarDir:'Rotate 90° right',diminuir:'Decrease',aumentar:'Increase',novaVersao:'A new version is available.',atualizar:'Update',autoUpdLbl:'Automatic updates',recarregarLbl:'Check for updates',dlgUpdateH:'Check for updates?',dlgUpdateP:'The app will reload to fetch the newest version. If an image or PDF is loaded, the current work will be lost. Your settings stay saved.',recarregarBtn:'Reload',recarregarTitle:'Reloads the app to check for a newer version',autoUpdTitle:'Automatically check for a newer version',sim:'Yes',nao:'No',statFolhas:'Sheets',statTamanho:'Final size',statResolucao:'Resolution',
 artH2:'How to print an image or PDF at poster size',
 artP:'This tool splits an image or a PDF (one page, or all of them at once) into several ordinary printer sheets. You print each sheet, trim the margins along the guides, and glue the edges together to form the poster.',
 artLi1:'Load the image or PDF.',artLi2:'Choose the paper and set the final size in inches or centimeters, or the number of sheets.',
@@ -598,15 +628,16 @@ function preview(){
   }
   $('pv').hidden=false; $('ph').hidden=true;
   const ch=view.z!==1||Math.abs(view.x)>.01||Math.abs(view.y)>.01;
-  $('advt').textContent=t(ch?'advChanged':'advTitle'); $('centro').disabled=!ch; $('girar').disabled=busy;
+  $('advt').textContent=t(ch?'advChanged':'advTitle'); $('centro').disabled=!ch; $('girar').disabled=busy; $('girarEsq').disabled=busy;
   const eff=Math.round(dimsEfetivas(img.naturalWidth||img.width,img.naturalHeight||img.height)[0]/(p.dw/25.4));
   // Corte do modo Preencher: fração da imagem fora da área do pôster.
   // Avisar quando é grande, para ninguém imprimir achando que coube tudo.
   const crop=$('fit').value==='cover'?Math.round((1-Math.min(1,c.W/p.dw)*Math.min(1,c.H/p.dh))*100):0;
   const n=c.cols*c.rows, lote=batchTotal(c);
-  $('statFolhas').textContent=n+' · '+c.cols+' × '+c.rows;
+  $('statFolhas').textContent=n+' ('+c.cols+'×'+c.rows+')';
   $('statTamanho').textContent=sizePair(c.W,c.H);
   $('statResolucao').textContent='~'+eff+' dpi';
+  $('statPapel').textContent=$('paper').selectedOptions[0].textContent;
   $('faixa').hidden=false; $('acoesInfo').hidden=false;
   msg(((c.req&&(Math.abs(c.req[0]-c.W)>5||Math.abs(c.req[1]-c.H)>5)?t('infoAdjusted',{size:sizePair(c.req[0],c.req[1])}).trim():'')
     +(lote!==null?t('infoBatch',{tp:pdf.numPages,total:lote}):'')).trim(),false);
@@ -1000,12 +1031,14 @@ $('hcm').addEventListener('input',()=>{hcmManual=true;}); // altura digitada à 
 $('wcm').addEventListener('input',()=>{if(asp){const [rw,rh]=dimsEfetivas(asp[0],asp[1]);autoH(rw,rh);}preview();});
 $('cor').addEventListener('input',()=>{applyCor();saveCfg();});
 $('centro').onclick=()=>{if(busy)return;resetView();preview();schedRender();};
-$('girar').onclick=()=>{if(busy||!img)return;
+function girarPara(passo){if(busy||!img)return;
   const bruta=asp?(rotImpar()?[asp[1],asp[0]]:asp):null; // asp guarda a proporção efetiva da rotação atual
-  rot=(rot+1)%4;resetView();
+  rot=(rot+passo+4)%4;resetView();
   // altura automática acompanha a nova proporção; altura manual fica como a pessoa deixou
   if(bruta){autoH(bruta[0],bruta[1]);gradeInteligente();}
-  preview();schedRender();};
+  preview();schedRender();}
+$('girar').onclick=()=>girarPara(1);
+$('girarEsq').onclick=()=>girarPara(-1);
 function restaurarPadroes(){ // volta só os parâmetros; a imagem carregada continua
   const {cor,...padrao}=DEF; // a cor de destaque não é um parâmetro do pôster: continua como está
   hcmManual=false; gradeManual=false; if(lang==='en')padrao.paper='215.9,279.4'; setVals(padrao); sizeMM={w:600,h:600}; paperMM={w:210,h:297}; marMM=5; ovMM=0; renderSize(); renderPaper(); renderMarOv();
@@ -1080,7 +1113,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tools').classLis
 function removerImagem(){ // remove a imagem e volta à tela inicial
   revokeSrc(); rot=0; img=null; pdf=null; pdfAspects=null; capped=false; asp=null; hcmManual=false; lastPdfPage=0; rtoken++; clearTimeout(rtimer);
   resetView(); $('f').value=''; $('pv').hidden=true; $('ph').hidden=false; $('pdfbox').hidden=true; $('allpages').checked=false;
-  $('go').disabled=true; $('centro').disabled=true; $('girar').disabled=true; $('faixa').hidden=true; $('acoesInfo').hidden=true; $('advt').textContent=t('advTitle'); $('info').textContent=''; lastMsg=null;
+  $('go').disabled=true; $('centro').disabled=true; $('girar').disabled=true; $('girarEsq').disabled=true; $('faixa').hidden=true; $('acoesInfo').hidden=true; $('advt').textContent=t('advTitle'); $('info').textContent=''; lastMsg=null;
   $('note').textContent=t('noteDefault'); $('note').style.color='';
   document.body.classList.add('vazio'); document.body.classList.remove('pdf');
 }

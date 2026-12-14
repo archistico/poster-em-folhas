@@ -31,14 +31,15 @@ da primeira visita.
 - Guias de corte **tracejadas ou pontilhadas** e numeração nas folhas, **mapa de montagem** na primeira página de cada pôster e opção de imprimir em **preto e branco**.
 - **Página de calibração** no tamanho e na unidade do papel escolhido, com réguas e linha de referência (100 mm ou 4 pol), e **compensação automática**: informe quanto a linha mediu de verdade e o PDF gerado já sai corrigido, para imprimir em 100% e o tamanho final ser o escolhido. Dá para salvar o valor para as próximas impressões.
 - Português e inglês (abre no idioma do navegador; em inglês, os padrões já vêm em polegadas e papel Carta), tema claro/escuro e cor de destaque personalizável.
-- Botões de restaurar configurações (com confirmação) e de verificar atualizações no aplicativo instalado, campos numéricos com botões de aumentar/diminuir no celular e no computador.
+- Seção de calibração sempre visível no painel, botões de girar para os dois lados e centralizar no canto da prévia, restaurar configurações (com confirmação), verificar atualizações no aplicativo instalado e campos numéricos com botões de aumentar/diminuir no celular e no computador.
+- Blocos de informação sempre visíveis sob a prévia (folhas, papel, tamanho final e resolução), em 2×2 no celular.
 - Instalável como aplicativo e offline de verdade: o leitor de PDF já vem no pacote inicial, então até o primeiro PDF abre sem internet.
 
 ## Como funciona a calibração
 
 Muitas impressoras encolhem o "tamanho real" em um ou dois por cento, e um pôster montado com várias folhas acumula esse erro. A calibração corrige isso:
 
-1. No Ajuste fino, baixe a **página de calibração** — ela sai no tamanho e na unidade do papel selecionado — e imprima em 100% (tamanho real, sem "ajustar à página").
+1. Na seção **Calibração da impressora** do painel, baixe a **página de calibração** — ela sai no tamanho e na unidade do papel selecionado — e imprima em 100% (tamanho real, sem "ajustar à página").
 2. Meça a linha de referência com uma régua de verdade e digite o valor no campo **valor medido**, ao lado do botão. Só inserir o valor já aplica; marcar "salvar" guarda o valor para as próximas impressões.
 3. A compensação entra automaticamente no PDF do pôster: se a linha de 100 mm mediu 97 mm, cada folha é gerada com a área do pôster ampliada em 103,1%, centrada na folha. A página continua do tamanho do papel — é a margem que absorve a diferença, então quanto maior a compensação, menor a margem que sobra. A impressora encolhe de volta e o tamanho final sai o escolhido, imprimindo em 100% normalmente.
 
