@@ -140,7 +140,7 @@ dialog[open]{animation:pop .15s ease}@keyframes pop{from{opacity:0;transform:sca
 .theme.pill{display:flex;align-items:center;gap:8px;width:auto;padding:0 14px;font:inherit;font-size:14px}
 @media(max-width:560px){.pill .lbl{display:none}.theme.pill{width:40px;padding:0;justify-content:center}}
 #idioma{font-weight:600;letter-spacing:.02em}
-.defrow{display:flex;justify-content:space-between;align-items:center;margin:12px 0 5px}.defrow label{margin:0}
+.defrow{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px}.defrow label{margin:0}
 .seg{display:flex;border:1px solid var(--bd);border-radius:9px;overflow:hidden}
 .seg button{border:0;background:var(--bg);color:var(--mu);font:inherit;font-size:12.5px;padding:4px 10px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ac);color:var(--on);font-weight:600}
@@ -197,7 +197,7 @@ button,a,summary,.k{touch-action:manipulation;-webkit-tap-highlight-color:transp
 #info{font-variant-numeric:tabular-nums}
 .mini{height:40px;padding:0 15px;border-radius:12px}
 .seg{border-radius:12px}
-.seg button{padding:8px 13px;min-height:36px}
+.seg button{padding:8px 14px;min-height:38px}
 .k{min-height:32px}
 article{max-width:700px;margin-top:72px}
 article h2{font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:-.015em;margin:40px 0 10px;text-wrap:balance}
@@ -231,6 +231,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .campo-calib input{padding-right:48px}
 .q-btn{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:999px;border:1px solid var(--bd);background:color-mix(in srgb,var(--ac) 8%,var(--card));color:var(--ac);font-weight:700;font-size:14px;display:grid;place-items:center;cursor:pointer;transition:opacity .15s}
 .campo-calib.digitando .q-btn{opacity:0;pointer-events:none}
+.balao{position:absolute;right:0;bottom:calc(100% + 10px);width:min(290px,80vw);background:var(--tx);color:var(--bg);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55;box-shadow:0 14px 34px -10px #0006;z-index:30}
+.balao::after{content:"";position:absolute;right:16px;top:100%;border:7px solid transparent;border-top-color:var(--tx)}
 .gear{display:none}
 .tool-lbl{display:none}.cfg-ico{width:20px;height:20px;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media(min-width:561px){.checar-btn{width:auto;margin-top:0;height:44px;border-radius:999px}}
@@ -278,7 +280,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 <label class="k"><input id="mapa" type="checkbox" checked><span data-i18n="mapaLbl">Mapa de montagem na 1ª página</span></label>
 <label class="k"><input id="pb" type="checkbox"><span data-i18n="pbLbl">Imprimir em preto e branco</span></label>
 <p class="hint" data-i18n="guidesHint">A prévia sempre mostra as divisões. Guias e mapa afetam só o PDF; o preto e branco aparece também na prévia.</p>
-<div class="calib-row"><button id="calib" class="mini" type="button" data-i18n="calibBtn">Página de calibração</button><div class="campo-calib"><input id="calibMedido" name="calibMedido" inputmode="decimal" autocomplete="off" type="number" min="50" max="150" step="0.5" placeholder="valor medido" aria-label="Valor medido da linha de 100 mm, em milímetros" data-i18n-ph="calibMedidoPh" data-i18n-aria="calibMedidoLbl"><button id="calibAjuda" class="q-btn" type="button" aria-label="Como funciona a calibração" title="Como funciona a calibração" data-i18n-aria="calibAjudaLbl" data-i18n-title="calibAjudaLbl">?</button></div></div><p class="hint" data-i18n="calibHint">Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.</p><p class="hint" id="calibResultado" aria-live="polite"></p>
+<div class="calib-row"><button id="calib" class="mini" type="button" data-i18n="calibBtn">Página de calibração</button><div class="campo-calib"><input id="calibMedido" name="calibMedido" inputmode="decimal" autocomplete="off" type="number" min="50" max="150" step="0.5" placeholder="valor medido" aria-label="Valor medido da linha de 100 mm, em milímetros" data-i18n-ph="calibMedidoPh" data-i18n-aria="calibMedidoLbl"><button id="calibAjuda" class="q-btn" type="button" aria-label="Como funciona a calibração" data-i18n-aria="calibAjudaLbl">?</button><span id="calibBalao" class="balao" role="tooltip" hidden data-i18n="calibAjuda">Imprima a página de calibração em 100%, meça a linha de referência com uma régua de verdade e digite aqui quanto ela mediu, em milímetros. O site calcula a escala de impressão que compensa o desvio da sua impressora.</span></div></div><p class="hint" data-i18n="calibHint">Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.</p><p class="hint" id="calibResultado" aria-live="polite"></p>
 <h2 class="gt" style="margin-top:20px" data-i18n="enquadramento">Enquadramento</h2><p class="hint" data-i18n="zoomHint">Arraste a prévia para mover a imagem — funciona sempre, sem precisar abrir esta seção. A roda do mouse também dá zoom quando esta seção está aberta. Para voltar ao automático, use "Centralizar imagem".</p></details>
 <div class="acts"><button id="go" disabled data-i18n="go">Gerar PDF</button><button id="reset" class="trash" type="button" title="Restaurar configurações" aria-label="Restaurar configurações" data-i18n-title="resetBtn" data-i18n-aria="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 9A8.5 8.5 0 1 0 21 13.5"/><path d="M21 4v5h-5"/></svg></button><button id="limpar" class="trash" type="button" title="Remover imagem e escolher outra" aria-label="Remover imagem e escolher outra" data-i18n-title="limparTitle" data-i18n-aria="limparTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12a1.5 1.5 0 001.5 1.4h6.4a1.5 1.5 0 001.5-1.4l.8-12M10 11v5.5M14 11v5.5"/></svg></button></div>
 
@@ -1125,10 +1127,19 @@ $('calibMedido').addEventListener('input',()=>{
   out.textContent=Math.abs(v-100)<.05?t('calibOk'):t('calibEscala',{pct:pct.toLocaleString(lang==='pt'?'pt-BR':'en-US')});
 });
 
-$('calibAjuda').onclick=()=>{
-  const out=$('calibResultado');
-  out.textContent=out.textContent===t('calibAjuda')?'':t('calibAjuda');
-};
+// Balão de ajuda: no PC aparece ao passar o mouse; no celular, ao tocar,
+// fica tempo suficiente para ler e some sozinho ou ao tocar fora.
+const balao=$('calibBalao'); let balaoTimer=null;
+const mostraBalao=()=>{balao.hidden=false;clearTimeout(balaoTimer);};
+const escondeBalao=()=>{balao.hidden=true;clearTimeout(balaoTimer);};
+if(matchMedia('(hover:hover)').matches)$('calibAjuda').addEventListener('mouseenter',mostraBalao);
+if(matchMedia('(hover:hover)').matches)$('calibAjuda').addEventListener('mouseleave',escondeBalao);
+$('calibAjuda').addEventListener('click',e=>{
+  e.stopPropagation();
+  if(balao.hidden){mostraBalao();balaoTimer=setTimeout(escondeBalao,9000);}
+  else escondeBalao();
+});
+document.addEventListener('click',e=>{if(!balao.hidden&&e.target!==balao)escondeBalao();});
 
 // Botões + e − nos campos numéricos: no celular não há setinhas do
 // navegador, e digitar cada valor é trabalhoso. Vale para todos.
