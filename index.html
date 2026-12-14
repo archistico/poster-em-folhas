@@ -405,7 +405,7 @@ ovHint:'Overlap repeats a strip between neighboring sheets to make gluing easier
 ajusteImagem:'Image fit',fitCover:'Fill (crops the edges)',fitContain:'Fit whole image (white space)',fitStretch:'Stretch',
 guidesLbl:'Print guides and numbering on the sheets',guiaEstilo:'Guide style',guiaTracejada:'Dashed',guiaPontilhada:'Dotted',mapaLbl:'Assembly map on the 1st page',pbLbl:'Print in black and white',
 guidesHint:'The preview always shows the divisions. Guides and map affect only the PDF; black and white also shows in the preview.',
-calibBtn:'Calibration page',calibMedidoLbl:'How long did the 100 mm line measure, in millimetres',calibMedidoPh:'measured value',calibAjudaLbl:'How calibration works',calibSalvarLbl:'Save the value for future prints',calibAjuda:'Print the calibration page at 100%, measure the reference line with a real ruler, and type here how long it measured, in millimetres. The site applies the compensation automatically to the generated PDF, so you print at 100% and the size comes out as chosen. The sheet stays paper-sized: the margin absorbs the difference, so the bigger the compensation, the less margin is left.',calibOk:'Perfect: your printer prints at actual size. Print the poster at 100%.',calibEscala:'Print the poster at {pct}% scale in the print dialog to compensate. The final size will then match what you chose.',calibHint:'Downloads a sheet with rulers so you can check, with a real ruler, whether your printer prints at 100% before printing the poster.',
+calibBtn:'Calibration page',calibMedidoLbl:'How long did the 100 mm line measure, in millimetres',calibMedidoPh:'measured value',calibAjudaLbl:'How calibration works',calibSalvarLbl:'Save the value for future prints',calibAjuda:'Print the calibration page at 100%, measure the reference line with a real ruler, and type here how long it measured, in millimetres. The site applies the compensation automatically to the generated PDF, so you print at 100% and the size comes out as chosen. The sheet stays paper-sized: the margin absorbs the difference, so the bigger the compensation, the less margin is left.',calibOk:'Perfect: your printer prints at actual size, no compensation needed.',calibEscala:'{pct}% compensation applied automatically to the generated PDF. Print at 100% (actual size) and the final size comes out as chosen.',calibHint:'Downloads a sheet with rulers so you can check, with a real ruler, whether your printer prints at 100% before printing the poster.',
 calibTitle:'Calibration page',calibRef:'{mm} mm',calibFile:'calibration.pdf',
 calibHow:'Print this page at 100% (actual size), without “fit to page”. Measure the line below with a ruler: it is exactly {mm} mm ({inch} in). If it measures differently, adjust the scale in the print dialog. Example: if a 100 mm line measures 97 mm, print at 103% scale (100 ÷ 97 × 100).',
 enquadramento:'Framing',zoom:'Zoom',
@@ -808,7 +808,7 @@ function calibPlan(w,h){ // geometria pura (mm do papel -> px e referência), te
   const cw=Math.max(50,Math.round(w*k0)), ch=Math.max(50,Math.round(h*k0));
   const inset=Math.min(12,Math.min(w,h)*.18);
   const avail=w-2*inset-16; // espaço p/ a linha de referência ao lado da régua esquerda
-  const ref=[100,50,25].find(r=>r<=avail)||Math.max(10,Math.floor(avail/5)*5); // papel pequeno: referência menor, rotulada com o valor real
+  const ref=(unit==='in'?[101.6,50.8,25.4]:[100,50,25]).find(r=>r<=avail)||Math.max(10,Math.floor(avail/5)*5); // papel pequeno: referência menor, rotulada com o valor real
   return {cw,ch,kx:cw/w,ky:ch/h,inset,ref,x0:inset+8};
 }
 async function calibPage(c){
@@ -829,9 +829,11 @@ async function calibPage(c){
     }
     x.stroke();
     x.font=`${3.2*ky}px sans-serif`;
-    for(let mm=0;mm<=len;mm+=10){
-      if(horizontal){x.textAlign='center';x.fillText(String(mm/10),X(inset+mm),Y(inset+9));}
-      else{x.textAlign='right';x.fillText(String(mm/10),X(inset-1.5),Y(inset+mm)+1.1*ky);}
+    const passo=unit==='in'?25.4:10;
+    for(let mm=0;mm<=len;mm+=passo){
+      const rot=String(Math.round(mm/passo));
+      if(horizontal){x.textAlign='center';x.fillText(rot,X(inset+mm),Y(inset+9));}
+      else{x.textAlign='right';x.fillText(rot,X(inset-1.5),Y(inset+mm)+1.1*ky);}
     }
   };
   ruler(true); ruler(false);
@@ -865,14 +867,14 @@ async function calibPage(c){
     x.moveTo(X(x0+mm),Y(lineY-tl)); x.lineTo(X(x0+mm),Y(lineY+tl));}
   x.stroke();
   x.textAlign='center'; x.font=`bold ${5*s*ky}px sans-serif`;
-  x.fillText(t('calibRef',{mm:ref}),X(x0+ref/2),Y(lineY-6*s));
+  x.fillText(unit==='in'?(ref/25.4)+' in':t('calibRef',{mm:ref}),X(x0+ref/2),Y(lineY-6*s));
   if(square){
     x.lineWidth=Math.max(1.5,.4*kx);
     x.strokeRect(X(x0),Y(squareY),X(ref),Y(ref));
-    x.fillText(ref+' × '+ref+' mm',X(x0+ref/2),Y(squareY+ref/2)+1.8*s*ky);
+    x.fillText(unit==='in'?(ref/25.4)+' × '+(ref/25.4)+' in':ref+' × '+ref+' mm',X(x0+ref/2),Y(squareY+ref/2)+1.8*s*ky);
   }
   x.textAlign='right'; x.font=`${3.5*s*ky}px sans-serif`; x.fillStyle='#555';
-  x.fillText(fmtDec(c.w,1)+' × '+fmtDec(c.h,1)+' mm',X(c.w-inset),Y(c.h-inset+5));
+  x.fillText(unit==='in'?fmtDec(c.w/25.4,2)+' × '+fmtDec(c.h/25.4,2)+' in':fmtDec(c.w,1)+' × '+fmtDec(c.h,1)+' mm',X(c.w-inset),Y(c.h-inset+5));
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
   return {jpg:new Uint8Array(await blob.arrayBuffer()),iw:cw,ih:ch,label:'',nog:true};
 }
@@ -1125,7 +1127,7 @@ applyLang(lang,false);
 $('calibMedido').addEventListener('input',()=>{
   document.querySelector('.campo-calib').classList.toggle('digitando',!!$('calibMedido').value);
   try{if($('calibSalvar').checked)localStorage.setItem('calibMedido',$('calibMedido').value);}catch(e){}
-  const v=parseFloat($('calibMedido').value), out=$('calibResultado'), ref=calibRef();
+  const v=parseFloat($('calibMedido').value)*(unit==='in'?25.4:1), out=$('calibResultado'), ref=calibRef();
   $('calibSalvarRow').hidden=!(isFinite(v)&&v>=ref/2&&v<=ref*1.5);
   if(!v||v<ref/2||v>ref*1.5){out.textContent='';return;}
   const pct=Math.round(ref/v*1000)/10;
@@ -1135,7 +1137,7 @@ $('calibMedido').addEventListener('input',()=>{
 try{const cm=localStorage.getItem('calibMedido');if(cm){$('calibSalvar').checked=true;$('calibMedido').value=cm;$('calibMedido').dispatchEvent(new Event('input'));}}catch(e){}
 const calibRef=()=>{const c=cfg();return calibPlan(c.w,c.h).ref;};
 const calibFator=()=>{
-  const v=parseFloat($('calibMedido').value), ref=calibRef();
+  const v=parseFloat($('calibMedido').value)*(unit==='in'?25.4:1), ref=calibRef();
   return (isFinite(v)&&v>=ref/2&&v<=ref*1.5)?ref/v:1;
 };
 $('calibSalvar').addEventListener('change',()=>{
