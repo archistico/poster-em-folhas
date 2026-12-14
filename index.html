@@ -79,7 +79,7 @@ body:not(.vazio):not(.pdf) .panel>.grp:first-child+.grp{margin-top:0;padding-top
 .priv{font-size:12.5px;color:var(--mu);text-align:center;margin:10px 0 0}
 .stage{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow:hidden}
 .table{display:flex;align-items:center;justify-content:center;min-height:440px;padding:28px;background-color:var(--table);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
-#pv{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;margin:0 auto;background:#fff;border-radius:2px;box-shadow:0 1px 2px #0003,0 12px 32px -8px #0004}
+#pv{display:block;max-width:100%;max-height:100%;width:auto;height:auto;margin:0 auto;background:#fff;border-radius:2px;box-shadow:0 1px 2px #0003,0 12px 32px -8px #0004}
 .ph{text-align:center;color:var(--mu);max-width:260px}
 .ph svg{width:96px;height:auto;margin-bottom:12px}
 .aviso{display:flex;gap:11px;align-items:flex-start;margin:14px 18px 0;background:color-mix(in srgb,var(--warn) 10%,var(--card));border:1.5px solid color-mix(in srgb,var(--warn) 55%,var(--card));border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.5;color:var(--tx)}
@@ -171,7 +171,7 @@ h1{font-family:var(--serif);font-size:37px;font-weight:400;letter-spacing:-.02em
 .grp+.grp{margin-top:24px;padding-top:22px}
 .gt{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:14px}
 label{font-size:13.5px;font-weight:550;color:var(--tx);margin:14px 0 6px}
-select,input[type=number]{height:44px;border-radius:8px;background:var(--bg);font-variant-numeric:tabular-nums}
+select,input[type=number]{height:44px;border-radius:12px;background:var(--bg);font-variant-numeric:tabular-nums}
 select:focus-visible,input:focus-visible,button:focus-visible,#drop:focus-visible,summary:focus-visible,a:focus-visible{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 30%,transparent)}
 summary{border-radius:6px}
 button,a,summary,.k{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -186,17 +186,17 @@ button,a,summary,.k{touch-action:manipulation;-webkit-tap-highlight-color:transp
 .vazio #drop strong{font-family:var(--serif);font-size:27px;font-weight:400;letter-spacing:-.015em}
 .vazio .info-box .note{margin:0;text-align:left}
 .note{font-size:14px;margin-top:18px}
-#go{height:50px;border-radius:10px;font-size:15.5px;letter-spacing:.005em;box-shadow:0 10px 22px -12px color-mix(in srgb,var(--ac) 75%,transparent)}
-.trash{width:50px;height:50px;border-radius:10px}
+#go{height:50px;border-radius:12px;font-size:15.5px;letter-spacing:.005em;box-shadow:0 10px 22px -12px color-mix(in srgb,var(--ac) 75%,transparent)}
+.trash{width:50px;height:50px;border-radius:12px}
 .stage{border-radius:16px;box-shadow:var(--shadow)}
-.table{min-height:500px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.table{height:min(72vh,620px);min-height:320px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
 .ph{color:#d8d0c2}
 .ph svg{width:150px;margin-bottom:18px}
 .ph svg g{fill:#2a251f;stroke:#8f8574}
 .bar{padding:10px 18px;min-height:58px}
 #info{font-variant-numeric:tabular-nums}
-.mini{height:40px;padding:0 15px;border-radius:8px}
-.seg{border-radius:8px}
+.mini{height:40px;padding:0 15px;border-radius:12px}
+.seg{border-radius:12px}
 .seg button{padding:8px 13px;min-height:36px}
 .k{min-height:32px}
 article{max-width:700px;margin-top:72px}
@@ -226,6 +226,11 @@ h1{font-size:32px}
 .stepper .passos svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.calib-row{display:flex;gap:10px;align-items:center;margin-top:12px}.calib-row .mini{flex:none;height:46px;padding:0 13px;border-radius:12px;font-size:13.5px;font-weight:550;white-space:nowrap}
+.campo-calib{position:relative;flex:1 1 130px;min-width:120px}
+.campo-calib input{padding-right:48px}
+.q-btn{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:999px;border:1px solid var(--bd);background:color-mix(in srgb,var(--ac) 8%,var(--card));color:var(--ac);font-weight:700;font-size:14px;display:grid;place-items:center;cursor:pointer;transition:opacity .15s}
+.campo-calib.digitando .q-btn{opacity:0;pointer-events:none}
 .gear{display:none}
 .tool-lbl{display:none}.cfg-ico{width:20px;height:20px;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media(min-width:561px){.checar-btn{width:auto;margin-top:0;height:44px;border-radius:999px}}
@@ -273,8 +278,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 <label class="k"><input id="mapa" type="checkbox" checked><span data-i18n="mapaLbl">Mapa de montagem na 1ª página</span></label>
 <label class="k"><input id="pb" type="checkbox"><span data-i18n="pbLbl">Imprimir em preto e branco</span></label>
 <p class="hint" data-i18n="guidesHint">A prévia sempre mostra as divisões. Guias e mapa afetam só o PDF; o preto e branco aparece também na prévia.</p>
-<div style="margin-top:12px"><button id="calib" class="mini" type="button" data-i18n="calibBtn">Página de calibração</button></div>
-<p class="hint" data-i18n="calibHint">Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.</p>
+<div class="calib-row"><button id="calib" class="mini" type="button" data-i18n="calibBtn">Página de calibração</button><div class="campo-calib"><input id="calibMedido" name="calibMedido" inputmode="decimal" autocomplete="off" type="number" min="50" max="150" step="0.5" placeholder="valor medido" aria-label="Valor medido da linha de 100 mm, em milímetros" data-i18n-ph="calibMedidoPh" data-i18n-aria="calibMedidoLbl"><button id="calibAjuda" class="q-btn" type="button" aria-label="Como funciona a calibração" title="Como funciona a calibração" data-i18n-aria="calibAjudaLbl" data-i18n-title="calibAjudaLbl">?</button></div></div><p class="hint" data-i18n="calibHint">Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.</p><p class="hint" id="calibResultado" aria-live="polite"></p>
 <h2 class="gt" style="margin-top:20px" data-i18n="enquadramento">Enquadramento</h2><p class="hint" data-i18n="zoomHint">Arraste a prévia para mover a imagem — funciona sempre, sem precisar abrir esta seção. A roda do mouse também dá zoom quando esta seção está aberta. Para voltar ao automático, use "Centralizar imagem".</p></details>
 <div class="acts"><button id="go" disabled data-i18n="go">Gerar PDF</button><button id="reset" class="trash" type="button" title="Restaurar configurações" aria-label="Restaurar configurações" data-i18n-title="resetBtn" data-i18n-aria="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 9A8.5 8.5 0 1 0 21 13.5"/><path d="M21 4v5h-5"/></svg></button><button id="limpar" class="trash" type="button" title="Remover imagem e escolher outra" aria-label="Remover imagem e escolher outra" data-i18n-title="limparTitle" data-i18n-aria="limparTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12a1.5 1.5 0 001.5 1.4h6.4a1.5 1.5 0 001.5-1.4l.8-12M10 11v5.5M14 11v5.5"/></svg></button></div>
 
@@ -339,7 +343,7 @@ ovHint:'Sobreposição repete uma faixa entre folhas vizinhas para facilitar a c
 ajusteImagem:'Ajuste da imagem',fitCover:'Preencher (corta as bordas)',fitContain:'Caber inteira (sobra branco)',fitStretch:'Esticar',
 guidesLbl:'Imprimir guias e numeração nas folhas',guiaEstilo:'Estilo das guias',guiaTracejada:'Tracejada',guiaPontilhada:'Pontilhada',mapaLbl:'Mapa de montagem na 1ª página',pbLbl:'Imprimir em preto e branco',
 guidesHint:'A prévia sempre mostra as divisões. Guias e mapa afetam só o PDF; o preto e branco aparece também na prévia.',
-calibBtn:'Página de calibração',calibHint:'Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.',
+calibBtn:'Página de calibração',calibMedidoLbl:'Quanto mediu a linha de 100 mm, em milímetros',calibMedidoPh:'valor medido',calibAjudaLbl:'Como funciona a calibração',calibAjuda:'Imprima a página de calibração em 100%, meça a linha de referência com uma régua de verdade e digite aqui quanto ela mediu, em milímetros. O site calcula a escala de impressão que compensa o desvio da sua impressora.',calibOk:'Perfeito: sua impressora imprime em tamanho real. Imprima o pôster em 100%.',calibEscala:'Imprima o pôster com escala de {pct}% na janela de impressão para compensar. Assim o tamanho final sai o escolhido.',calibHint:'Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.',
 calibTitle:'Página de calibração',calibRef:'{mm} mm',calibFile:'calibracao.pdf',
 calibHow:'Imprima esta página em 100% (tamanho real), sem “ajustar à página”. Meça a linha abaixo com uma régua: ela tem exatamente {mm} mm. Se medir outro valor, ajuste a escala na janela de impressão. Exemplo: mediu 97 mm numa linha de 100 mm, imprima com escala de 103% (100 ÷ 97 × 100).',
 enquadramento:'Enquadramento',zoom:'Zoom',
@@ -399,7 +403,7 @@ ovHint:'Overlap repeats a strip between neighboring sheets to make gluing easier
 ajusteImagem:'Image fit',fitCover:'Fill (crops the edges)',fitContain:'Fit whole image (white space)',fitStretch:'Stretch',
 guidesLbl:'Print guides and numbering on the sheets',guiaEstilo:'Guide style',guiaTracejada:'Dashed',guiaPontilhada:'Dotted',mapaLbl:'Assembly map on the 1st page',pbLbl:'Print in black and white',
 guidesHint:'The preview always shows the divisions. Guides and map affect only the PDF; black and white also shows in the preview.',
-calibBtn:'Calibration page',calibHint:'Downloads a sheet with rulers so you can check, with a real ruler, whether your printer prints at 100% before printing the poster.',
+calibBtn:'Calibration page',calibMedidoLbl:'How long did the 100 mm line measure, in millimetres',calibMedidoPh:'measured value',calibAjudaLbl:'How calibration works',calibAjuda:'Print the calibration page at 100%, measure the reference line with a real ruler, and type here how long it measured, in millimetres. The site calculates the print scale that compensates for your printer deviation.',calibOk:'Perfect: your printer prints at actual size. Print the poster at 100%.',calibEscala:'Print the poster at {pct}% scale in the print dialog to compensate. The final size will then match what you chose.',calibHint:'Downloads a sheet with rulers so you can check, with a real ruler, whether your printer prints at 100% before printing the poster.',
 calibTitle:'Calibration page',calibRef:'{mm} mm',calibFile:'calibration.pdf',
 calibHow:'Print this page at 100% (actual size), without “fit to page”. Measure the line below with a ruler: it is exactly {mm} mm ({inch} in). If it measures differently, adjust the scale in the print dialog. Example: if a 100 mm line measures 97 mm, print at 103% scale (100 ÷ 97 × 100).',
 enquadramento:'Framing',zoom:'Zoom',
@@ -1111,9 +1115,24 @@ applyLang(lang,false);
   mq.addEventListener('change',syncTema); syncTema();
 })();
 
+// Calibração: a pessoa mede a linha de 100 mm impressa e informa o valor;
+// calculamos a escala de impressão que compensa o desvio da impressora.
+$('calibMedido').addEventListener('input',()=>{
+  document.querySelector('.campo-calib').classList.toggle('digitando',!!$('calibMedido').value);
+  const v=parseFloat($('calibMedido').value), out=$('calibResultado');
+  if(!v||v<50||v>150){out.textContent='';return;}
+  const pct=Math.round(100/v*1000)/10;
+  out.textContent=Math.abs(v-100)<.05?t('calibOk'):t('calibEscala',{pct:pct.toLocaleString(lang==='pt'?'pt-BR':'en-US')});
+});
+
+$('calibAjuda').onclick=()=>{
+  const out=$('calibResultado');
+  out.textContent=out.textContent===t('calibAjuda')?'':t('calibAjuda');
+};
+
 // Botões + e − nos campos numéricos: no celular não há setinhas do
 // navegador, e digitar cada valor é trabalhoso. Vale para todos.
-document.querySelectorAll('input[type=number]').forEach(inp=>{
+document.querySelectorAll('input[type=number]:not(#calibMedido)').forEach(inp=>{
   const wrap=document.createElement('div'); wrap.className='stepper';
   inp.parentNode.insertBefore(wrap,inp); wrap.appendChild(inp);
   const passos=document.createElement('div'); passos.className='passos';
