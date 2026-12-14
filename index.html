@@ -1133,7 +1133,6 @@ $('calibMedido').addEventListener('input',()=>{
   out.textContent=Math.abs(v-ref)<.05?t('calibOk'):t('calibEscala',{pct:pct.toLocaleString(lang==='pt'?'pt-BR':'en-US')});
 });
 
-try{const cm=localStorage.getItem('calibMedido');if(cm){$('calibSalvar').checked=true;$('calibMedido').value=cm;$('calibMedido').dispatchEvent(new Event('input'));}}catch(e){}
 const calibRef=()=>{const c=cfg();return calibPlan(c.w,c.h).ref;};
 const calibFator=()=>{
   const v=parseFloat($('calibMedido').value)*(unit==='in'?25.4:1), ref=calibRef();
@@ -1145,6 +1144,7 @@ $('calibSalvar').addEventListener('change',()=>{
     else localStorage.removeItem('calibMedido');
   }catch(e){}
 });
+try{const cm=localStorage.getItem('calibMedido');if(cm){$('calibSalvar').checked=true;$('calibMedido').value=cm;$('calibMedido').dispatchEvent(new Event('input'));}}catch(e){}
 // Balão de ajuda: no PC aparece ao passar o mouse; no celular, ao tocar,
 // fica tempo suficiente para ler e some sozinho ou ao tocar fora.
 const balao=$('calibBalao'); let balaoTimer=null;
