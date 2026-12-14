@@ -277,6 +277,7 @@ h1{font-size:32px}
 </article>
 </main>
 <dialog id="confirma" aria-labelledby="ct"><div class="dlg-in"><h2 id="ct" data-i18n="dlgRemoveH">Remover a imagem?</h2><p data-i18n="dlgRemoveP">Você poderá escolher outra em seguida. As suas configurações continuam salvas.</p><div class="dlg-acts"><button id="nao" class="mini" type="button" autofocus data-i18n="cancelar">Cancelar</button><button id="sim" class="mini danger" type="button" data-i18n="remover">Remover</button></div></div></dialog>
+<dialog id="confirmaReset" aria-labelledby="crt"><div class="dlg-in"><h2 id="crt" data-i18n="dlgResetH">Restaurar as configurações?</h2><p data-i18n="dlgResetP">Folhas e impressão voltam ao padrão. A imagem carregada e a cor de destaque continuam como estão.</p><div class="dlg-acts"><button id="resetNao" class="mini" type="button" autofocus data-i18n="cancelar">Cancelar</button><button id="resetSim" class="mini danger" type="button" data-i18n="restaurar">Restaurar</button></div></div></dialog>
 <dialog id="inst" aria-labelledby="it"><div class="dlg-in"><h2 id="it" data-i18n="instH">Instalar no iPhone ou iPad</h2><p data-i18n="instP">Toque no botão Compartilhar do Safari e escolha “Adicionar à Tela de Início”.</p><div class="dlg-acts"><button id="ok" class="mini" type="button" data-i18n="entendi">Entendi</button></div></div></dialog>
 <script>
 const $=id=>document.getElementById(id);
@@ -340,7 +341,7 @@ faq4q:'Como os PDFs são tratados?',faq4a:'Cada página é convertida em imagem 
 faq5q:'Para que serve a sobreposição?',faq5a:'Cada folha repete uma faixa da vizinha, o que facilita colar uma sobre a outra sem desalinhar a imagem. As linhas tracejadas em cada folha mostram onde a folha vizinha começa. Por padrão ela é zero, e as folhas se encontram borda a borda.',
 faq6q:'Onde está o código-fonte do projeto?',faq6a1:'O projeto é aberto: o código-fonte está no GitHub, em ',
 faq6a2:', sob licença AGPLv3. Você pode usá-lo, estudá-lo e modificá-lo — e qualquer versão modificada, inclusive uma oferecida como serviço na web, também precisa ser aberta sob a mesma licença.',
-dlgRemoveH:'Remover a imagem?',dlgRemoveP:'Você poderá escolher outra em seguida. As suas configurações continuam salvas.',
+dlgResetH:'Restaurar as configurações?',dlgResetP:'Folhas e impressão voltam ao padrão. A imagem carregada e a cor de destaque continuam como estão.',restaurar:'Restaurar',dlgRemoveH:'Remover a imagem?',dlgRemoveP:'Você poderá escolher outra em seguida. As suas configurações continuam salvas.',
 cancelar:'Cancelar',remover:'Remover',instH:'Instalar no iPhone ou iPad',
 instP:'Toque no botão Compartilhar do Safari e escolha “Adicionar à Tela de Início”.',entendi:'Entendi',
 sheet:'folha',sheets:'folhas',
@@ -400,7 +401,7 @@ faq4q:'How are PDFs handled?',faq4a:'Each page is converted into an image at the
 faq5q:'What is the overlap for?',faq5a:'Each sheet repeats a strip of its neighbor, which makes it easier to glue one over the other without misaligning the image. The dashed lines on each sheet show where the neighboring sheet begins. By default it is zero, and the sheets meet edge to edge.',
 faq6q:'Where is the project source code?',faq6a1:'The project is open: the source code is on GitHub, at ',
 faq6a2:', under the AGPLv3 license. You can use, study, and modify it — and any modified version, including one offered as a web service, must also be open under the same license.',
-dlgRemoveH:'Remove the image?',dlgRemoveP:'You can choose another one next. Your settings stay saved.',
+dlgResetH:'Restore settings?',dlgResetP:'Sheets and printing go back to defaults. The loaded image and accent color stay as they are.',restaurar:'Restore',dlgRemoveH:'Remove the image?',dlgRemoveP:'You can choose another one next. Your settings stay saved.',
 cancelar:'Cancel',remover:'Remove',instH:'Install on iPhone or iPad',
 instP:'Tap the Share button in Safari and choose “Add to Home Screen”.',entendi:'Got it',
 sheet:'sheet',sheets:'sheets',
@@ -973,11 +974,16 @@ $('girar').onclick=()=>{if(busy||!img)return;
   // altura automática acompanha a nova proporção; altura manual fica como a pessoa deixou
   if(bruta){autoH(bruta[0],bruta[1]);gradeInteligente();}
   preview();schedRender();};
-$('reset').onclick=()=>{ // volta só os parâmetros; a imagem carregada continua
+function restaurarPadroes(){ // volta só os parâmetros; a imagem carregada continua
   const {cor,...padrao}=DEF; // a cor de destaque não é um parâmetro do pôster: continua como está
   hcmManual=false; gradeManual=false; if(lang==='en')padrao.paper='215.9,279.4'; setVals(padrao); sizeMM={w:600,h:600}; paperMM={w:210,h:297}; marMM=5; ovMM=0; renderSize(); renderPaper(); renderMarOv();
   modoUI(); paperUI(); resetView(); gradeInteligente(); saveCfg(); preview(); schedRender();
-};
+}
+const dlgReset=$('confirmaReset');
+$('reset').onclick=()=>{if(dlgReset.showModal)dlgReset.showModal();else restaurarPadroes();}; // pede confirmação, igual ao excluir
+$('resetNao').onclick=()=>dlgReset.close();
+$('resetSim').onclick=()=>{dlgReset.close();restaurarPadroes();};
+dlgReset.addEventListener('click',e=>{if(e.target===dlgReset)dlgReset.close();});
 let drag=null; const dedos=new Map(); let pinca=0;
 $('pv').addEventListener('pointerdown',e=>{if(!img)return;dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});try{$('pv').setPointerCapture(e.pointerId);}catch(_){}
   if(dedos.size===2){const [a,b]=[...dedos.values()];pinca=Math.hypot(a.x-b.x,a.y-b.y);drag=null;}
