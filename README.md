@@ -29,9 +29,20 @@ da primeira visita.
 - Tamanho definido pelo número de folhas ou pelo tamanho final, em **centímetros ou polegadas** (o valor exato é guardado em milímetros; alternar a unidade não arredonda o tamanho).
 - Margem e sobreposição para colagem acompanhando a unidade escolhida, resolução de 72 a 300 dpi, ajuste preencher/caber/esticar com **faixa de aviso quando o Preencher corta uma parte grande da imagem ou a resolução está baixa**, enquadramento arrastando a prévia ou com pinça de dois dedos para dar zoom, botão **Girar 90°** e **grade inicial inteligente** pelo formato da imagem (sem desfazer escolha manual).
 - Guias de corte **tracejadas ou pontilhadas** e numeração nas folhas, **mapa de montagem** na primeira página de cada pôster e opção de imprimir em **preto e branco**.
-- **Página de calibração** com réguas e linha de referência de 100 mm, para conferir com uma régua de verdade se a impressora está imprimindo em 100%.
+- **Página de calibração** no tamanho e na unidade do papel escolhido, com réguas e linha de referência (100 mm ou 4 pol), e **compensação automática**: informe quanto a linha mediu de verdade e o PDF gerado já sai corrigido, para imprimir em 100% e o tamanho final ser o escolhido. Dá para salvar o valor para as próximas impressões.
 - Português e inglês (abre no idioma do navegador; em inglês, os padrões já vêm em polegadas e papel Carta), tema claro/escuro e cor de destaque personalizável.
+- Botões de restaurar configurações (com confirmação) e de verificar atualizações no aplicativo instalado, campos numéricos com botões de aumentar/diminuir no celular e no computador.
 - Instalável como aplicativo e offline de verdade: o leitor de PDF já vem no pacote inicial, então até o primeiro PDF abre sem internet.
+
+## Como funciona a calibração
+
+Muitas impressoras encolhem o "tamanho real" em um ou dois por cento, e um pôster montado com várias folhas acumula esse erro. A calibração corrige isso:
+
+1. No Ajuste fino, baixe a **página de calibração** — ela sai no tamanho e na unidade do papel selecionado — e imprima em 100% (tamanho real, sem "ajustar à página").
+2. Meça a linha de referência com uma régua de verdade e digite o valor no campo **valor medido**, ao lado do botão. Só inserir o valor já aplica; marcar "salvar" guarda o valor para as próximas impressões.
+3. A compensação entra automaticamente no PDF do pôster: se a linha de 100 mm mediu 97 mm, cada folha é gerada com a área do pôster ampliada em 103,1%, centrada na folha. A página continua do tamanho do papel — é a margem que absorve a diferença, então quanto maior a compensação, menor a margem que sobra. A impressora encolhe de volta e o tamanho final sai o escolhido, imprimindo em 100% normalmente.
+
+A página de calibração em si nunca recebe a compensação: ela é a régua de referência, e ampliá-la anularia a medição. Em papéis pequenos demais para a linha de 100 mm (ou 4 pol), a referência cai para 50/25 mm (ou 2/1 pol) e o cálculo usa a referência real daquele papel.
 
 ## Em breve
 
@@ -53,7 +64,7 @@ Abra http://localhost:8000. Imagens funcionam até com dois cliques no arquivo; 
 Se o PDF não abrir no Windows, o Python pode estar servindo `.mjs` com o tipo errado; use outro servidor (ex.: `npx serve`).
 
 ## Limites conhecidos
-- PDF vira imagem (limite do navegador: ~80 megapixels por página); o aviso "limitada pelo navegador" indica quando isso acontece.
+- PDF vira imagem (limite do navegador: ~80 megapixels por página).
 - Fontes não embutidas no PDF e alguns PDFs asiáticos podem renderizar com fallback (não incluí `cmaps`/`standard_fonts` para manter leve).
 - PDF com senha não abre.
 - Em lote muito grande (todas as páginas em 300 dpi), o arquivo final tem dezenas de MB e ocupa isso de memória durante a geração.
