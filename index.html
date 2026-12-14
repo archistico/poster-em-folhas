@@ -1126,17 +1126,18 @@ applyLang(lang,false);
 $('calibMedido').addEventListener('input',()=>{
   document.querySelector('.campo-calib').classList.toggle('digitando',!!$('calibMedido').value);
   try{if($('calibSalvar').checked)localStorage.setItem('calibMedido',$('calibMedido').value);}catch(e){}
-  const v=parseFloat($('calibMedido').value), out=$('calibResultado');
-  $('calibSalvarRow').hidden=!(isFinite(v)&&v>=50&&v<=150);
-  if(!v||v<50||v>150){out.textContent='';return;}
-  const pct=Math.round(100/v*1000)/10;
-  out.textContent=Math.abs(v-100)<.05?t('calibOk'):t('calibEscala',{pct:pct.toLocaleString(lang==='pt'?'pt-BR':'en-US')});
+  const v=parseFloat($('calibMedido').value), out=$('calibResultado'), ref=calibRef();
+  $('calibSalvarRow').hidden=!(isFinite(v)&&v>=ref/2&&v<=ref*1.5);
+  if(!v||v<ref/2||v>ref*1.5){out.textContent='';return;}
+  const pct=Math.round(ref/v*1000)/10;
+  out.textContent=Math.abs(v-ref)<.05?t('calibOk'):t('calibEscala',{pct:pct.toLocaleString(lang==='pt'?'pt-BR':'en-US')});
 });
 
 try{const cm=localStorage.getItem('calibMedido');if(cm){$('calibSalvar').checked=true;$('calibMedido').value=cm;$('calibMedido').dispatchEvent(new Event('input'));}}catch(e){}
+const calibRef=()=>{const c=cfg();return calibPlan(c.w,c.h).ref;};
 const calibFator=()=>{
-  const v=parseFloat($('calibMedido').value);
-  return (isFinite(v)&&v>=50&&v<=150)?100/v:1;
+  const v=parseFloat($('calibMedido').value), ref=calibRef();
+  return (isFinite(v)&&v>=ref/2&&v<=ref*1.5)?ref/v:1;
 };
 $('calibSalvar').addEventListener('change',()=>{
   try{
