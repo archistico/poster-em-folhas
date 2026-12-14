@@ -288,6 +288,7 @@ h1{font-size:32px}
 </main>
 <dialog id="confirma" aria-labelledby="ct"><div class="dlg-in"><h2 id="ct" data-i18n="dlgRemoveH">Remover a imagem?</h2><p data-i18n="dlgRemoveP">Você poderá escolher outra em seguida. As suas configurações continuam salvas.</p><div class="dlg-acts"><button id="nao" class="mini" type="button" autofocus data-i18n="cancelar">Cancelar</button><button id="sim" class="mini danger" type="button" data-i18n="remover">Remover</button></div></div></dialog>
 <dialog id="confirmaReset" aria-labelledby="crt"><div class="dlg-in"><h2 id="crt" data-i18n="dlgResetH">Restaurar as configurações?</h2><p data-i18n="dlgResetP">Folhas e impressão voltam ao padrão. A imagem carregada e a cor de destaque continuam como estão.</p><div class="dlg-acts"><button id="resetNao" class="mini" type="button" autofocus data-i18n="cancelar">Cancelar</button><button id="resetSim" class="mini danger" type="button" data-i18n="restaurar">Restaurar</button></div></div></dialog>
+<dialog id="confirmaUpdate" aria-labelledby="cut"><div class="dlg-in"><h2 id="cut" data-i18n="dlgUpdateH">Verificar atualizações?</h2><p data-i18n="dlgUpdateP">O app vai recarregar para buscar a versão mais recente. Se houver uma imagem ou PDF carregado, o trabalho atual será perdido. As configurações continuam salvas.</p><div class="dlg-acts"><button id="updateNao" class="mini" type="button" autofocus data-i18n="cancelar">Cancelar</button><button id="updateSim" class="mini danger" type="button" data-i18n="recarregarBtn">Recarregar</button></div></div></dialog>
 <dialog id="inst" aria-labelledby="it"><div class="dlg-in"><h2 id="it" data-i18n="instH">Instalar no iPhone ou iPad</h2><p data-i18n="instP">Toque no botão Compartilhar do Safari e escolha “Adicionar à Tela de Início”.</p><div class="dlg-acts"><button id="ok" class="mini" type="button" data-i18n="entendi">Entendi</button></div></div></dialog>
 <script>
 const $=id=>document.getElementById(id);
@@ -336,7 +337,7 @@ zoomHint:'Arraste a prévia para mover a imagem e use dois dedos (ou a roda do m
 go:'Gerar PDF',generating:'Gerando folha {n} de {total}...',generatingPage:'Gerando página {p} de {tp}, folha {n} de {total}...',genError:'Não foi possível gerar o PDF. Tente de novo.',limparTitle:'Remover imagem e escolher outra',
 privText:'Tudo é processado no seu navegador. Nada é enviado.',sourceLink:'Código-fonte (AGPLv3)',
 reset:'Restaurar padrões',resetBtn:'Restaurar configurações',resetTitle:'Volta as configurações de folhas e impressão. A cor de destaque não muda.',
-phText:'Sua prévia aparece aqui, já dividida em folhas.',pvTitle:'Arraste para mover a imagem',centro:'Centralizar imagem',girar:'Girar 90°',novaVersao:'Nova versão disponível.',atualizar:'Atualizar',autoUpdLbl:'Atualizações automáticas',recarregarLbl:'Verificar atualizações',recarregarTitle:'Recarrega o app para verificar se há uma versão mais recente',autoUpdTitle:'Verificar automaticamente se há uma versão mais recente',sim:'Sim',nao:'Não',statFolhas:'Folhas',statTamanho:'Tamanho final',statResolucao:'Resolução',
+phText:'Sua prévia aparece aqui, já dividida em folhas.',pvTitle:'Arraste para mover a imagem',centro:'Centralizar imagem',girar:'Girar 90°',novaVersao:'Nova versão disponível.',atualizar:'Atualizar',autoUpdLbl:'Atualizações automáticas',recarregarLbl:'Verificar atualizações',dlgUpdateH:'Verificar atualizações?',dlgUpdateP:'O app vai recarregar para buscar a versão mais recente. Se houver uma imagem ou PDF carregado, o trabalho atual será perdido. As configurações continuam salvas.',recarregarBtn:'Recarregar',recarregarTitle:'Recarrega o app para verificar se há uma versão mais recente',autoUpdTitle:'Verificar automaticamente se há uma versão mais recente',sim:'Sim',nao:'Não',statFolhas:'Folhas',statTamanho:'Tamanho final',statResolucao:'Resolução',
 artH2:'Como imprimir uma imagem ou PDF em tamanho de pôster',
 artP:'Esta ferramenta divide uma imagem ou um PDF (uma página ou todas de uma vez) em várias folhas comuns de impressora. Você imprime cada folha, recorta as margens ao longo das guias e cola as bordas para formar o pôster.',
 artLi1:'Carregue a imagem ou o PDF.',artLi2:'Escolha o papel e defina o tamanho final em centímetros ou polegadas, ou o número de folhas.',
@@ -396,7 +397,7 @@ zoomHint:'Drag the preview to move the image and pinch with two fingers (or use 
 go:'Generate PDF',generating:'Generating sheet {n} of {total}...',generatingPage:'Generating page {p} of {tp}, sheet {n} of {total}...',genError:'Could not generate the PDF. Please try again.',limparTitle:'Remove image and choose another',
 privText:'Everything is processed in your browser. Nothing is uploaded.',sourceLink:'Source code (AGPLv3)',
 reset:'Restore defaults',resetBtn:'Restore settings',resetTitle:'Restores the sheet and printing settings. The accent color does not change.',
-phText:'Your preview appears here, already split into sheets.',pvTitle:'Drag to move the image',centro:'Center image',girar:'Rotate 90°',novaVersao:'A new version is available.',atualizar:'Update',autoUpdLbl:'Automatic updates',recarregarLbl:'Check for updates',recarregarTitle:'Reloads the app to check for a newer version',autoUpdTitle:'Automatically check for a newer version',sim:'Yes',nao:'No',statFolhas:'Sheets',statTamanho:'Final size',statResolucao:'Resolution',
+phText:'Your preview appears here, already split into sheets.',pvTitle:'Drag to move the image',centro:'Center image',girar:'Rotate 90°',novaVersao:'A new version is available.',atualizar:'Update',autoUpdLbl:'Automatic updates',recarregarLbl:'Check for updates',dlgUpdateH:'Check for updates?',dlgUpdateP:'The app will reload to fetch the newest version. If an image or PDF is loaded, the current work will be lost. Your settings stay saved.',recarregarBtn:'Reload',recarregarTitle:'Reloads the app to check for a newer version',autoUpdTitle:'Automatically check for a newer version',sim:'Yes',nao:'No',statFolhas:'Sheets',statTamanho:'Final size',statResolucao:'Resolution',
 artH2:'How to print an image or PDF at poster size',
 artP:'This tool splits an image or a PDF (one page, or all of them at once) into several ordinary printer sheets. You print each sheet, trim the margins along the guides, and glue the edges together to form the poster.',
 artLi1:'Load the image or PDF.',artLi2:'Choose the paper and set the final size in inches or centimeters, or the number of sheets.',
@@ -1113,7 +1114,11 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   if(instalado)$('autoUpd').hidden=false;
   $('atualizarApp').onclick=()=>location.reload();
-  $('autoUpd').onclick=()=>location.reload();
+  const dlgUpdate=$('confirmaUpdate');
+  $('autoUpd').onclick=()=>{if(dlgUpdate.showModal)dlgUpdate.showModal();else location.reload();};
+  $('updateNao').onclick=()=>dlgUpdate.close();
+  $('updateSim').onclick=()=>location.reload();
+  dlgUpdate.addEventListener('click',e=>{if(e.target===dlgUpdate)dlgUpdate.close();});
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{
     // sem conferencia automatica: quem decide e a pessoa, no botao
   }).catch(()=>{}));
