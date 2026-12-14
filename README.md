@@ -33,6 +33,10 @@ da primeira visita.
 - Português e inglês (abre no idioma do navegador, botão EN/PT no topo), tema claro/escuro e cor de destaque personalizável.
 - Instalável como aplicativo e offline de verdade: o leitor de PDF já vem no pacote inicial, então até o primeiro PDF abre sem internet.
 
+## Em breve
+
+- **Configuração guiada**: um questionário simples para quem está chegando agora — que folha você tem em casa, qual o tamanho do pôster, se a imagem pode ser cortada nas bordas, colorido ou preto e branco — e a ferramenta monta as configurações a partir das respostas. O painel completo continua disponível para quem já sabe o que quer.
+
 ## Arquivos
 - `index.html`: o aplicativo (e o texto de apoio para buscadores)
 - `vendor/pdfjs/`: leitor de PDF (pdf.js 5.4.624, Apache 2.0), incluído no pacote inicial do cache offline
