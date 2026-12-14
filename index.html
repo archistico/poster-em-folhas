@@ -374,8 +374,8 @@ instP:'Toque no botão Compartilhar do Safari e escolha “Adicionar à Tela de 
 sheet:'folha',sheets:'folhas',
 infoMain:'{n} {sheet} ({cols} × {rows}). Pôster final de {size}.',
 infoAdjusted:' Ajustado a um número inteiro de folhas (pedido: {size}).',
-infoDpi:' Resolução efetiva: ~{eff} dpi.',infoCapped:' Limitada pelo navegador.',infoLow:' Baixa para este tamanho.',
-infoBatch:' Lote: {tp} páginas, {total} folhas no total.',infoCrop:'Atenção: o modo Preencher está cortando cerca de {pct}% da imagem. No Ajuste fino dá para caber inteira ou enquadrar.',infoLowBanner:'Atenção: a resolução efetiva está baixa para este tamanho (~{eff} dpi). A imagem pode sair borrada; um pôster menor ou uma imagem maior ajuda.',
+infoDpi:' Resolução efetiva: ~{eff} dpi.',infoCapped:'Resolução limitada pelo navegador.',infoLow:' Baixa para este tamanho.',
+infoBatch:' Lote: {tp} páginas, {total} folhas no total.',infoCrop:'O modo Preencher/zoom aplicado está cortando cerca de {pct}% da imagem.',infoLowBanner:'Resolução baixa para este tamanho (~{eff} dpi).',
 unsupported:'Formato não suportado. Use uma imagem ou PDF.',imgError:'Não foi possível abrir a imagem.',
 pdfLoading:'Carregando PDF...',pdfPassword:'PDF protegido por senha.',
 pdfError:'Não foi possível abrir o PDF. Use o site publicado ou http://localhost (file:// bloqueia o leitor de PDF).',
@@ -434,8 +434,8 @@ instP:'Tap the Share button in Safari and choose “Add to Home Screen”.',ente
 sheet:'sheet',sheets:'sheets',
 infoMain:'{n} {sheet} ({cols} × {rows}). Final poster: {size}.',
 infoAdjusted:' Adjusted to a whole number of sheets (requested: {size}).',
-infoDpi:' Effective resolution: ~{eff} dpi.',infoCapped:' Limited by the browser.',infoLow:' Low for this size.',
-infoBatch:' Batch: {tp} pages, {total} sheets in total.',infoCrop:'Warning: Fill mode is cropping about {pct}% of the image. Under Fine tuning you can fit the whole image or reframe it.',infoLowBanner:'Warning: the effective resolution is low for this size (~{eff} dpi). The image may come out blurry; a smaller poster or a larger image helps.',
+infoDpi:' Effective resolution: ~{eff} dpi.',infoCapped:'Resolution limited by the browser.',infoLow:' Low for this size.',
+infoBatch:' Batch: {tp} pages, {total} sheets in total.',infoCrop:'Fill mode/applied zoom is cropping about {pct}% of the image.',infoLowBanner:'Low resolution for this size (~{eff} dpi).',
 unsupported:'Unsupported format. Use an image or PDF.',imgError:'Could not open the image.',
 pdfLoading:'Loading PDF...',pdfPassword:'Password-protected PDF.',
 pdfError:'Could not open the PDF. Use the published site or http://localhost (file:// blocks the PDF reader).',
@@ -608,7 +608,6 @@ function preview(){
   $('statResolucao').textContent='~'+eff+' dpi';
   $('faixa').hidden=false; $('acoesInfo').hidden=false;
   msg(((c.req&&(Math.abs(c.req[0]-c.W)>5||Math.abs(c.req[1]-c.H)>5)?t('infoAdjusted',{size:sizePair(c.req[0],c.req[1])}).trim():'')
-    +(capped?t('infoCapped'):'')
     +(lote!==null?t('infoBatch',{tp:pdf.numPages,total:lote}):'')).trim(),false);
   // Avisos importantes ganham faixa própria com ícone: em letra miúda
   // na linha de informações, passavam batido.
