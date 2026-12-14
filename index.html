@@ -732,7 +732,10 @@ $('allpages').addEventListener('change',async()=>{
 
 // Gerador mínimo de PDF (uma imagem JPEG por página), sem bibliotecas
 function buildPDF(pages,c,g,escala){
-  const K=72/25.4*(escala||calibFator()), W=c.w*K, H=c.h*K, f=v=>(+v).toFixed(2);
+  // A compensação escala só a área do pôster, centrada na folha: a página
+  // continua do tamanho do papel e a margem absorve a diferença, senão a
+  // folha do PDF ficaria maior que o papel e a borda seria cortada.
+  const K=72/25.4, E=escala||calibFator(), W=c.w*K, H=c.h*K, f=v=>(+v).toFixed(2);
   const parts=[], offs=[]; let len=0;
   const add=d=>{
     if(typeof d==='string'){const u=new Uint8Array(d.length);for(let i=0;i<d.length;i++)u[i]=d.charCodeAt(i)&255;d=u;}
@@ -745,12 +748,12 @@ function buildPDF(pages,c,g,escala){
   obj(2,()=>add('<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(4+3*i)+' 0 R').join(' ')+'] >>'));
   obj(3,()=>add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'));
   pages.forEach((pg,i)=>{
-    const P=4+3*i, C=P+1, I=P+2, m=c.m*K, w=c.pw*K, h=c.ph*K, y=H-m-h;
+    const P=4+3*i, C=P+1, I=P+2, w=c.pw*E*K, h=c.ph*E*K, m=(W-w)/2, y=(H-h)/2;
     obj(P,()=>add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+f(W)+' '+f(H)+'] /Resources << /XObject << /Im '+I+' 0 R >> /Font << /F1 3 0 R >> >> /Contents '+C+' 0 R >>'));
     let s='q '+f(w)+' 0 0 '+f(h)+' '+f(m)+' '+f(y)+' cm /Im Do Q\n';
     if(g&&!pg.nog){
       s+=($('guiaEstilo').value==='pontilhada'?'1 J 0.8 w [0.01 4] 0 d 0.45 G ':'0.4 w 0.45 G ')+f(m)+' '+f(y)+' '+f(w)+' '+f(h)+' re S [] 0 d\n';
-      (pg.ln||[]).forEach(l=>{s+=($('guiaEstilo').value==='pontilhada'?'1 J 0.8 w [0.01 4] 0 d ':'[3 3] 0 d ')+f(m+l[0]*K)+' '+f(H-m-l[1]*K)+' m '+f(m+l[2]*K)+' '+f(H-m-l[3]*K)+' l S [] 0 d\n';});
+      (pg.ln||[]).forEach(l=>{s+=($('guiaEstilo').value==='pontilhada'?'1 J 0.8 w [0.01 4] 0 d ':'[3 3] 0 d ')+f(m+l[0]*E*K)+' '+f(y+h-l[1]*E*K)+' m '+f(m+l[2]*E*K)+' '+f(y+h-l[3]*E*K)+' l S [] 0 d\n';});
       if(c.m>=4)s+='BT /F1 7 Tf 0.35 g '+f(m)+' '+f(y+h+3)+' Td ('+pg.label+') Tj ET\n';
     }
     // Lote "todas as páginas": o rótulo com a página de origem sai sempre,
