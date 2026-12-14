@@ -1065,7 +1065,7 @@ const soltaDedo=e=>{dedos.delete(e.pointerId);if(dedos.size<2)pinca=0;
   if(dedos.size===1){const [a]=[...dedos.values()];drag={x:a.x,y:a.y};}else{drag=null;schedRender();}};
 $('pv').addEventListener('pointerup',soltaDedo);
 $('pv').addEventListener('pointercancel',soltaDedo);
-$('pv').addEventListener('wheel',e=>{if(!$('adv').open)return;e.preventDefault();setZoom(view.z*(e.deltaY<0?1.08:1/1.08));},{passive:false});
+$('pv').addEventListener('wheel',e=>{e.preventDefault();setZoom(view.z*(e.deltaY<0?1.08:1/1.08));},{passive:false});
 addEventListener('paste',e=>{ // Ctrl+V com imagem ou PDF copiado
   const f=[...(e.clipboardData?e.clipboardData.files:[])].find(f=>f.type.startsWith('image/')||f.type==='application/pdf');
   if(f){e.preventDefault();load(f);}
