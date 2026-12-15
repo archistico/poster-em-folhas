@@ -3,7 +3,7 @@
 Divide uma imagem ou um PDF (uma página ou todas de uma vez) em várias folhas e gera um PDF para imprimir e montar.
 Roda 100% no navegador: os arquivos não saem do computador. Instalável (PWA), funciona offline e fala português e inglês.
 
-**Usar agora:** https://leviss64.github.io/poster-em-folhas/
+**Usar agora:** https://posteremfolhas.pages.dev/ (endereço alternativo: https://leviss64.github.io/poster-em-folhas/)
 
 ## Capturas de tela
 
