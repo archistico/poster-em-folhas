@@ -61,13 +61,13 @@ input[type=range]{width:100%;accent-color:var(--ac);margin:4px 0}
 #pv{cursor:grab;touch-action:none}#pv:active{cursor:grabbing}
 /* Ajuste fino como botão de verdade: largo, contorno na cor de destaque,
    para ser encontrado por quem chegou agora (antes era uma linha miúda). */
-.adv{padding-bottom:0}.adv>summary{display:flex;align-items:center;gap:10px;list-style:none;font-size:15px;font-weight:600;color:var(--ac);background:var(--card);border:1.5px solid var(--ac);border-radius:12px;padding:12px 14px;cursor:pointer}
-.adv>summary svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;flex:none}
-.adv>summary:hover{background:color-mix(in srgb,var(--ac) 7%,var(--card))}
-.adv>summary::-webkit-details-marker{display:none}
-.adv>summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transition:transform .15s}
-.adv[open]>summary::after{transform:rotate(-135deg)}
-.adv .hint{margin:10px 0 14px}
+.avancado{padding-bottom:0}.avancado>summary{display:flex;align-items:center;gap:10px;list-style:none;font-size:15px;font-weight:600;color:var(--ac);background:var(--card);border:1.5px solid var(--ac);border-radius:12px;padding:12px 14px;cursor:pointer}
+.avancado>summary svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;flex:none}
+.avancado>summary:hover{background:color-mix(in srgb,var(--ac) 7%,var(--card))}
+.avancado>summary::-webkit-details-marker{display:none}
+.avancado>summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.avancado[open]>summary::after{transform:rotate(-135deg)}
+.avancado .hint{margin:10px 0 14px}
 .acts{display:flex;gap:10px;margin-top:22px}
 .trash{flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);cursor:pointer;transition:border-color .15s,color .15s}
 .trash:hover:not(:disabled),.trash:focus-visible{border-color:var(--ac);color:var(--ac)}.trash:disabled{opacity:.4;cursor:default}.trash svg{width:20px;height:20px}
@@ -308,16 +308,16 @@ body:not(.vazio) .acoes-inicio{display:none}
 body:not(.vazio) .exemplo{display:none}
 
 /* ---------- Ajuste fino ---------- */
-.adv{padding-bottom:0}
-.adv>summary{display:flex;align-items:center;gap:10px;padding:13px 18px;list-style:none;border:1.5px dashed color-mix(in srgb,var(--ac) 55%,var(--bd));border-radius:12px;background:color-mix(in srgb,var(--ac) 4%,var(--card));color:var(--tx);font-size:14.5px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
-.adv>summary:hover{background:color-mix(in srgb,var(--ac) 8%,var(--card))}
-.adv[open]>summary{border-style:solid;border-color:var(--ac)}
-.adv>summary svg{width:20px;height:20px;flex:none;color:var(--ac-text);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
-.adv>summary::-webkit-details-marker{display:none}
-.adv>summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.6px solid var(--ac-text);border-bottom:1.6px solid var(--ac-text);transform:rotate(45deg);transition:transform .15s}
-.adv[open]>summary::after{transform:rotate(-135deg)}
-.adv .hint{margin:12px 0}
-.adv .gt{margin-top:18px}
+.avancado{padding-bottom:0}
+.avancado>summary{display:flex;align-items:center;gap:10px;padding:13px 18px;list-style:none;border:1.5px dashed color-mix(in srgb,var(--ac) 55%,var(--bd));border-radius:12px;background:color-mix(in srgb,var(--ac) 4%,var(--card));color:var(--tx);font-size:14.5px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.avancado>summary:hover{background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.avancado[open]>summary{border-style:solid;border-color:var(--ac)}
+.avancado>summary svg{width:20px;height:20px;flex:none;color:var(--ac-text);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.avancado>summary::-webkit-details-marker{display:none}
+.avancado>summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.6px solid var(--ac-text);border-bottom:1.6px solid var(--ac-text);transform:rotate(45deg);transition:transform .15s}
+.avancado[open]>summary::after{transform:rotate(-135deg)}
+.avancado .hint{margin:12px 0}
+.avancado .gt{margin-top:18px}
 
 /* ---------- Calibração ---------- */
 .calib-row{display:flex;gap:12px;align-items:center}
@@ -601,7 +601,7 @@ dialog[open]{animation:pop .16s ease}
 <label for="modo" data-i18n="definirPor">Definir por</label><div class="modo-linha"><select id="modo" name="modo" autocomplete="off"><option value="folhas" data-i18n="modoFolhas">Número de folhas</option><option value="cm" id="modoCm">Tamanho final (cm)</option></select><div class="seg" role="group" aria-label="Unidade do tamanho final" data-i18n-aria="unitGroupAria"><button id="ucm" type="button" aria-label="Centímetros" data-i18n-aria="unitCmAria">cm</button><button id="uin" type="button" aria-pressed="false" aria-label="Polegadas" data-i18n-aria="unitInAria">in</button></div></div>
 <div class="r" id="rowF"><div><label for="cols" data-i18n="colunas">Colunas</label><input id="cols" name="cols" inputmode="decimal" autocomplete="off" type="number" min="1" max="20" value="3"></div><div><label for="rows" data-i18n="linhas">Linhas</label><input id="rows" name="rows" inputmode="decimal" autocomplete="off" type="number" min="1" max="20" value="2"></div></div>
 <div class="r" id="rowC" hidden><div><label id="lwcm" for="wcm">Largura (cm)</label><input id="wcm" name="wcm" inputmode="decimal" autocomplete="off" type="number" min="10" step="1" value="60"></div><div><label id="lhcm" for="hcm">Altura (cm)</label><input id="hcm" name="hcm" inputmode="decimal" autocomplete="off" type="number" min="10" step="1" value="60"></div></div></section>
-<details id="adv" class="grp adv"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="var(--card)"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="var(--card)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="7" cy="17" r="2.2" fill="var(--card)"/></svg><span id="advt" data-i18n="advTitle">Ajuste fino</span></summary>
+<details id="avancado" class="grp avancado"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="var(--card)"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="var(--card)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="7" cy="17" r="2.2" fill="var(--card)"/></svg><span id="avancadoRotulo" data-i18n="advTitle">Ajuste fino</span></summary>
 <p class="hint" data-i18n="advHint">Opcional: os valores padrão já funcionam bem.</p>
 <h2 class="gt" data-i18n="impressao">Impressão</h2>
 <div class="r"><div><label for="mar" id="lmar">Margem (mm)</label><input id="mar" name="mar" inputmode="decimal" autocomplete="off" type="number" min="0" max="30" value="5"></div>
@@ -926,7 +926,7 @@ function applyLang(l,save=true){
   renderCus(); syncTema(); syncUnitUI();
   if(generando)$('go').textContent=t(generando.key||'generating',generando);
   if(img)preview();
-  else{$('advt').textContent=t('advTitle');
+  else{$('avancadoRotulo').textContent=t('advTitle');
     if(lastMsg)msg(t(lastMsg.key,lastMsg.params),lastMsg.warn,lastMsg.key,lastMsg.params);
     else{$('note').textContent=t('noteDefault');$('note').style.color='';}}
 }
@@ -1035,7 +1035,7 @@ function preview(){
   }
   $('pv').hidden=false; $('ph').hidden=true;
   const ch=view.z!==1||Math.abs(view.x)>.01||Math.abs(view.y)>.01;
-  $('advt').textContent=t('advTitle'); $('centro').disabled=!ch||travado; $('girar').disabled=busy||travado; $('girarEsq').disabled=busy||travado; $('trava').disabled=busy; syncOri(); syncPaperMenu();
+  $('avancadoRotulo').textContent=t('advTitle'); $('centro').disabled=!ch||travado; $('girar').disabled=busy||travado; $('girarEsq').disabled=busy||travado; $('trava').disabled=busy; syncOri(); syncPaperMenu();
   const eff=Math.round(dimsEfetivas(img.naturalWidth||img.width,img.naturalHeight||img.height)[0]/(p.dw/25.4));
   // Corte do modo Preencher: fração da imagem fora da área do pôster.
   // Avisar quando é grande, para ninguém imprimir achando que coube tudo.
@@ -1698,7 +1698,7 @@ addEventListener('paste',e=>{ // Ctrl+V com imagem ou PDF copiado
   const f=[...(e.clipboardData?e.clipboardData.files:[])].find(f=>f.type.startsWith('image/')||f.type==='application/pdf');
   if(f){e.preventDefault();load(f);}
 });
-$('adv').addEventListener('toggle',()=>$('pv').classList.toggle('mv',$('adv').open));
+$('avancado').addEventListener('toggle',()=>$('pv').classList.toggle('mv',$('avancado').open));
 const CORES=[['#e53935','corVermelho'],['#fb8c00','corLaranja'],['#fdd835','corAmarelo'],['#43a047','corVerde'],['#00a6a6','corTurquesa'],['#1e88e5','corAzul'],['#3949ab','corIndigo'],['#8e24aa','corRoxo'],['#d81b60','corRosa'],['#757575','corCinza']];
 CORES.forEach(([h,n])=>{const b=document.createElement('button');b.type='button';b.className='sw';b.dataset.c=h;b.dataset.k=n;b.title=t(n);b.setAttribute('aria-label',t(n));b.style.background=h;
   b.onclick=()=>{$('cor').value=h;$('cor').dispatchEvent(new Event('input'));};$('sws').append(b);});
@@ -1741,7 +1741,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tools').classLis
 function removerImagem(){ // remove a imagem e volta à tela inicial
   revokeSrc(); rot=0; img=null; pdf=null; pdfAspects=null; capped=false; asp=null; srcNome=''; hcmManual=false; travado=false; lastPdfPage=0; rtoken++; clearTimeout(rtimer);
   resetView(); $('f').value=''; $('pv').hidden=true; $('ph').hidden=false; $('pdfbox').hidden=true; $('allpages').checked=false;
-  $('go').disabled=true; $('centro').disabled=true; $('girar').disabled=true; $('girarEsq').disabled=true; $('faixa').hidden=true; $('acoesInfo').hidden=true; $('advt').textContent=t('advTitle'); $('info').textContent=''; lastMsg=null;
+  $('go').disabled=true; $('centro').disabled=true; $('girar').disabled=true; $('girarEsq').disabled=true; $('faixa').hidden=true; $('acoesInfo').hidden=true; $('avancadoRotulo').textContent=t('advTitle'); $('info').textContent=''; lastMsg=null;
   $('note').textContent=t('noteDefault'); $('note').style.color='';
   document.body.classList.add('vazio'); document.body.classList.remove('pdf');
 }
