@@ -513,9 +513,7 @@ dialog[open]{animation:pop .16s ease}
 .custom{margin-top:12px;padding:12px;border:1px dashed var(--bd);border-radius:12px;background:var(--field)}
 .custom label{margin-top:0}
 .custom .r{gap:10px}
-.range-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.range-row input[type=range]{flex:1;margin:0}
-.range-row output{flex:none;min-width:64px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
 .guia-dots{display:flex;justify-content:center;gap:7px;margin-top:22px}
 .guia-dots span{width:7px;height:7px;border-radius:50%;background:var(--bd);transition:background .15s,transform .15s}
 .guia-dots span.on{background:var(--ac);transform:scale(1.25)}
@@ -669,24 +667,36 @@ dialog[open]{animation:pop .16s ease}
 <label class="menu-item"><input type="radio" name="gTamanho" value="custom"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="7" cy="17" r="2"/></svg><span data-i18n="personalizar">Personalizar</span></span></label>
 </div></div>
 <div class="custom" id="gTamCustom" hidden>
-<label id="gTamRL" for="gTamRange">Largura (cm)</label>
-<div class="range-row"><input id="gTamRange" type="range" min="20" max="200" step="1" value="90"><output id="gTamOut">90 cm</output></div>
-<div class="r"><div><label id="gTamWL" for="gTamW">Largura (cm)</label><input id="gTamW" name="gTamW" inputmode="decimal" autocomplete="off" type="number" min="10" max="2000" step="1" value="90"></div><div><label id="gTamHL" for="gTamH">Altura (cm)</label><input id="gTamH" name="gTamH" inputmode="decimal" autocomplete="off" type="number" min="10" max="2000" step="1" value="67.5"></div></div>
+<div><label id="gTamWL" for="gTamW">Largura (cm)</label><input id="gTamW" name="gTamW" inputmode="decimal" autocomplete="off" type="number" min="10" max="200" step="1" value="90"></div>
 </div>
 </fieldset>
-<fieldset class="guia-passo" data-passo="2" hidden><legend data-i18n="guiaQ3">Pode cortar as bordas da imagem?</legend>
+<fieldset class="guia-passo" data-passo="2" hidden><legend data-i18n="guiaQAltura">Qual a altura do pôster?</legend>
+<div class="guia-menu">
+<button class="menu-btn" type="button" aria-expanded="false" aria-haspopup="listbox"><span class="menu-ico"></span><span class="menu-txt">Automática</span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="menu-lista" role="listbox" hidden>
+<label class="menu-item"><input type="radio" name="gAltura" value="auto" checked><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/><path d="M8 16l8-8M12 8h4v4"/></svg><span data-i18n="guiaAltAuto">Automática (pela imagem)</span></span></label>
+<label class="menu-item"><input type="radio" name="gAltura" value="60"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><rect x="9" y="17" width="6" height="4" rx=".5"/></svg><span id="gAlt0">60 cm</span></span></label>
+<label class="menu-item"><input type="radio" name="gAltura" value="90"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><rect x="9" y="15" width="6" height="6" rx=".5"/></svg><span id="gAlt1">90 cm</span></span></label>
+<label class="menu-item"><input type="radio" name="gAltura" value="120"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><rect x="9" y="13" width="6" height="8" rx=".5"/></svg><span id="gAlt2">120 cm</span></span></label>
+<label class="menu-item"><input type="radio" name="gAltura" value="150"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><rect x="9" y="11" width="6" height="10" rx=".5"/></svg><span id="gAlt3">150 cm</span></span></label>
+<label class="menu-item"><input type="radio" name="gAltura" value="200"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><rect x="9" y="9" width="6" height="12" rx=".5"/></svg><span id="gAlt4">200 cm</span></span></label>
+<label class="menu-item"><input type="radio" name="gAltura" value="custom"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="7" cy="17" r="2"/></svg><span data-i18n="personalizar">Personalizar</span></span></label>
+</div></div>
+<div class="custom" id="gAltCustom" hidden><label id="gAltHL" for="gAltH">Altura (cm)</label><input id="gAltH" name="gAltH" inputmode="decimal" autocomplete="off" type="number" min="10" max="200" step="1" value="90"></div>
+</fieldset>
+<fieldset class="guia-passo" data-passo="3" hidden><legend data-i18n="guiaQ3">Pode cortar as bordas da imagem?</legend>
 <div class="dupla">
 <label class="menu-item"><input type="radio" name="gFit" value="cover" checked><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v14a2 2 0 002 2h14"/><path d="M2 6h14a2 2 0 012 2v14"/></svg><span data-i18n="guiaCortar">Pode cortar</span></span></label>
 <label class="menu-item"><input type="radio" name="gFit" value="contain"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3"/></svg><span data-i18n="guiaInteira">Mostrar tudo</span></span></label>
 </div>
 </fieldset>
-<fieldset class="guia-passo" data-passo="3" hidden><legend data-i18n="guiaQ4">Vai imprimir colorido?</legend>
+<fieldset class="guia-passo" data-passo="4" hidden><legend data-i18n="guiaQ4">Vai imprimir colorido?</legend>
 <div class="dupla">
 <label class="menu-item"><input type="radio" name="gCor" value="cor" checked><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg><span data-i18n="guiaColorido">Colorido</span></span></label>
 <label class="menu-item"><input type="radio" name="gCor" value="pb"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor" stroke="none"/></svg><span data-i18n="guiaPB">Preto e branco</span></span></label>
 </div>
 </fieldset>
-<div class="guia-dots" id="guiaPontos"><span class="on"></span><span></span><span></span><span></span></div>
+<div class="guia-dots" id="guiaPontos"><span class="on"></span><span></span><span></span><span></span><span></span></div>
 <div class="dlg-acts guia-acts"><button id="guiaVoltar" class="mini" type="button" data-i18n="voltar" disabled>Voltar</button><button id="guiaSim" class="mini primary" type="button" data-i18n="prosseguir">Prosseguir</button></div>
 </div></dialog>
 
@@ -733,12 +743,12 @@ corVermelho:'Vermelho',corLaranja:'Laranja',corAmarelo:'Amarelo',corVerde:'Verde
 arquivo:'Arquivo',dropStrong:'Escolher imagem ou PDF',dropSpan:'ou arraste para cá',
 exemploBtn:'Experimente com um exemplo',exemploTitulo:'Sol e serra',exemploMarca:'EXEMPLO',
 guiaBtn:'Configuração guiada',guiaTitulo:'Configuração guiada',guiaIntro:'Responda quatro perguntas rápidas e o painel já sai configurado. Depois é só escolher a imagem ou o PDF.',
-guiaQ1:'Que folha você tem em casa?',guiaQ2:'Qual a largura do pôster?',guiaQ3:'Pode cortar as bordas da imagem?',guiaQ4:'Vai imprimir colorido?',
+guiaQ1:'Que folha você tem em casa?',guiaQ2:'Qual a largura do pôster?',guiaQAltura:'Qual a altura do pôster?',guiaAltAuto:'Automática (pela imagem)',guiaQ3:'Pode cortar as bordas da imagem?',guiaQ4:'Vai imprimir colorido?',
 guiaPequeno:'Pequeno',guiaMedio:'Médio',guiaGrande:'Grande',guiaCortar:'Pode cortar',guiaInteira:'Mostrar tudo',guiaColorido:'Colorido',guiaPB:'Preto e branco',guiaAplicar:'Aplicar',personalizar:'Personalizar',
 seloGratis:'Grátis',seloPrivado:'Privado',seloOffline:'Offline',rodapeFeito:'feito para imprimir em casa',rodapeFonte:'código aberto (AGPLv3)',
 fechar:'Fechar',voltar:'Voltar',prosseguir:'Prosseguir',
 caminhoTitulo:'Como você quer começar?',caminhoIntro:'Escolha por onde seguir. Dá para trocar de ideia depois.',
-caminhoGuia:'Passo a passo',caminhoGuiaDesc:'Responda quatro perguntas e eu ajusto tudo.',
+caminhoGuia:'Passo a passo',caminhoGuiaDesc:'Responda algumas perguntas e eu ajusto tudo.',
 caminhoPainel:'Painel completo',caminhoPainelDesc:'Já sei o que quero: vou mexer em cada ajuste.',
 caminhoSalvar:'Guardar minha escolha para as próximas vezes',pdfPronto:'PDF gerado: {nome}',downloadIniciado:'O download começou.',
 noteDefault:'Tudo é processado no seu navegador. Você também pode colar com Ctrl+V.',
@@ -803,12 +813,12 @@ corVermelho:'Red',corLaranja:'Orange',corAmarelo:'Yellow',corVerde:'Green',corTu
 arquivo:'File',dropStrong:'Choose an image or PDF',dropSpan:'or drag it here',
 exemploBtn:'Try an example',exemploTitulo:'Sun and ridge',exemploMarca:'EXAMPLE',
 guiaBtn:'Guided setup',guiaTitulo:'Guided setup',guiaIntro:'Answer four quick questions and the panel is configured for you. Then just pick the image or PDF.',
-guiaQ1:'Which paper do you have at home?',guiaQ2:'How wide should the poster be?',guiaQ3:'Can the image be cropped at the edges?',guiaQ4:'Will you print in color?',
+guiaQ1:'Which paper do you have at home?',guiaQ2:'How wide should the poster be?',guiaQAltura:'How tall should the poster be?',guiaAltAuto:'Automatic (from image)',guiaQ3:'Can the image be cropped at the edges?',guiaQ4:'Will you print in color?',
 guiaPequeno:'Small',guiaMedio:'Medium',guiaGrande:'Large',guiaCortar:'You can crop',guiaInteira:'Show everything',guiaColorido:'Color',guiaPB:'Black and white',guiaAplicar:'Apply',personalizar:'Customize',
 seloGratis:'Free',seloPrivado:'Private',seloOffline:'Offline',rodapeFeito:'made for printing at home',rodapeFonte:'open source (AGPLv3)',
 fechar:'Close',voltar:'Back',prosseguir:'Continue',
 caminhoTitulo:'How do you want to start?',caminhoIntro:'Choose where to go. You can change your mind later.',
-caminhoGuia:'Step by step',caminhoGuiaDesc:'Answer four questions and I set everything up.',
+caminhoGuia:'Step by step',caminhoGuiaDesc:'Answer a few questions and I set everything up.',
 caminhoPainel:'Full panel',caminhoPainelDesc:'I know what I want: I will tune each setting.',
 caminhoSalvar:'Remember my choice next time',pdfPronto:'PDF ready: {nome}',downloadIniciado:'The download has started.',
 noteDefault:'Everything is processed in your browser. You can also paste with Ctrl+V.',
@@ -1188,7 +1198,7 @@ $('exemplo').onclick=()=>{
 // nos mesmos controles do painel, então tudo continua sincronizado e salvo.
 const guiaDlg=$('guiaDlg'), caminhoDlg=$('caminhoDlg');
 const guiaTotal=document.querySelectorAll('.guia-passo').length;
-let guiaPasso=0, caminhoMostrado=false, dicaPendente=true, gAlturaManual=false;
+let guiaPasso=0, caminhoMostrado=false, dicaPendente=true;
 function syncMenus(){
   document.querySelectorAll('.guia-menu').forEach(menu=>{
     const itens=[...menu.querySelectorAll('.menu-item')];
@@ -1213,14 +1223,20 @@ function syncGuia(){
   });
   const f=unitF();
   $('gPapW').value=Math.round(paperMM.w/f*10)/10; $('gPapH').value=Math.round(paperMM.h/f*10)/10;
-  $('gTamW').value=Math.round(sizeMM.w/f*10)/10; $('gTamH').value=Math.round(sizeMM.h/f*10)/10;
-  const rg=$('gTamRange'), min=Math.round(100/f), max=Math.round(2000/f);
-  rg.min=min; rg.max=max; rg.step=unit==='in'?.5:1;
-  rg.value=Math.min(max,Math.max(min,parseFloat($('gTamW').value)||min));
-  $('gTamOut').textContent=rg.value+' '+unitLbl();
-  gAlturaManual=false;
+  const altPresets=[60,90,120,150,200], modoCm=$('modo').value==='cm';
+  const alturaImg=asp?sizeMM.w*asp[1]/asp[0]:sizeMM.h;
+  const hMostrar=modoCm?sizeMM.h:alturaImg;
+  const altManual=modoCm&&(hcmManual||Math.abs(sizeMM.h-alturaImg)>1);
+  const altCm=hMostrar/10;
+  $('gTamW').value=Math.round(sizeMM.w/f*10)/10; $('gAltH').value=Math.round(hMostrar/f*10)/10;
+  $('gTamW').min=unit==='in'?4:10; $('gTamW').max=unit==='in'?79:200; $('gTamW').step=unit==='in'?.1:1;
+  $('gAltH').min=unit==='in'?4:10; $('gAltH').max=unit==='in'?79:200; $('gAltH').step=unit==='in'?.1:1;
+  const alvoAlt=altManual?(altPresets.find(p=>Math.abs(p-altCm)<.5)||'custom'):'auto';
+  marca('gAltura',String(alvoAlt));
+  altPresets.forEach((cm,i)=>{$('gAlt'+i).textContent=unit==='in'?'~'+Math.round(cm*10/25.4)+' in':cm+' cm';});
   $('gPapWL').textContent=t('width',{u:unitLbl()}); $('gPapHL').textContent=t('height',{u:unitLbl()});
-  $('gTamRL').textContent=t('width',{u:unitLbl()}); $('gTamWL').textContent=t('width',{u:unitLbl()}); $('gTamHL').textContent=t('height',{u:unitLbl()});
+  $('gTamWL').textContent=t('width',{u:unitLbl()});
+  $('gAltHL').textContent=t('height',{u:unitLbl()});
   syncMenus();
 }
 // Menus compactos: uma opção na frente, a lista só quando abre.
@@ -1241,25 +1257,7 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('.guia-menu .menu-lista').forEach(l=>{l.hidden=true;});
   document.querySelectorAll('.guia-menu .menu-btn').forEach(b=>b.setAttribute('aria-expanded','false'));
 });
-function sincAltura(){
-  if(gAlturaManual||!asp)return;
-  const w=parseFloat($('gTamW').value);
-  if(!isFinite(w)||w<=0)return;
-  const [aw,ah]=dimsEfetivas(asp[0],asp[1]);
-  $('gTamH').value=Math.round(w*ah/aw*10)/10;
-}
-$('gTamRange').addEventListener('input',()=>{
-  $('gTamW').value=$('gTamRange').value;
-  $('gTamOut').textContent=$('gTamRange').value+' '+unitLbl();
-  sincAltura();
-});
-$('gTamW').addEventListener('input',()=>{
-  const rg=$('gTamRange'), v=parseFloat($('gTamW').value)||+rg.min;
-  rg.value=Math.min(+rg.max,Math.max(+rg.min,v));
-  $('gTamOut').textContent=rg.value+' '+unitLbl();
-  sincAltura();
-});
-$('gTamH').addEventListener('input',()=>{gAlturaManual=true;});
+
 function mostraPasso(n){
   guiaPasso=Math.max(0,Math.min(guiaTotal-1,n));
   document.querySelectorAll('.guia-passo').forEach((e,i)=>e.hidden=i!==guiaPasso);
@@ -1284,14 +1282,14 @@ $('guiaSim').onclick=()=>{
   }
   solta('paper',$('paper').value);
   solta('modo','cm');
-  const tam=v('gTamanho');
-  if(tam==='custom'){
-    hcmManual=true;
-    sizeMM={w:Math.max(100,num('gTamW',90)*f),h:Math.max(100,num('gTamH',67.5)*f)};
-    renderSize(); solta('hcm',$('hcm').value);
-  }else{
-    hcmManual=false; sizeMM.w=+tam*10; renderSize(); solta('wcm',$('wcm').value);
-  }
+  const tam=v('gTamanho'), alt=v('gAltura');
+  sizeMM.w=Math.max(100,(tam==='custom'?num('gTamW',90):+tam)*f);
+  let H=null;
+  if(alt==='custom')H=Math.max(100,num('gAltH',150)*f);
+  else if(alt!=='auto')H=+alt*10;
+  if(H!==null){sizeMM.h=H;hcmManual=true;}
+  else{hcmManual=false;if(asp)sizeMM.h=Math.max(1,sizeMM.w*asp[1]/asp[0]);}
+  renderSize(); preview(); schedRender(); saveCfg();
   solta('fit',v('gFit'));
   const pb=$('pb'); pb.checked=v('gCor')==='pb'; pb.dispatchEvent(new Event('input',{bubbles:true}));
   guiaDlg.close();
