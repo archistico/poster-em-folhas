@@ -12,7 +12,8 @@
 <meta property="og:title" content="Pôster em folhas: imprima imagens e PDFs em tamanho gigante">
 <meta property="og:description" content="Divida em folhas A4/A3, baixe o PDF e monte o pôster. Tudo no navegador, sem enviar arquivos.">
 <meta property="og:url" content="https://posteremfolhas.pages.dev/"><meta property="og:image" content="https://posteremfolhas.pages.dev/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pôster em folhas: da imagem ao pôster, dividido em folhas para imprimir">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://posteremfolhas.pages.dev/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pôster em folhas","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"pt-BR","license":"https://www.gnu.org/licenses/agpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -150,137 +151,437 @@ dialog[open]{animation:pop .15s ease}@keyframes pop{from{opacity:0;transform:sca
 .seg button[aria-pressed=true]{background:var(--ac);color:var(--on);font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* ===== Identidade visual: referência quente tipo papel =====
-   Direção: mesa de trabalho de papelaria precisa. Papel creme, tinta quente, terracota do próprio
-   projeto (#c2410c, contraste 5,18:1 com branco) e marcas de corte como linguagem visual.
-   Fontes só do sistema (Georgia + sans do aparelho): zero download, offline preservado. */
-:root{--bg:#faf9f5;--card:#fffdf9;--tx:#1c1a17;--mu:#655f55;--bd:#e3dacb;--grid:#faf9f514;--table:#211d18;
---serif:Georgia,"Times New Roman",serif;--shadow:0 1px 2px #3d2c1a12,0 16px 40px -24px #3d2c1a45}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171512;--card:#201d19;--tx:#f3efe7;--mu:#b3aa9c;--bd:#38322a;--grid:#faf9f50f;--table:#100e0c;--warn:#fb923c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#171512;--card:#201d19;--tx:#f3efe7;--mu:#b3aa9c;--bd:#38322a;--grid:#faf9f50f;--table:#100e0c;--warn:#fb923c;color-scheme:dark}
-body{font-size:15.5px}
-main{max-width:1120px;padding:26px 22px 64px}
-.skip{position:absolute;left:16px;top:-60px;z-index:20;background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;transition:top .15s}
-.skip:focus-visible{top:12px}
+/* =====================================================================
+   Acabamento visual: papelaria editorial ("oficina de impressão").
+   Papel creme, tinta quente, terracota do projeto (#c2410c) e marcas de
+   corte como linguagem visual. Só fontes do sistema: nada para baixar,
+   offline preservado.
+   ===================================================================== */
 
-.top{align-items:flex-start;gap:16px;margin-bottom:30px}
-.logo{width:52px;height:52px;border-radius:14px;box-shadow:var(--shadow)}
-h1{font-family:var(--serif);font-size:37px;font-weight:400;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
-.s{margin-top:6px;font-size:16px;max-width:34em;text-wrap:pretty}
-.tools{gap:9px;padding-top:4px}
-.theme{width:44px;height:44px;border-radius:999px;background:var(--card);box-shadow:0 1px 2px #3d2c1a10}
-.theme.pill{border-radius:999px}
-.g{grid-template-columns:384px 1fr;gap:24px}
-.panel{border-radius:16px;padding:24px;box-shadow:var(--shadow)}
-.grp+.grp{margin-top:24px;padding-top:22px}
-.gt{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:14px}
-label{font-size:13.5px;font-weight:550;color:var(--tx);margin:14px 0 6px}
-select,input[type=number]{height:44px;border-radius:12px;background:var(--bg);font-variant-numeric:tabular-nums}
-select:focus-visible,input:focus-visible,button:focus-visible,#drop:focus-visible,summary:focus-visible,a:focus-visible{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 30%,transparent)}
+/* ---------- Tokens ---------- */
+:root{
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",ui-serif,serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#f7f4ec;--card:#fffdf8;--tx:#201c16;--mu:#6b6357;--bd:#e6ddcd;
+  --grid:#faf9f514;--table:#23201a;--warn:#c2410c;--ac-text:var(--ac);--field:color-mix(in srgb,var(--bg) 62%,var(--card));
+  --shadow:0 1px 2px #3d2c1a12,0 18px 44px -26px #3d2c1a55;
+  --shadow-lg:0 30px 80px -24px #0006;
+  --grain-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f0d0a;--card:#221e19;--tx:#f3eee5;--mu:#b1a798;--bd:#42392e;
+  --grid:#faf9f50d;--table:#080706;--warn:#fb923c;--ac-text:color-mix(in srgb,var(--ac) 62%,#fff);--field:color-mix(in srgb,var(--bg) 55%,var(--card));--grain:var(--grain-dark);
+  --shadow:0 1px 2px #0004,0 18px 44px -26px #000a;color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f0d0a;--card:#221e19;--tx:#f3eee5;--mu:#b1a798;--bd:#42392e;
+  --grid:#faf9f50d;--table:#080706;--warn:#fb923c;--ac-text:color-mix(in srgb,var(--ac) 62%,#fff);--field:color-mix(in srgb,var(--bg) 55%,var(--card));--grain:var(--grain-dark);
+  --shadow:0 1px 2px #0004,0 18px 44px -26px #000a;color-scheme:dark;
+}
+
+/* ---------- Base ---------- */
+html{scrollbar-color:color-mix(in srgb,var(--mu) 40%,transparent) transparent}
+body{
+  font:15.5px/1.6 var(--sans);
+  background-color:var(--bg);
+  background-image:var(--grain),radial-gradient(1100px 520px at 50% -180px,color-mix(in srgb,var(--ac) 7%,transparent),transparent 70%);
+}
+::selection{background:color-mix(in srgb,var(--ac) 28%,transparent)}
+main{max-width:1200px;padding:28px 24px 72px}
+
+/* ---------- Cabeçalho ---------- */
+.skip{position:absolute;left:16px;top:-60px;z-index:20;padding:10px 16px;border-radius:8px;background:var(--tx);color:var(--bg);font-weight:600;text-decoration:none;transition:top .15s}
+.skip:focus-visible{top:12px}
+.top{position:relative;display:flex;align-items:center;gap:18px;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid var(--bd)}
+.top::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:2px;background:var(--ac)}
+.top>div{min-width:0}
+.logo{width:54px;height:54px;flex:none;border-radius:15px;box-shadow:0 1px 2px #3d2c1a1a,0 12px 26px -16px #3d2c1a66}
+h1{margin:0;font-family:var(--serif);font-size:clamp(28px,3.6vw,36px);font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.s{max-width:36em;margin:6px 0 0;font-size:15.5px;color:var(--mu);text-wrap:pretty}
+body:not(.vazio) .s{display:none}
+.selos{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.selo{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border:1px solid var(--bd);border-radius:999px;background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--mu);font-size:11.5px;font-weight:600;letter-spacing:.01em}
+.selo svg{width:13px;height:13px;flex:none;stroke:var(--ac-text);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Controles do topo ---------- */
+.tools{position:relative;display:flex;align-items:center;gap:4px;margin-left:auto;padding:5px;background:var(--card);border:1px solid var(--bd);border-radius:999px;box-shadow:0 1px 2px #3d2c1a0f}
+.theme{display:grid;place-items:center;width:38px;height:38px;flex:none;padding:0;border:0;border-radius:999px;background:transparent;color:var(--tx);cursor:pointer;transition:background .15s,color .15s}
+.theme:hover{background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.theme svg{width:20px;height:20px}
+.theme.pill{display:flex;align-items:center;gap:8px;width:auto;padding:0 14px;font:inherit;font-size:13.5px;font-weight:600}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--ac);box-shadow:inset 0 0 0 1px #00000014}
+.gear{display:none}
+.tool-lbl{display:none}
+.cfg-ico{width:20px;height:20px;flex:none;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tools .checar-btn{margin-left:4px;height:38px;border-radius:999px;font-size:13px}
+
+/* Paleta de cor */
+.pop{position:absolute;right:0;top:calc(100% + 10px);z-index:60;width:244px;padding:16px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--shadow-lg)}
+.pop>p:first-child,.pop .cl p{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.pop .cl p{margin:0}
+.sws{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.sw{width:100%;aspect-ratio:1;padding:0;border:0;border-radius:50%;cursor:pointer;transition:transform .12s}
+.sw:hover{transform:scale(1.1)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--tx)}
+.sw.empty{border:1.5px dashed var(--bd);background:none;cursor:default}
+.pop .cl{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 9px}
+.hexrow{display:flex;align-items:center;gap:9px;margin-top:14px}
+.hexdot{width:22px;height:22px;flex:none;border:1px solid var(--bd);border-radius:50%;background:var(--ac)}
+#hex{flex:1;min-width:0;height:36px;padding:0 10px;border:1px solid var(--bd);border-radius:10px;background:var(--field);color:var(--tx);font:13px var(--mono);text-transform:uppercase}
+#hex:focus-visible{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 28%,transparent)}
+#hexerr{color:var(--warn)}
+#conta{flex:none;width:36px;height:36px;padding:0;display:grid;place-items:center}
+#conta svg{width:18px;height:18px}
+.link{display:block;margin:8px auto 0;padding:0;border:0;background:none;color:var(--mu);font:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.link:hover{color:var(--ac-text)}
+
+/* ---------- Painel ---------- */
+.g{display:grid;grid-template-columns:384px minmax(0,1fr);gap:24px;align-items:start}
+.panel{position:sticky;top:16px;padding:26px;background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--shadow)}
+.grp+.grp{margin-top:26px;padding-top:24px;border-top:1px dashed color-mix(in srgb,var(--bd) 85%,var(--mu))}
+.gt{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.gt::after{content:"";flex:1;height:1px;background:var(--bd)}
+.gt-linha{display:flex;align-items:center;gap:10px;position:relative;margin-bottom:14px}
+.gt-linha .gt{flex:1;margin:0}
+.gt-linha .q-btn{position:static;right:auto;top:auto;transform:none}
+label{display:block;margin:12px 0 6px;font-size:13px;font-weight:550;color:var(--tx)}
+.campo-rot{display:block;margin:12px 0 6px;font-size:13px;font-weight:550;color:var(--tx)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.r>div{min-width:0}
+.r-papel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+
+/* ---------- Campos ---------- */
+select,input[type=number]{width:100%;height:44px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--field);color:var(--tx);font:inherit;font-variant-numeric:tabular-nums;transition:border-color .15s,box-shadow .15s,background .15s}
+select{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238a8175' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+select:hover,input[type=number]:hover{border-color:color-mix(in srgb,var(--bd) 55%,var(--mu))}
+select:focus-visible,input:focus-visible,#drop:focus-visible{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 28%,transparent)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid color-mix(in srgb,var(--ac) 70%,transparent);outline-offset:2px}
 summary{border-radius:6px}
 button,a,summary,.k{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#drop{position:relative;border:1.5px dashed color-mix(in srgb,var(--ac) 55%,var(--bd));border-radius:14px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--ac) 4%,var(--card)))}
-#drop::before,#drop::after{content:"";position:absolute;width:18px;height:18px;border-color:var(--ac);border-style:solid;opacity:.85}
-#drop::before{left:10px;top:10px;border-width:2px 0 0 2px;border-top-left-radius:4px}
-#drop::after{right:10px;bottom:10px;border-width:0 2px 2px 0;border-bottom-right-radius:4px}
-#drop strong{font-size:16.5px;letter-spacing:-.01em}
-.vazio .g{max-width:700px;margin-top:4vh}
-.vazio #drop{padding:84px 28px;border-radius:18px;box-shadow:var(--shadow)}
-.vazio #drop svg{width:54px;height:54px}
-.vazio #drop strong{font-family:var(--serif);font-size:27px;font-weight:400;letter-spacing:-.015em}
-.vazio .info-box .note{margin:0;text-align:left}
-.note{font-size:14px;margin-top:18px}
-#go{height:50px;border-radius:12px;font-size:15.5px;letter-spacing:.005em;box-shadow:0 10px 22px -12px color-mix(in srgb,var(--ac) 75%,transparent)}
-.trash{width:50px;height:50px;border-radius:12px}
-.stage{border-radius:16px;box-shadow:var(--shadow)}
-.table{height:min(72vh,620px);min-height:320px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
-.ph{color:#d8d0c2}
-.ph svg{width:150px;margin-bottom:18px}
-.ph svg g{fill:#2a251f;stroke:#8f8574}
-.bar{padding:10px 18px;min-height:58px}
-#info{font-variant-numeric:tabular-nums}
-.mini{height:40px;padding:0 15px;border-radius:12px}
-.seg{border-radius:12px}
-.seg button{padding:8px 14px;min-height:38px}
-.k{min-height:32px}
-article{max-width:700px;margin-top:72px}
-article h2{font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:-.015em;margin:40px 0 10px;text-wrap:balance}
-article p,article li{font-size:15.5px}
-dialog{border-radius:16px;overscroll-behavior:contain}
-.dlg-in h2{font-family:var(--serif);font-weight:400;font-size:22px}
-.vh-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.vazio .panel{box-shadow:none}
-.top>div{min-width:0}
-@media(max-width:560px){.top{gap:11px}.logo{width:44px;height:44px}.theme{width:40px;height:40px}.tools{gap:6px}.s{font-size:14.5px}.top{flex-wrap:wrap}.tools{flex-basis:100%;justify-content:flex-end;margin-left:0;padding-top:0}}
-@media(max-width:820px){.g{grid-template-columns:1fr}h1{font-size:29px}.table{min-height:320px}.vazio #drop{padding:60px 20px}.vazio #drop strong{font-size:23px}main{padding:20px 16px 52px}}
+input::placeholder{color:color-mix(in srgb,var(--mu) 80%,transparent)}
 
-
-.logo{width:56px;height:56px}
-h1{font-size:32px}
-.s{margin-top:3px;font-size:15px}
-.top{align-items:center}
-@media(max-width:560px){.logo{width:52px;height:52px}h1{font-size:27px}.s{font-size:14px}.top{align-items:flex-start}.top>div:not(.tools){flex:1 1 0;min-width:0}.top>.tools{flex:0 0 100%}}
-
-.stepper{display:flex;align-items:stretch}
-.stepper input{border-radius:12px 0 0 12px!important;min-width:0;flex:1;width:auto}
-.stepper .passos{display:flex;flex-direction:column;border:1px solid var(--bd);border-left:none;border-radius:0 12px 12px 0;overflow:hidden;flex:none}
-.stepper .passos button{flex:1;width:34px;border:none;background:var(--card);color:var(--ac);cursor:pointer;display:grid;place-items:center;padding:0}
+/* Botões + e − dos campos numéricos */
+.stepper{display:flex;align-items:stretch;min-width:0}
+.stepper input{flex:1;width:auto;min-width:0;border-radius:10px 0 0 10px!important}
+.stepper .passos{display:flex;flex-direction:column;flex:none;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-left:0;border-radius:0 10px 10px 0}
+.stepper .passos button{flex:1;width:36px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--ac-text);cursor:pointer;transition:background .15s}
 .stepper .passos button:first-child{border-bottom:1px solid var(--bd)}
-.stepper .passos button:active{background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.stepper .passos button:hover{background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.stepper .passos button:active{background:color-mix(in srgb,var(--ac) 18%,var(--card))}
 .stepper .passos svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
-.calib-row{display:flex;gap:12px;align-items:center;margin-top:0}.calib-row .mini{flex:0 1 auto;height:46px;padding:0 9px;border-radius:12px;font-size:12.5px;font-weight:550;white-space:nowrap}
-.campo-calib{position:relative;flex:1 1 140px;min-width:132px}
-.campo-calib input{padding-right:44px;padding-left:12px}.campo-calib input::placeholder{font-size:13px}
-.q-btn{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:999px;border:1px solid var(--bd);background:color-mix(in srgb,var(--ac) 8%,var(--card));color:var(--ac);font-weight:700;font-size:14px;display:grid;place-items:center;cursor:pointer;transition:opacity .15s}
+
+/* ---------- Arquivo / tela inicial ---------- */
+#drop{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:26px 16px;border:1.5px dashed color-mix(in srgb,var(--ac) 50%,var(--bd));border-radius:14px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--ac) 5%,var(--card)));color:var(--mu);text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+#drop:hover,#drop.on{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent)}
+#drop svg{width:26px;height:26px;margin-bottom:6px;padding:10px;box-sizing:content-box;border-radius:50%;color:var(--ac-text);background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+#drop strong{font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--tx)}
+#drop::before,#drop::after{content:"";position:absolute;width:18px;height:18px;border:0 solid var(--ac);opacity:.8}
+#drop::before{left:10px;top:10px;border-width:2px 0 0 2px;border-top-left-radius:4px}
+#drop::after{right:10px;bottom:10px;border-width:0 2px 2px 0;border-bottom-right-radius:4px}
+.info-box{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border:1px solid color-mix(in srgb,var(--ac) 32%,var(--bd));border-radius:12px;background:color-mix(in srgb,var(--ac) 6%,var(--card));font-size:13.5px;line-height:1.55;text-align:left}
+.info-box svg{width:20px;height:20px;flex:none;margin-top:1px;stroke:var(--ac);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.info-box .note{margin:0;text-align:left}
+.note{display:block;margin:18px 0 0;color:var(--mu);font-size:14px;text-align:center}
+.vazio .g{grid-template-columns:1fr;max-width:700px;margin:4vh auto 0}
+.vazio .panel{position:static;padding:0;border:0;background:none;box-shadow:none}
+.vazio .panel>:not(:first-child),.vazio .stage,.vazio .gt{display:none}
+/* O exemplo aparece dentro do cartão de envio, mas continua sendo um botão
+   separado no DOM: nada de controle interativo dentro de outro. */
+.vazio .panel>.grp:first-child{display:grid;grid-template-columns:minmax(0,1fr)}
+.vazio #drop{grid-area:1/1;padding:72px 28px 104px;border-width:2px;border-radius:20px;box-shadow:0 4px 0 -2px var(--card),0 5px 0 -2px var(--bd),0 9px 0 -4px var(--card),0 10px 0 -4px var(--bd),var(--shadow)}
+.vazio #drop svg{width:52px;height:52px;margin-bottom:14px;padding:16px}
+.vazio #drop strong{font-family:var(--serif);font-size:clamp(23px,3.4vw,29px);font-weight:400;letter-spacing:-.015em}
+.acoes-inicio{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.vazio .acoes-inicio{grid-area:1/1;align-self:end;justify-self:center;margin-bottom:22px;z-index:1}
+body:not(.vazio) .acoes-inicio{display:none}
+.vazio .info-box{grid-row:2;margin-top:14px}
+.vazio .info-box .note{margin:0;text-align:left}
+
+.exemplo{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:12px auto 0;padding:9px 16px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--mu);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:color .15s,background .15s,border-color .15s}
+.exemplo::after{content:"→";transition:transform .15s}
+.exemplo:hover{color:var(--ac-text);background:color-mix(in srgb,var(--ac) 6%,var(--card));border-color:var(--ac)}
+.exemplo:hover::after{transform:translateX(3px)}
+body:not(.vazio) .exemplo{display:none}
+
+/* ---------- Ajuste fino ---------- */
+.adv{padding-bottom:0}
+.adv>summary{display:flex;align-items:center;gap:10px;padding:13px 18px;list-style:none;border:1.5px dashed color-mix(in srgb,var(--ac) 55%,var(--bd));border-radius:12px;background:color-mix(in srgb,var(--ac) 4%,var(--card));color:var(--tx);font-size:14.5px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.adv>summary:hover{background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.adv[open]>summary{border-style:solid;border-color:var(--ac)}
+.adv>summary svg{width:20px;height:20px;flex:none;color:var(--ac-text);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.adv>summary::-webkit-details-marker{display:none}
+.adv>summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.6px solid var(--ac-text);border-bottom:1.6px solid var(--ac-text);transform:rotate(45deg);transition:transform .15s}
+.adv[open]>summary::after{transform:rotate(-135deg)}
+.adv .hint{margin:12px 0}
+.adv .gt{margin-top:18px}
+
+/* ---------- Calibração ---------- */
+.calib-row{display:flex;gap:12px;align-items:center}
+.calib-row .mini{flex:0 1 100%;height:46px;padding:0 12px;border-radius:12px;font-size:13px;white-space:nowrap;transition:flex-basis .28s ease}
+/* O campo medido só nasce depois do clique na página de calibração. */
+.campo-calib{position:relative;flex:0 1 0;min-width:0;opacity:0;overflow:hidden;visibility:hidden;transform:translateX(-6px);transition:flex-basis .28s ease,opacity .2s ease,transform .28s ease}
+.calib-row.aberto .mini{flex-basis:50%}
+.calib-row.aberto .campo-calib{flex-basis:50%;opacity:1;overflow:visible;visibility:visible;transform:none}
+.campo-calib input{height:46px;padding:0 12px;font-size:15px}
+.campo-calib input::placeholder{font-size:13px}
+.q-btn{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:28px;height:28px;padding:0;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--ac) 40%,var(--bd));border-radius:999px;background:color-mix(in srgb,var(--ac) 8%,var(--card));color:var(--ac-text);font-weight:700;font-size:14px;cursor:pointer;transition:opacity .15s,background .15s}
+.q-btn:hover{background:color-mix(in srgb,var(--ac) 16%,var(--card))}
 .campo-calib.digitando .q-btn{opacity:0;pointer-events:none}
-.balao{position:absolute;right:0;bottom:calc(100% + 10px);width:min(290px,80vw);background:var(--tx);color:var(--bg);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55;box-shadow:0 14px 34px -10px #0006;z-index:30}
+.balao{position:absolute;right:0;bottom:calc(100% + 10px);z-index:30;width:min(290px,80vw);padding:12px 14px;border-radius:12px;background:var(--tx);color:var(--bg);font-size:13px;line-height:1.55;box-shadow:var(--shadow-lg)}
 .balao::after{content:"";position:absolute;right:16px;top:100%;border:7px solid transparent;border-top-color:var(--tx)}
-.gear{display:none}
-.tool-lbl{display:none}.cfg-ico{width:20px;height:20px;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-@media(min-width:561px){.checar-btn{width:auto;margin-top:0;height:44px;border-radius:999px}}
+#calibResultado{margin-bottom:0}
+.chk{display:flex;align-items:center;gap:9px;margin:10px 0;font-size:13px;color:var(--mu);cursor:pointer}
+.chk input{width:17px;height:17px;margin:0;accent-color:var(--ac)}
+
+/* ---------- Ações ---------- */
+.acts{display:flex;gap:12px;margin-top:26px;padding-top:24px;border-top:1px dashed color-mix(in srgb,var(--bd) 85%,var(--mu))}
+#go{flex:1;min-width:0;height:52px;border:0;border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 90%,#fff),var(--ac));color:var(--on);font:inherit;font-size:15px;font-weight:650;letter-spacing:.01em;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff38,0 12px 26px -14px color-mix(in srgb,var(--ac) 80%,transparent);transition:filter .15s,transform .05s}
+#go:hover:not(:disabled){filter:brightness(1.06)}
+#go:active:not(:disabled){transform:translateY(1px)}
+#go:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.trash{flex:none;width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.trash:hover:not(:disabled){border-color:var(--ac);color:var(--ac-text);background:color-mix(in srgb,var(--ac) 6%,var(--card))}
+.trash:disabled{opacity:.4;cursor:default}
+.trash svg{width:20px;height:20px}
+.mini{flex:none;height:38px;padding:0 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.mini:hover:not(:disabled){border-color:var(--ac);color:var(--ac-text)}
+.mini:disabled{opacity:.4;cursor:default}
+.mini.danger{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.mini.danger:hover:not(:disabled){border-color:#b91c1c;color:#fff;filter:brightness(1.08)}
+.mini.primary{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.mini.primary:hover:not(:disabled){border-color:var(--ac);color:var(--on);filter:brightness(1.06)}
+.seg{display:flex;padding:3px;border:1px solid var(--bd);border-radius:999px;background:var(--field);overflow:hidden}
+.seg button{padding:5px 12px;min-height:30px;border:0;border-radius:999px;background:transparent;color:var(--mu);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--on);box-shadow:0 1px 3px #0002}
+.seg-ico{width:100%}
+.seg-ico button{flex:1;width:auto;min-height:36px;padding:0;display:grid;place-items:center}
+.seg-ico svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.modo-linha{display:flex;align-items:center;gap:10px}
+.modo-linha select{flex:1;min-width:0}
+.modo-linha .seg{flex:none}
+.modo-linha .seg button{min-height:36px}
+.paper-menu{position:relative}
+.paper-btn{display:flex;align-items:center;gap:8px;width:100%;height:44px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--field);color:var(--tx);font:inherit;font-variant-numeric:tabular-nums;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.paper-btn:hover{border-color:color-mix(in srgb,var(--bd) 55%,var(--mu))}
+.paper-btn[aria-expanded=true]{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 28%,transparent)}
+.paper-btn .menu-chev{margin-left:auto}
+.paper-btn[aria-expanded=true] .menu-chev{transform:rotate(180deg)}
+.paper-view{flex:1;min-width:0;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.paper-txt{display:inline-block;white-space:nowrap}
+.paper-view.rola .paper-txt{animation:rolaTexto var(--dur,6s) ease-in-out infinite alternate}
+@keyframes rolaTexto{from{transform:translateX(0)}to{transform:translateX(var(--rola,-40px))}}
+.paper-list{position:absolute;left:0;top:calc(100% + 6px);z-index:40;width:min(260px,calc(100vw - 72px));max-height:280px;overflow:auto;padding:6px;border:1px solid var(--bd);border-radius:12px;background:var(--card);box-shadow:var(--shadow-lg)}
+.k{display:flex;align-items:center;gap:10px;margin:10px 0;padding:9px 11px;border:1px solid transparent;border-radius:10px;font-size:13.5px;color:var(--tx);cursor:pointer;transition:background .15s,border-color .15s}
+.k:hover{background:color-mix(in srgb,var(--ac) 5%,transparent);border-color:var(--bd)}
+.k input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--ac)}
+
+/* ---------- Prévia ---------- */
+.stage{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);animation:stageIn .35s ease}
+@keyframes stageIn{from{opacity:0;transform:translateY(6px)}}
+.table{position:relative;display:flex;align-items:center;justify-content:center;height:min(74vh,640px);min-height:320px;padding:26px;background-color:var(--table);
+  background-image:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--ac) 10%,transparent),transparent 68%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:auto,28px 28px,28px 28px}
+.table::before,.table::after{content:"";position:absolute;width:26px;height:26px;opacity:.35;pointer-events:none;
+  background:linear-gradient(#cfc6b6,#cfc6b6) center/1px 100% no-repeat,linear-gradient(#cfc6b6,#cfc6b6) center/100% 1px no-repeat}
+.table::before{left:18px;top:18px}
+.table::after{right:18px;bottom:18px}
+#pv{display:block;max-width:100%;max-height:100%;width:auto;height:auto;margin:0 auto;background:#fff;border-radius:2px;box-shadow:0 1px 2px #0005,0 24px 48px -18px #0008;cursor:grab;touch-action:none}
+#pv:active{cursor:grabbing}
+#pv.entra{animation:pvEntra .28s ease}
+@keyframes pvEntra{from{opacity:.55;transform:scale(.985)}}
+.ph{max-width:300px;text-align:center;color:#d8d0c2;font-size:14.5px;line-height:1.5}
+.ph svg{width:140px;height:auto;margin-bottom:16px}
+.ph svg g{fill:#2a251f;stroke:#8f8574}
+
+/* ---------- Faixa de informações ---------- */
+.info-tab{display:grid;grid-template-columns:repeat(4,1fr);margin:18px;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--field)}
+.info-tab[hidden]{display:none}
+.info-tab .cel{min-width:0;padding:16px 12px;text-align:center}
+.info-tab .cel+.cel{border-left:1px dashed var(--bd)}
+.info-tab .rot{display:block;margin-bottom:6px;color:var(--mu);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.info-tab .val{display:block;font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:break-word}
+#info{margin:0 18px 18px;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+#info:empty{display:none}
+.aviso{display:flex;gap:11px;align-items:flex-start;margin:16px 18px 0;padding:12px 16px;border:1px solid color-mix(in srgb,var(--warn) 50%,var(--bd));border-radius:12px;background:color-mix(in srgb,var(--warn) 9%,var(--card));font-size:14px;line-height:1.5;color:var(--tx)}
+.aviso svg{width:20px;height:20px;flex:none;margin-top:1px;stroke:var(--warn);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.aviso[hidden]{display:none}
+.acoes-info{position:absolute;top:18px;right:18px;z-index:5;display:flex;gap:8px}
+.acoes-info[hidden]{display:none}
+.acoes-info .mini{width:42px;height:42px;padding:0;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(6px);box-shadow:0 2px 8px #0002}
+.acoes-info .mini svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Cadeado: o arco gira e desce ao fechar; o botão inteiro dá um pulso. */
+.trava svg .aberto,.trava svg .fechado{transform-origin:8px 11px;transition:opacity .18s,transform .28s cubic-bezier(.3,1.5,.5,1)}
+.trava svg .fechado{opacity:0;transform:translateY(-3px) rotate(-12deg)}
+.trava[aria-pressed=true] svg .aberto{opacity:0;transform:rotate(12deg)}
+.trava[aria-pressed=true] svg .fechado{opacity:1;transform:none}
+.trava[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.trava[aria-pressed=true]:hover:not(:disabled){background:var(--ac);border-color:var(--ac);color:var(--on);filter:brightness(1.06)}
+@keyframes travaBate{45%{transform:scale(.85)}}
+.trava[aria-pressed=true] svg{animation:travaBate .3s ease}
+#pv.travado{cursor:default}
+
+/* ---------- Artigo ---------- */
+article{max-width:720px;margin:72px auto 0}
+article h2{margin:44px 0 12px;font-family:var(--serif);font-size:clamp(22px,2.4vw,25px);font-weight:400;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+article h2:first-child{margin-top:0}
+article p,article li{color:var(--mu);font-size:15.5px;line-height:1.65}
+article p{text-wrap:pretty}
+article ol{display:grid;gap:10px;margin:18px 0 20px;padding:0;list-style:none;counter-reset:passo}
+article ol li{counter-increment:passo;display:flex;align-items:flex-start;gap:12px;margin:0;padding:12px 16px;background:var(--card);border:1px solid var(--bd);border-radius:12px}
+article ol li::before{content:counter(passo);flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:color-mix(in srgb,var(--ac) 12%,var(--card));color:var(--ac-text);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+article details{border-top:1px solid var(--bd);padding:14px 0}
+article details:last-of-type{border-bottom:1px solid var(--bd)}
+article summary{display:flex;align-items:center;justify-content:flex-start;gap:11px;color:var(--tx);font-weight:600;list-style:none;cursor:pointer}
+article summary::-webkit-details-marker{display:none}
+article summary::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:1.6px solid var(--mu);border-bottom:1.6px solid var(--mu);transform:rotate(45deg);transition:transform .15s}
+article details[open] summary::after{transform:rotate(-135deg)}
+article details p{margin:10px 0 2px;font-size:15px;line-height:1.6}
+article a{color:var(--ac-text);text-decoration:underline;text-underline-offset:2px}
+/* Ícones do artigo: máscara SVG preenchida pelo acento, então acompanham
+   tema claro/escuro e cor personalizada sem precisar de um SVG por cor. */
+article h2{display:flex;align-items:center;gap:12px}
+article h2::before{content:"";width:23px;height:23px;flex:none;background:var(--ac-text);opacity:.9;mask:var(--h2ico) center/contain no-repeat;-webkit-mask:var(--h2ico) center/contain no-repeat}
+article h2[data-i18n="artH2"]{--h2ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9V3h12v6'/%3E%3Cpath d='M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2'/%3E%3Crect x='6' y='14' width='12' height='7' rx='1'/%3E%3C/svg%3E")}
+article h2[data-i18n="faqH2"]{--h2ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.2 9.2a2.9 2.9 0 015.6 1c0 1.9-2.8 2.3-2.8 4.3'/%3E%3Cpath d='M12 18.2h.01'/%3E%3C/svg%3E")}
+article summary::before{content:"";width:18px;height:18px;flex:none;background:var(--ac-text);opacity:.75;mask:var(--qico) center/contain no-repeat;-webkit-mask:var(--qico) center/contain no-repeat}
+article summary:hover::before{opacity:1}
+article details:nth-of-type(1) summary{--qico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.6-2.9 7.7-7 9-4.1-1.3-7-4.4-7-9V6l7-3z'/%3E%3Cpath d='M9 11.5l2 2 4-4'/%3E%3C/svg%3E")}
+article details:nth-of-type(2) summary{--qico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9a16 16 0 0118 0'/%3E%3Cpath d='M6 12.5a11 11 0 0112 0'/%3E%3Cpath d='M9 16a6 6 0 016 0'/%3E%3Cpath d='M12 19.5h.01'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E")}
+article details:nth-of-type(3) summary{--qico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='2.6'/%3E%3C/svg%3E")}
+article details:nth-of-type(4) summary{--qico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z'/%3E%3Cpath d='M14 3v5h5'/%3E%3C/svg%3E")}
+article details:nth-of-type(5) summary{--qico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l10 5-10 5L2 7l10-5z'/%3E%3Cpath d='M2 12l10 5 10-5'/%3E%3Cpath d='M2 17l10 5 10-5'/%3E%3C/svg%3E")}
+article details:nth-of-type(6) summary{--qico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5'/%3E%3Cpath d='M15 7l5 5-5 5'/%3E%3C/svg%3E")}
+article::after{content:"";display:block;width:11px;height:11px;margin:48px auto 0;border:1.5px solid var(--ac);transform:rotate(45deg)}
+.rodape{max-width:720px;margin:36px auto 0;color:var(--mu);font-size:12.5px;text-align:center}
+.rodape p{margin:0}
+.rodape .selos{justify-content:center;margin:0 0 10px}
+.rodape a{color:var(--ac-text);text-decoration:underline;text-underline-offset:2px}
+/* Com um arquivo carregado, o artigo dá lugar à área de trabalho. */
+body:not(.vazio) article{display:none}
+
+/* ---------- Diálogos ---------- */
+dialog{width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);box-shadow:var(--shadow-lg);overscroll-behavior:contain;overflow:auto}
+dialog::backdrop{background:color-mix(in srgb,var(--table) 62%,transparent);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .16s ease}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(4px)}}
+.dlg-in{position:relative;padding:26px}
+.dlg-in h2{margin:0 0 8px;font-family:var(--serif);font-size:22px;font-weight:400;letter-spacing:-.015em}
+.dlg-in p{margin:0;color:var(--mu);font-size:14.5px;line-height:1.55}
+.dlg-acts{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:12px;max-width:min(440px,calc(100vw - 32px));padding:12px 16px;border:1px solid color-mix(in srgb,var(--ac) 40%,var(--bd));border-radius:14px;background:var(--card);color:var(--tx);box-shadow:var(--shadow-lg)}
+.toast[hidden]{display:none}
+.toast svg{width:22px;height:22px;flex:none;stroke:var(--ac-text);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast p{margin:0;min-width:0;font-size:13px;line-height:1.4}
+.toast strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast span{color:var(--mu)}
+@keyframes toastEntra{from{opacity:0;transform:translate(-50%,8px)}}
+.toast.mostra{animation:toastEntra .22s ease}
+.dlg-acts .mini{height:40px;padding:0 18px;font-size:14px}
+.fechar-x{position:absolute;top:12px;right:12px;z-index:1;width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:999px;background:transparent;color:var(--mu);cursor:pointer;transition:background .15s,color .15s}
+.fechar-x:hover{background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--ac-text)}
+.fechar-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.guia-cab{display:flex;flex-direction:column;gap:2px;padding-right:34px}
+.guia-conta{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ac-text)}
+.guia-passo{margin:18px 0 0;padding:0;border:0;min-width:0}
+.guia-passo[hidden]{display:none}
+.guia-passo legend{margin:0 0 12px;padding:0;font-size:14px;font-weight:600;color:var(--tx)}
+.guia-menu{position:relative}
+.menu-btn{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:12px;background:var(--field);color:var(--tx);font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.menu-btn:hover{border-color:color-mix(in srgb,var(--ac) 50%,var(--bd))}
+.menu-btn[aria-expanded=true]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 5%,var(--card))}
+.menu-ico{display:grid;place-items:center;flex:none}
+.menu-ico svg,.menu-item-corpo svg{width:22px;height:22px;flex:none;stroke:var(--ac-text);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.menu-txt{flex:1;min-width:0}
+.menu-chev{width:16px;height:16px;flex:none;fill:none;stroke:var(--mu);stroke-width:2;stroke-linecap:round;transition:transform .15s}
+.menu-btn[aria-expanded=true] .menu-chev{transform:rotate(180deg)}
+.menu-lista{margin-top:6px;padding:6px;border:1px solid var(--bd);border-radius:12px;background:var(--card);animation:listaAbre .15s ease}
+@keyframes listaAbre{from{opacity:0;transform:translateY(-4px)}}
+.menu-item{display:block;margin:0;padding:0;font-weight:600;cursor:pointer}
+.menu-item input{position:absolute;width:1px;height:1px;opacity:0;clip-path:inset(50%)}
+.menu-item-corpo{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:8px;font-size:13.5px;color:var(--tx);transition:background .12s}
+.menu-item:hover .menu-item-corpo{background:color-mix(in srgb,var(--ac) 6%,transparent)}
+.menu-item.sel .menu-item-corpo{background:color-mix(in srgb,var(--ac) 10%,var(--card));color:var(--ac-text)}
+.menu-item input:focus-visible + .menu-item-corpo{outline:2px solid color-mix(in srgb,var(--ac) 70%,transparent);outline-offset:-2px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dupla .menu-item-corpo{flex-direction:column;justify-content:center;gap:8px;padding:14px 10px;border:1.5px solid var(--bd);border-radius:12px;text-align:center;font-size:13px}
+.dupla .menu-item:hover .menu-item-corpo{border-color:color-mix(in srgb,var(--ac) 50%,var(--bd));background:color-mix(in srgb,var(--ac) 4%,var(--card))}
+.dupla .menu-item input:checked + .menu-item-corpo{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 7%,var(--card));color:var(--ac-text);box-shadow:inset 0 0 0 1px var(--ac)}
+.custom{margin-top:12px;padding:12px;border:1px dashed var(--bd);border-radius:12px;background:var(--field)}
+.custom label{margin-top:0}
+.custom .r{gap:10px}
+.range-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.range-row input[type=range]{flex:1;margin:0}
+.range-row output{flex:none;min-width:64px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.guia-dots{display:flex;justify-content:center;gap:7px;margin-top:22px}
+.guia-dots span{width:7px;height:7px;border-radius:50%;background:var(--bd);transition:background .15s,transform .15s}
+.guia-dots span.on{background:var(--ac);transform:scale(1.25)}
+.guia-acts{justify-content:space-between}
+.caminhos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.caminho{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:0;padding:16px;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);text-align:left;font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.caminho:hover{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 5%,var(--card));transform:translateY(-1px)}
+.caminho-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--ac) 11%,var(--card));color:var(--ac-text)}
+.caminho-ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.caminho strong{font-size:14.5px}
+.caminho>span:last-child{font-size:12.5px;line-height:1.45;color:var(--mu)}
+.guardar{margin-top:16px}
+@media(max-width:480px){.caminhos{grid-template-columns:1fr}}
+
+/* ---------- Utilitários ---------- */
+.vh-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hint{margin:10px 0;font-size:12.5px;line-height:1.5;color:var(--mu)}
+
+/* ---------- Responsivo ---------- */
+@media(max-width:820px){
+  main{padding:22px 18px 56px}
+  /* Depois de carregar, a prévia vem antes do formulário: o resultado primeiro. */
+  .g{display:flex;flex-direction:column;align-items:stretch}
+  .stage{order:-1}
+  .panel{position:static}
+  .table{height:min(50vh,440px);min-height:280px;padding:18px}
+  .vazio #drop{padding:60px 22px 96px}
+  article{margin-top:52px}
+}
 @media(max-width:560px){
-.gear{display:grid;place-items:center;margin-left:auto;flex:none}
-.top>.tools{display:none}
-.top>.tools.open{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;flex:0 0 100%;margin-left:0;padding:10px 16px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--shadow)}
-.tool-lbl{display:flex;align-items:center;gap:11px;font-size:14.5px;font-weight:550;color:var(--tx)}
-.tools .theme{height:42px;min-width:42px}
-.checar-btn{grid-column:1/-1;width:100%;padding:0 16px;height:44px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14.5px;font-weight:550;margin-top:8px}.checar-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tools .theme{justify-self:end}
-.tools .pop{top:calc(100% + 8px)}
+  .top{gap:12px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:18px}
+  .logo{width:46px;height:46px;border-radius:13px}
+  .s{font-size:14.5px}
+  .top>div:not(.tools){flex:1 1 0;min-width:0}
+  .top>.tools{flex:0 0 100%;margin-left:0}
+  .gear{display:grid;place-items:center;margin-left:auto;flex:none;border:1px solid var(--bd);background:var(--card)}
+  .top>.tools{display:none}
+  .top>.tools.open{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:14px 16px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--shadow)}
+  .tool-lbl{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;font-weight:550;color:var(--tx)}
+  .tools .theme{height:40px;min-width:40px;justify-self:end;border:1px solid var(--bd);background:var(--card)}
+  .tools .theme.pill{width:40px;padding:0;justify-content:center}
+  .pill .lbl{display:none}
+  .tools .theme:hover{background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+  .tools .pop{top:calc(100% + 8px);right:0}
+  .checar-btn{grid-column:1/-1;width:100%;height:44px;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:6px;font-size:14px;font-weight:550}
+  .checar-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .info-tab{grid-template-columns:1fr 1fr}
+  .info-tab .cel{padding:14px 8px}
+  .info-tab .cel:nth-child(3){border-left:0}
+  .info-tab .cel:nth-child(n+3){border-top:1px dashed var(--bd)}
+  .info-tab .val{font-size:14px}
+  .acoes-info{top:12px;right:12px}
+  .acts{gap:10px}
+  #go{height:50px}
+  .trash{width:50px;height:50px}
+  .vazio #drop{padding:56px 22px 92px}
+  .vazio #drop strong{font-size:23px}
+  .calib-row{flex-direction:column;align-items:stretch}
+  .calib-row .mini{width:100%;height:44px;flex:0 0 auto}
+  .calib-row.aberto .mini{flex-basis:auto}
+  .calib-row .campo-calib{flex:0 0 auto;width:100%;max-height:0;opacity:0;visibility:hidden;overflow:hidden;transform:translateY(-4px);transition:max-height .25s ease,opacity .2s ease,transform .25s ease}
+  .calib-row.aberto .campo-calib{flex:0 0 auto;max-height:56px;opacity:1;visibility:visible;overflow:visible;transform:none}
+  .campo-calib input{height:44px}
+  .dlg-in{padding:22px}
 }
 
-/* Escala única de espaçamento: 6 / 12 / 18 / 24 */
-main{padding:24px 24px 72px}
-.top{margin-bottom:24px}
-.g{gap:24px}
-.panel{padding:24px}
-.grp+.grp{margin-top:24px;padding-top:24px}
-.gt{margin-bottom:12px}
-label{margin:12px 0 6px}
-.r{gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.r>div{min-width:0}.stepper{min-width:0}.stepper input{min-width:0}
-.defrow{margin:12px 0 6px}
-.acts{gap:12px;margin-top:24px}
-.adv>summary{padding:12px 18px}
-.adv .hint{margin:12px 0}
-.table{padding:24px}
-.aviso{margin:18px 18px 0;padding:12px 18px;gap:12px}
-.info-box{padding:12px 18px;gap:12px}
-.info-tab{margin:18px}
-.info-tab .cel{padding:18px 12px}
-.info-tab .rot{margin-bottom:6px}
-.acoes-info{top:18px;right:18px;gap:12px}
-#info{margin:0 18px 18px}
-.chk{margin:12px 0}
-.hint{margin:12px 0}
-.calib-row{gap:12px}
-@media(max-width:820px){main{padding:24px 18px 60px}.table{padding:18px}}
-
-/* Botões: mesmo tamanho de texto em todos */
-#go,.adv>summary,.mini,.checar-btn,.calib-row .mini,.dlg-acts .mini{font-size:15px;font-weight:600}
-.campo-calib input{font-size:15px}
-.campo-calib input::placeholder{font-size:15px}
 </style>
 </head>
 <body class="vazio">
@@ -292,13 +593,14 @@ label{margin:12px 0 6px}
 <aside class="panel">
 <section class="grp"><h2 class="gt" data-i18n="arquivo">Arquivo</h2>
 <div id="drop" tabindex="0" role="button" aria-label="Escolher imagem ou PDF" data-i18n-aria="dropStrong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg><strong data-i18n="dropStrong">Escolher imagem ou PDF</strong><span data-i18n="dropSpan">ou arraste para cá</span><input id="f" name="arquivo" type="file" accept="image/*,application/pdf" hidden></div>
+<div class="acoes-inicio"><button id="exemplo" class="exemplo" type="button" data-i18n="exemploBtn">Experimente com um exemplo</button></div>
 <div class="info-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.6" r=".5"/></svg><p id="note" class="note" aria-live="polite" data-i18n="noteDefault">Tudo é processado no seu navegador. Você também pode colar com Ctrl+V.</p></div><div id="pdfbox" hidden><label><span data-i18n="pdfPage">Página do PDF</span> (<span data-i18n="pdfOf">de</span> <span id="pn"></span>)</label><input id="pg" name="pg" inputmode="decimal" autocomplete="off" type="number" min="1" value="1"><label class="k" id="allRow" hidden><input id="allpages" type="checkbox"><span data-i18n="pdfAll">Todas as páginas</span></label></div></section>
 <section class="grp"><h2 class="gt" data-i18n="folhas">Folhas</h2>
-<div class="r"><div><label for="paper" data-i18n="papel">Papel</label><select id="paper" name="paper" autocomplete="off"><option value="210,297">A4</option><option value="297,420">A3</option><option value="148,210">A5</option><option value="215.9,279.4" data-i18n="carta">Carta</option><option value="279.4,431.8" data-i18n="tabloid">Tabloid (11×17 pol)</option><option value="custom" data-i18n="papelCustom">Personalizado</option></select></div>
-<div><label for="ori" data-i18n="orientacao">Orientação</label><select id="ori" name="ori" autocomplete="off"><option value="p" data-i18n="retrato">Retrato</option><option value="l" data-i18n="paisagem">Paisagem</option></select></div>
+<div class="r r-papel"><div><span class="campo-rot" data-i18n="papel">Papel</span><div class="paper-menu" id="paperMenu"><button id="paperBtn" class="paper-btn" type="button" aria-expanded="false" aria-controls="paperList"><span class="paper-view" id="paperView"><span class="paper-txt" id="paperTxt">A4</span></span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="paperList" class="paper-list" hidden></div></div><select id="paper" class="vh" name="paper" autocomplete="off" tabindex="-1" aria-hidden="true"><option value="210,297">A4</option><option value="297,420">A3</option><option value="148,210">A5</option><option value="215.9,279.4" data-i18n="carta">Carta</option><option value="279.4,431.8" data-i18n="tabloid">Tabloid (11×17 pol)</option><option value="custom" data-i18n="papelCustom">Personalizado</option></select></div>
+<div><span class="campo-rot" data-i18n="orientacao">Orientação</span><div class="seg seg-ico" role="group" aria-label="Orientação" data-i18n-aria="orientacao"><button id="oriP" type="button" aria-pressed="true" title="Retrato" aria-label="Retrato" data-i18n-title="retrato" data-i18n-aria="retrato"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.5"/></svg></button><button id="oriL" type="button" aria-pressed="false" title="Paisagem" aria-label="Paisagem" data-i18n-title="paisagem" data-i18n-aria="paisagem"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="1.5"/></svg></button></div><select id="ori" class="vh" name="ori" autocomplete="off" tabindex="-1" aria-hidden="true"><option value="p" data-i18n="retrato">Retrato</option><option value="l" data-i18n="paisagem">Paisagem</option></select></div>
 </div>
 <div class="r" id="rowPaper" hidden><div><label id="lpaperW" for="paperW">Largura (cm)</label><input id="paperW" name="paperW" inputmode="decimal" autocomplete="off" type="number" min="5" max="200" step="0.1" value="21"></div><div><label id="lpaperH" for="paperH">Altura (cm)</label><input id="paperH" name="paperH" inputmode="decimal" autocomplete="off" type="number" min="5" max="200" step="0.1" value="29.7"></div></div>
-<div class="defrow"><label data-i18n="definirPor">Definir por</label><div class="seg" role="group" aria-label="Unidade do tamanho final" data-i18n-aria="unitGroupAria"><button id="ucm" type="button" aria-label="Centímetros" data-i18n-aria="unitCmAria">cm</button><button id="uin" type="button" aria-pressed="false" aria-label="Polegadas" data-i18n-aria="unitInAria">in</button></div></div><label class="vh-label" for="modo">Modo de definir o tamanho</label><select id="modo" name="modo" autocomplete="off" aria-label="Modo de definir o tamanho" data-i18n-aria="modoLbl"><option value="folhas" data-i18n="modoFolhas">Número de folhas</option><option value="cm" id="modoCm">Tamanho final (cm)</option></select>
+<label for="modo" data-i18n="definirPor">Definir por</label><div class="modo-linha"><select id="modo" name="modo" autocomplete="off"><option value="folhas" data-i18n="modoFolhas">Número de folhas</option><option value="cm" id="modoCm">Tamanho final (cm)</option></select><div class="seg" role="group" aria-label="Unidade do tamanho final" data-i18n-aria="unitGroupAria"><button id="ucm" type="button" aria-label="Centímetros" data-i18n-aria="unitCmAria">cm</button><button id="uin" type="button" aria-pressed="false" aria-label="Polegadas" data-i18n-aria="unitInAria">in</button></div></div>
 <div class="r" id="rowF"><div><label for="cols" data-i18n="colunas">Colunas</label><input id="cols" name="cols" inputmode="decimal" autocomplete="off" type="number" min="1" max="20" value="3"></div><div><label for="rows" data-i18n="linhas">Linhas</label><input id="rows" name="rows" inputmode="decimal" autocomplete="off" type="number" min="1" max="20" value="2"></div></div>
 <div class="r" id="rowC" hidden><div><label id="lwcm" for="wcm">Largura (cm)</label><input id="wcm" name="wcm" inputmode="decimal" autocomplete="off" type="number" min="10" step="1" value="60"></div><div><label id="lhcm" for="hcm">Altura (cm)</label><input id="hcm" name="hcm" inputmode="decimal" autocomplete="off" type="number" min="10" step="1" value="60"></div></div></section>
 <details id="adv" class="grp adv"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="var(--card)"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="var(--card)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="7" cy="17" r="2.2" fill="var(--card)"/></svg><span id="advt" data-i18n="advTitle">Ajuste fino</span></summary>
@@ -316,12 +618,12 @@ label{margin:12px 0 6px}
 <label class="k"><input id="pb" type="checkbox"><span data-i18n="pbLbl">Imprimir em preto e branco</span></label>
 <p class="hint" data-i18n="guidesHint">A prévia sempre mostra as divisões. Guias e mapa afetam só o PDF; o preto e branco aparece também na prévia.</p>
 </details>
-<section class="grp"><h2 class="gt" data-i18n="calibGrp">Calibração da impressora</h2><div class="calib-row"><button id="calib" class="mini" type="button" data-i18n="calibBtn">Página de calibração</button><div class="campo-calib"><input id="calibMedido" name="calibMedido" inputmode="decimal" autocomplete="off" type="number" min="50" max="150" step="0.5" placeholder="valor medido" aria-label="Valor medido da linha de 100 mm, em milímetros" data-i18n-ph="calibMedidoPh" data-i18n-aria="calibMedidoLbl"><button id="calibAjuda" class="q-btn" type="button" aria-label="Como funciona a calibração" data-i18n-aria="calibAjudaLbl">?</button><span id="calibBalao" class="balao" role="tooltip" hidden data-i18n="calibAjuda">Imprima a página de calibração em 100%, meça a linha de referência com uma régua de verdade e digite aqui quanto ela mediu, em milímetros. O site aplica a compensação automaticamente no PDF gerado, para você imprimir em 100% e o tamanho sair o escolhido. A folha continua do tamanho do papel: a margem absorve a diferença, então quanto maior a compensação, menor a margem que sobra.</span></div></div><p class="hint" data-i18n="calibHint">Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.</p><label class="chk" id="calibSalvarRow" hidden><input id="calibSalvar" type="checkbox"> <span data-i18n="calibSalvarLbl">Salvar o valor para as próximas impressões</span></label><p class="hint" id="calibResultado" aria-live="polite"></p></section>
+<section class="grp"><div class="gt-linha"><h2 class="gt" data-i18n="calibGrp">Calibração da impressora</h2><button id="calibAjuda" class="q-btn" type="button" aria-label="Como funciona a calibração" data-i18n-aria="calibAjudaLbl">?</button><span id="calibBalao" class="balao" role="tooltip" hidden data-i18n="calibAjuda">Imprima a página de calibração em 100%, meça a linha de referência com uma régua de verdade e digite o valor medido no campo ao lado, em milímetros. O site aplica a compensação automaticamente no PDF gerado, para você imprimir em 100% e o tamanho sair o escolhido. A folha continua do tamanho do papel: a margem absorve a diferença, então quanto maior a compensação, menor a margem que sobra.</span></div><div class="calib-row" id="calibRow"><button id="calib" class="mini" type="button" data-i18n="calibBtn">Página de calibração</button><div class="campo-calib"><input id="calibMedido" name="calibMedido" inputmode="decimal" autocomplete="off" type="number" min="50" max="150" step="0.5" placeholder="valor medido" aria-label="Valor medido da linha de 100 mm, em milímetros" data-i18n-ph="calibMedidoPh" data-i18n-aria="calibMedidoLbl"></div></div><p class="hint" data-i18n="calibHint">Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.</p><label class="chk" id="calibSalvarRow" hidden><input id="calibSalvar" type="checkbox"> <span data-i18n="calibSalvarLbl">Salvar o valor para as próximas impressões</span></label><p class="hint" id="calibResultado" aria-live="polite"></p></section>
 <div class="acts"><button id="go" disabled data-i18n="go">Gerar PDF</button><button id="reset" class="trash" type="button" title="Restaurar configurações" aria-label="Restaurar configurações" data-i18n-title="resetBtn" data-i18n-aria="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 9A8.5 8.5 0 1 0 21 13.5"/><path d="M21 4v5h-5"/></svg></button><button id="limpar" class="trash" type="button" title="Remover imagem e escolher outra" aria-label="Remover imagem e escolher outra" data-i18n-title="limparTitle" data-i18n-aria="limparTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12a1.5 1.5 0 001.5 1.4h6.4a1.5 1.5 0 001.5-1.4l.8-12M10 11v5.5M14 11v5.5"/></svg></button></div>
 
 
 </aside>
-<section class="stage"><div class="table"><div id="ph" class="ph"><svg viewBox="0 0 96 70" aria-hidden="true"><g fill="var(--card)" stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"><rect x="6" y="3" width="26" height="32" rx="2"/><rect x="35" y="3" width="26" height="32" rx="2"/><rect x="64" y="3" width="26" height="32" rx="2"/><rect x="6" y="35" width="26" height="32" rx="2"/><rect x="35" y="35" width="26" height="32" rx="2"/><rect x="64" y="35" width="26" height="32" rx="2"/></g></svg><div data-i18n="phText">Sua prévia aparece aqui, já dividida em folhas.</div></div><canvas id="pv" hidden role="img" aria-label="Prévia do pôster dividida em folhas. Arraste para mover a imagem." data-i18n-aria="pvAria" title="Arraste para mover a imagem" data-i18n-title="pvTitle"></canvas><div class="acoes-info" id="acoesInfo" hidden><button id="girarEsq" class="mini" type="button" disabled title="Girar 90° para a esquerda" aria-label="Girar 90° para a esquerda" data-i18n-title="girarEsq" data-i18n-aria="girarEsq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9A8.5 8.5 0 1 1 3 13.5"/><path d="M3 4v5h5"/></svg></button><button id="girar" class="mini" type="button" disabled title="Girar 90° para a direita" aria-label="Girar 90° para a direita" data-i18n-title="girarDir" data-i18n-aria="girarDir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 9A8.5 8.5 0 1 0 21 13.5"/><path d="M21 4v5h-5"/></svg></button><button id="centro" class="mini" type="button" disabled title="Centralizar imagem" aria-label="Centralizar imagem" data-i18n-title="centro" data-i18n-aria="centro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></button></div></div><div id="aviso" class="aviso" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20H2z"/><line x1="12" y1="10" x2="12" y2="14.5"/><circle cx="12" cy="17.4" r=".5"/></svg><span id="avisoTx"></span></div><div class="info-tab" id="faixa" hidden><div class="cel"><span class="rot" data-i18n="statFolhas">Folhas</span><span class="val" id="statFolhas">–</span></div><div class="cel"><span class="rot" data-i18n="papel">Papel</span><span class="val" id="statPapel">–</span></div><div class="cel"><span class="rot" data-i18n="statTamanho">Tamanho final</span><span class="val" id="statTamanho">–</span></div><div class="cel"><span class="rot" data-i18n="statResolucao">Resolução</span><span class="val" id="statResolucao">–</span></div></div><p id="info" aria-live="polite"></p></section>
+<section class="stage"><div class="table"><div id="ph" class="ph"><svg viewBox="0 0 96 70" aria-hidden="true"><g fill="var(--card)" stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"><rect x="6" y="3" width="26" height="32" rx="2"/><rect x="35" y="3" width="26" height="32" rx="2"/><rect x="64" y="3" width="26" height="32" rx="2"/><rect x="6" y="35" width="26" height="32" rx="2"/><rect x="35" y="35" width="26" height="32" rx="2"/><rect x="64" y="35" width="26" height="32" rx="2"/></g></svg><div data-i18n="phText">Sua prévia aparece aqui, já dividida em folhas.</div></div><canvas id="pv" hidden role="img" aria-label="Prévia do pôster dividida em folhas. Arraste para mover a imagem." data-i18n-aria="pvAria" title="Arraste para mover a imagem" data-i18n-title="pvTitle"></canvas><div class="acoes-info" id="acoesInfo" hidden><button id="girarEsq" class="mini" type="button" disabled title="Girar 90° para a esquerda" aria-label="Girar 90° para a esquerda" data-i18n-title="girarEsq" data-i18n-aria="girarEsq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9A8.5 8.5 0 1 1 3 13.5"/><path d="M3 4v5h5"/></svg></button><button id="girar" class="mini" type="button" disabled title="Girar 90° para a direita" aria-label="Girar 90° para a direita" data-i18n-title="girarDir" data-i18n-aria="girarDir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 9A8.5 8.5 0 1 0 21 13.5"/><path d="M21 4v5h-5"/></svg></button><button id="centro" class="mini" type="button" disabled title="Centralizar imagem" aria-label="Centralizar imagem" data-i18n-title="centro" data-i18n-aria="centro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></button><button id="guia" class="mini" type="button" title="Configuração guiada" aria-label="Configuração guiada" data-i18n-title="guiaBtn" data-i18n-aria="guiaBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9"/><path d="M14 4l1 2.4L17.4 7.4l-2.4 1L14 10.8l-1-2.4L10.6 7.4l2.4-1z"/><path d="M19 14l.6 1.4L21 16l-1.4.6L19 18l-.6-1.4L17 16l1.4-.6z"/></svg></button><button id="trava" class="mini trava" type="button" aria-pressed="false" title="Travar posição" aria-label="Travar posição" data-i18n-title="travar" data-i18n-aria="travar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="corpo" x="5" y="11" width="14" height="9.5" rx="2"/><path class="aberto" d="M8 11V7.5a4 4 0 017.4-2.1"/><path class="fechado" d="M8 11V7a4 4 0 018 0v4"/></svg></button></div></div><div id="aviso" class="aviso" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20H2z"/><line x1="12" y1="10" x2="12" y2="14.5"/><circle cx="12" cy="17.4" r=".5"/></svg><span id="avisoTx"></span></div><div class="info-tab" id="faixa" hidden><div class="cel"><span class="rot" data-i18n="statFolhas">Folhas</span><span class="val" id="statFolhas">–</span></div><div class="cel"><span class="rot" data-i18n="papel">Papel</span><span class="val" id="statPapel">–</span></div><div class="cel"><span class="rot" data-i18n="statTamanho">Tamanho final</span><span class="val" id="statTamanho">–</span></div><div class="cel"><span class="rot" data-i18n="statResolucao">Resolução</span><span class="val" id="statResolucao">–</span></div></div><p id="info" aria-live="polite"></p></section>
 </div>
 <article>
 <h2 data-i18n="artH2">Como imprimir uma imagem ou PDF em tamanho de pôster</h2>
@@ -336,14 +638,73 @@ label{margin:12px 0 6px}
 <details><summary data-i18n="faq5q">Para que serve a sobreposição?</summary><p data-i18n="faq5a">Cada folha repete uma faixa da vizinha, o que facilita colar uma sobre a outra sem desalinhar a imagem. As linhas-guia em cada folha mostram onde a folha vizinha começa. Por padrão ela é zero, e as folhas se encontram borda a borda.</p></details>
 <details><summary data-i18n="faq6q">Onde está o código-fonte do projeto?</summary><p><span data-i18n="faq6a1">O projeto é aberto: o código-fonte está no GitHub, em </span><a href="https://github.com/leviss64/poster-em-folhas">github.com/leviss64/poster-em-folhas</a><span data-i18n="faq6a2">, sob licença AGPLv3. Você pode usá-lo, estudá-lo e modificá-lo — e qualquer versão modificada, inclusive uma oferecida como serviço na web, também precisa ser aberta sob a mesma licença.</span></p></details>
 </article>
+<footer class="rodape"><p class="selos"><span class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span data-i18n="seloGratis">Grátis</span></span><span class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 017 0v3"/></svg><span data-i18n="seloPrivado">Privado</span></span><span class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 001.2-7.8A6 6 0 006.5 8.5 4.5 4.5 0 007 18z"/><path d="M3 3l18 18"/></svg><span data-i18n="seloOffline">Offline</span></span></p><p><span data-i18n="h1">Pôster em folhas</span> · <span data-i18n="rodapeFeito">feito para imprimir em casa</span> · <a href="https://github.com/leviss64/poster-em-folhas"><span data-i18n="rodapeFonte">código aberto (AGPLv3)</span></a></p></footer>
 </main>
 <dialog id="confirma" aria-labelledby="ct"><div class="dlg-in"><h2 id="ct" data-i18n="dlgRemoveH">Remover a imagem?</h2><p data-i18n="dlgRemoveP">Você poderá escolher outra em seguida. As suas configurações continuam salvas.</p><div class="dlg-acts"><button id="nao" class="mini" type="button" autofocus data-i18n="cancelar">Cancelar</button><button id="sim" class="mini danger" type="button" data-i18n="remover">Remover</button></div></div></dialog>
 <dialog id="confirmaReset" aria-labelledby="crt"><div class="dlg-in"><h2 id="crt" data-i18n="dlgResetH">Restaurar as configurações?</h2><p data-i18n="dlgResetP">Folhas e impressão voltam ao padrão. A imagem carregada e a cor de destaque continuam como estão.</p><div class="dlg-acts"><button id="resetNao" class="mini" type="button" autofocus data-i18n="cancelar">Cancelar</button><button id="resetSim" class="mini danger" type="button" data-i18n="restaurar">Restaurar</button></div></div></dialog>
 <dialog id="confirmaUpdate" aria-labelledby="cut"><div class="dlg-in"><h2 id="cut" data-i18n="dlgUpdateH">Verificar atualizações?</h2><p data-i18n="dlgUpdateP">O app vai recarregar para buscar a versão mais recente. Se houver uma imagem ou PDF carregado, o trabalho atual será perdido. As configurações continuam salvas.</p><div class="dlg-acts"><button id="updateNao" class="mini" type="button" autofocus data-i18n="cancelar">Cancelar</button><button id="updateSim" class="mini danger" type="button" data-i18n="recarregarBtn">Recarregar</button></div></div></dialog>
 <dialog id="inst" aria-labelledby="it"><div class="dlg-in"><h2 id="it" data-i18n="instH">Instalar no iPhone ou iPad</h2><p data-i18n="instP">Toque no botão Compartilhar do Safari e escolha “Adicionar à Tela de Início”.</p><div class="dlg-acts"><button id="ok" class="mini" type="button" data-i18n="entendi">Entendi</button></div></div></dialog>
+<dialog id="guiaDlg" aria-labelledby="guiaT"><div class="dlg-in guia-in">
+<button id="guiaFechar" class="fechar-x" type="button" aria-label="Fechar" data-i18n-aria="fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="guia-cab"><span class="guia-conta" id="guiaConta">1 / 4</span><h2 id="guiaT" data-i18n="guiaTitulo">Configuração guiada</h2></div>
+<fieldset class="guia-passo" data-passo="0"><legend data-i18n="guiaQ1">Que folha você tem em casa?</legend>
+<div class="guia-menu">
+<button class="menu-btn" type="button" aria-expanded="false" aria-haspopup="listbox"><span class="menu-ico"></span><span class="menu-txt">A4</span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="menu-lista" role="listbox" hidden>
+<label class="menu-item"><input type="radio" name="gPaper" value="210,297" checked><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14.5 2.5V7H19"/></svg>A4</span></label>
+<label class="menu-item"><input type="radio" name="gPaper" value="215.9,279.4"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14.5 2.5V7H19"/></svg><span data-i18n="carta">Carta</span></span></label>
+<label class="menu-item"><input type="radio" name="gPaper" value="297,420"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14.5 2.5V7H19"/></svg>A3</span></label>
+<label class="menu-item"><input type="radio" name="gPaper" value="279.4,431.8"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14.5 2.5V7H19"/></svg><span data-i18n="tabloid">Tabloid (11×17 pol)</span></span></label>
+<label class="menu-item"><input type="radio" name="gPaper" value="custom"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="7" cy="17" r="2"/></svg><span data-i18n="personalizar">Personalizar</span></span></label>
+</div></div>
+<div class="custom" id="gPapelCustom" hidden><div class="r"><div><label id="gPapWL" for="gPapW">Largura (cm)</label><input id="gPapW" name="gPapW" inputmode="decimal" autocomplete="off" type="number" min="5" max="200" step="0.1" value="21"></div><div><label id="gPapHL" for="gPapH">Altura (cm)</label><input id="gPapH" name="gPapH" inputmode="decimal" autocomplete="off" type="number" min="5" max="200" step="0.1" value="29.7"></div></div></div>
+</fieldset>
+<fieldset class="guia-passo" data-passo="1" hidden><legend data-i18n="guiaQ2">Qual a largura do pôster?</legend>
+<div class="guia-menu">
+<button class="menu-btn" type="button" aria-expanded="false" aria-haspopup="listbox"><span class="menu-ico"></span><span class="menu-txt">Médio · 90 cm</span><svg class="menu-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="menu-lista" role="listbox" hidden>
+<label class="menu-item"><input type="radio" name="gTamanho" value="60"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".5"/></svg><span id="gTam0">Pequeno · 60 cm</span></span></label>
+<label class="menu-item"><input type="radio" name="gTamanho" value="90" checked><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7.5" y="7.5" width="9" height="9" rx=".75"/></svg><span id="gTam1">Médio · 90 cm</span></span></label>
+<label class="menu-item"><input type="radio" name="gTamanho" value="120"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="5.5" y="5.5" width="13" height="13" rx="1"/></svg><span id="gTam2">Grande · 120 cm</span></span></label>
+<label class="menu-item"><input type="radio" name="gTamanho" value="custom"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="7" cy="17" r="2"/></svg><span data-i18n="personalizar">Personalizar</span></span></label>
+</div></div>
+<div class="custom" id="gTamCustom" hidden>
+<label id="gTamRL" for="gTamRange">Largura (cm)</label>
+<div class="range-row"><input id="gTamRange" type="range" min="20" max="200" step="1" value="90"><output id="gTamOut">90 cm</output></div>
+<div class="r"><div><label id="gTamWL" for="gTamW">Largura (cm)</label><input id="gTamW" name="gTamW" inputmode="decimal" autocomplete="off" type="number" min="10" max="2000" step="1" value="90"></div><div><label id="gTamHL" for="gTamH">Altura (cm)</label><input id="gTamH" name="gTamH" inputmode="decimal" autocomplete="off" type="number" min="10" max="2000" step="1" value="67.5"></div></div>
+</div>
+</fieldset>
+<fieldset class="guia-passo" data-passo="2" hidden><legend data-i18n="guiaQ3">Pode cortar as bordas da imagem?</legend>
+<div class="dupla">
+<label class="menu-item"><input type="radio" name="gFit" value="cover" checked><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v14a2 2 0 002 2h14"/><path d="M2 6h14a2 2 0 012 2v14"/></svg><span data-i18n="guiaCortar">Pode cortar</span></span></label>
+<label class="menu-item"><input type="radio" name="gFit" value="contain"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3"/></svg><span data-i18n="guiaInteira">Mostrar tudo</span></span></label>
+</div>
+</fieldset>
+<fieldset class="guia-passo" data-passo="3" hidden><legend data-i18n="guiaQ4">Vai imprimir colorido?</legend>
+<div class="dupla">
+<label class="menu-item"><input type="radio" name="gCor" value="cor" checked><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg><span data-i18n="guiaColorido">Colorido</span></span></label>
+<label class="menu-item"><input type="radio" name="gCor" value="pb"><span class="menu-item-corpo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor" stroke="none"/></svg><span data-i18n="guiaPB">Preto e branco</span></span></label>
+</div>
+</fieldset>
+<div class="guia-dots" id="guiaPontos"><span class="on"></span><span></span><span></span><span></span></div>
+<div class="dlg-acts guia-acts"><button id="guiaVoltar" class="mini" type="button" data-i18n="voltar" disabled>Voltar</button><button id="guiaSim" class="mini primary" type="button" data-i18n="prosseguir">Prosseguir</button></div>
+</div></dialog>
+
+<dialog id="caminhoDlg" aria-labelledby="caminhoT"><div class="dlg-in caminho-in">
+<button id="caminhoFechar" class="fechar-x" type="button" aria-label="Fechar" data-i18n-aria="fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<h2 id="caminhoT" data-i18n="caminhoTitulo">Como você quer começar?</h2>
+<p data-i18n="caminhoIntro">Escolha por onde seguir. Dá para trocar de ideia depois.</p>
+<div class="caminhos">
+<button id="caminhoGuia" class="caminho" type="button"><span class="caminho-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9"/><path d="M14 4l1 2.4L17.4 7.4l-2.4 1L14 10.8l-1-2.4L10.6 7.4l2.4-1z"/><path d="M19 14l.6 1.4L21 16l-1.4.6L19 18l-.6-1.4L17 16l1.4-.6z"/></svg></span><strong data-i18n="caminhoGuia">Passo a passo</strong><span data-i18n="caminhoGuiaDesc">Responda quatro perguntas e eu ajusto tudo.</span></button>
+<button id="caminhoPainel" class="caminho" type="button"><span class="caminho-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="7" cy="17" r="2"/></svg></span><strong data-i18n="caminhoPainel">Painel completo</strong><span data-i18n="caminhoPainelDesc">Já sei o que quero: vou mexer em cada ajuste.</span></button>
+</div>
+<label class="k guardar"><input id="caminhoSalvar" type="checkbox"><span data-i18n="caminhoSalvar">Guardar minha escolha para as próximas vezes</span></label>
+</div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><p><strong id="toastTit"></strong><span id="toastSub"></span></p></div>
+
 <script>
 const $=id=>document.getElementById(id);
-let img=null, srcUrl=null, hcmManual=false, lastPdfPage=0;
+let img=null, srcUrl=null, srcNome='', hcmManual=false, lastPdfPage=0;
 let view={z:1,x:0,y:0}, asp=null, rot=0, gradeManual=false; // rot: quartos de volta no sentido horário, só do arquivo atual
 // Idioma (PT/EN) e unidade do tamanho final (cm/polegadas), salvos neste navegador
 let lang='pt', unit='cm';
@@ -370,6 +731,16 @@ paletaTitle:'Cor de destaque',customTitle:'Personalizadas',limpar:'Limpar',hexAr
 captureColor:'Capturar cor da tela',pickColor:'Escolher cor',color:'Cor',
 corVermelho:'Vermelho',corLaranja:'Laranja',corAmarelo:'Amarelo',corVerde:'Verde',corTurquesa:'Turquesa',corAzul:'Azul',corIndigo:'Índigo',corRoxo:'Roxo',corRosa:'Rosa',corCinza:'Cinza',
 arquivo:'Arquivo',dropStrong:'Escolher imagem ou PDF',dropSpan:'ou arraste para cá',
+exemploBtn:'Experimente com um exemplo',exemploTitulo:'Sol e serra',exemploMarca:'EXEMPLO',
+guiaBtn:'Configuração guiada',guiaTitulo:'Configuração guiada',guiaIntro:'Responda quatro perguntas rápidas e o painel já sai configurado. Depois é só escolher a imagem ou o PDF.',
+guiaQ1:'Que folha você tem em casa?',guiaQ2:'Qual a largura do pôster?',guiaQ3:'Pode cortar as bordas da imagem?',guiaQ4:'Vai imprimir colorido?',
+guiaPequeno:'Pequeno',guiaMedio:'Médio',guiaGrande:'Grande',guiaCortar:'Pode cortar',guiaInteira:'Mostrar tudo',guiaColorido:'Colorido',guiaPB:'Preto e branco',guiaAplicar:'Aplicar',personalizar:'Personalizar',
+seloGratis:'Grátis',seloPrivado:'Privado',seloOffline:'Offline',rodapeFeito:'feito para imprimir em casa',rodapeFonte:'código aberto (AGPLv3)',
+fechar:'Fechar',voltar:'Voltar',prosseguir:'Prosseguir',
+caminhoTitulo:'Como você quer começar?',caminhoIntro:'Escolha por onde seguir. Dá para trocar de ideia depois.',
+caminhoGuia:'Passo a passo',caminhoGuiaDesc:'Responda quatro perguntas e eu ajusto tudo.',
+caminhoPainel:'Painel completo',caminhoPainelDesc:'Já sei o que quero: vou mexer em cada ajuste.',
+caminhoSalvar:'Guardar minha escolha para as próximas vezes',pdfPronto:'PDF gerado: {nome}',downloadIniciado:'O download começou.',
 noteDefault:'Tudo é processado no seu navegador. Você também pode colar com Ctrl+V.',
 pdfPage:'Página do PDF',pdfOf:'de',pdfAll:'Todas as páginas',folhas:'Folhas',papel:'Papel',carta:'Carta',tabloid:'Tabloid (11×17 pol)',papelCustom:'Personalizado',orientacao:'Orientação',retrato:'Retrato',paisagem:'Paisagem',
 definirPor:'Definir por',unitGroupAria:'Unidade do tamanho final',unitCmAria:'Centímetros',unitInAria:'Polegadas',
@@ -380,15 +751,15 @@ ovHint:'Sobreposição repete uma faixa entre folhas vizinhas para facilitar a c
 ajusteImagem:'Ajuste da imagem',fitCover:'Preencher (corta as bordas)',fitContain:'Caber inteira (sobra branco)',fitStretch:'Esticar',
 guidesLbl:'Imprimir guias e numeração nas folhas',guiaEstilo:'Estilo das guias',guiaTracejada:'Tracejada',guiaPontilhada:'Pontilhada',mapaLbl:'Mapa de montagem na 1ª página',pbLbl:'Imprimir em preto e branco',
 guidesHint:'A prévia sempre mostra as divisões. Guias e mapa afetam só o PDF; o preto e branco aparece também na prévia.',
-calibBtn:'Página de calibração',calibMedidoLbl:'Quanto mediu a linha de 100 mm, em milímetros',calibMedidoPh:'valor medido',calibAjudaLbl:'Como funciona a calibração',calibSalvarLbl:'Salvar o valor para as próximas impressões',calibAjuda:'Imprima a página de calibração em 100%, meça a linha de referência com uma régua de verdade e digite aqui quanto ela mediu, em milímetros. O site aplica a compensação automaticamente no PDF gerado, para você imprimir em 100% e o tamanho sair o escolhido. A folha continua do tamanho do papel: a margem absorve a diferença, então quanto maior a compensação, menor a margem que sobra.',calibOk:'Perfeito: sua impressora imprime em tamanho real, nenhuma compensação necessária.',calibEscala:'Compensação de {pct}% aplicada automaticamente ao PDF gerado. Imprima em 100% (tamanho real) e o tamanho final sai o escolhido.',calibHint:'Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.',
+calibBtn:'Página de calibração',calibMedidoLbl:'Quanto mediu a linha de 100 mm, em milímetros',calibMedidoPh:'Valor medido',calibAjudaLbl:'Como funciona a calibração',calibSalvarLbl:'Salvar o valor para as próximas impressões',calibAjuda:'Imprima a página de calibração em 100%, meça a linha de referência com uma régua de verdade e digite o valor medido no campo ao lado, em milímetros. O site aplica a compensação automaticamente no PDF gerado, para você imprimir em 100% e o tamanho sair o escolhido. A folha continua do tamanho do papel: a margem absorve a diferença, então quanto maior a compensação, menor a margem que sobra.',calibOk:'Perfeito: sua impressora imprime em tamanho real, nenhuma compensação necessária.',calibEscala:'Compensação de {pct}% aplicada automaticamente ao PDF gerado. Imprima em 100% (tamanho real) e o tamanho final sai o escolhido.',calibHint:'Baixa uma folha com réguas para conferir, com uma régua de verdade, se a impressora imprime em 100% antes de imprimir o pôster.',
 calibGrp:'Calibração da impressora',calibTitle:'Página de calibração',calibRef:'{mm} mm',calibFile:'calibracao.pdf',
 calibHow:'Imprima esta página em 100% (tamanho real), sem “ajustar à página”. Meça a linha abaixo com uma régua: ela tem exatamente {mm} mm. Se medir outro valor, ajuste a escala na janela de impressão. Exemplo: mediu 97 mm numa linha de 100 mm, imprima com escala de 103% (100 ÷ 97 × 100).',
 enquadramento:'Enquadramento',zoom:'Zoom',
-zoomHint:'Arraste a prévia para mover a imagem e use dois dedos (ou a roda do mouse com esta seção aberta) para dar zoom. Para voltar ao automático, use "Centralizar imagem".',
+zoomHint:'Arraste a prévia para mover a imagem e use dois dedos (ou a roda do mouse) para dar zoom. Para voltar ao automático, use "Centralizar imagem".',
 go:'Gerar PDF',generating:'Gerando folha {n} de {total}...',generatingPage:'Gerando página {p} de {tp}, folha {n} de {total}...',genError:'Não foi possível gerar o PDF. Tente de novo.',limparTitle:'Remover imagem e escolher outra',
 privText:'Tudo é processado no seu navegador. Nada é enviado.',sourceLink:'Código-fonte (AGPLv3)',
 reset:'Restaurar padrões',resetBtn:'Restaurar configurações',resetTitle:'Volta as configurações de folhas e impressão. A cor de destaque não muda.',
-phText:'Sua prévia aparece aqui, já dividida em folhas.',pvTitle:'Arraste para mover a imagem',centro:'Centralizar imagem',girar:'Girar 90°',girarEsq:'Girar 90° para a esquerda',girarDir:'Girar 90° para a direita',diminuir:'Diminuir',aumentar:'Aumentar',novaVersao:'Nova versão disponível.',atualizar:'Atualizar',autoUpdLbl:'Atualizações automáticas',recarregarLbl:'Verificar atualizações',dlgUpdateH:'Verificar atualizações?',dlgUpdateP:'O app vai recarregar para buscar a versão mais recente. Se houver uma imagem ou PDF carregado, o trabalho atual será perdido. As configurações continuam salvas.',recarregarBtn:'Recarregar',recarregarTitle:'Recarrega o app para verificar se há uma versão mais recente',autoUpdTitle:'Verificar automaticamente se há uma versão mais recente',sim:'Sim',nao:'Não',statFolhas:'Folhas',statTamanho:'Tamanho final',statResolucao:'Resolução',
+phText:'Sua prévia aparece aqui, já dividida em folhas.',pvTitle:'Arraste para mover a imagem',centro:'Centralizar imagem',girar:'Girar 90°',girarEsq:'Girar 90° para a esquerda',girarDir:'Girar 90° para a direita',travar:'Travar posição',destravar:'Destravar posição',diminuir:'Diminuir',aumentar:'Aumentar',novaVersao:'Nova versão disponível.',atualizar:'Atualizar',autoUpdLbl:'Atualizações automáticas',recarregarLbl:'Verificar atualizações',dlgUpdateH:'Verificar atualizações?',dlgUpdateP:'O app vai recarregar para buscar a versão mais recente. Se houver uma imagem ou PDF carregado, o trabalho atual será perdido. As configurações continuam salvas.',recarregarBtn:'Recarregar',recarregarTitle:'Recarrega o app para verificar se há uma versão mais recente',autoUpdTitle:'Verificar automaticamente se há uma versão mais recente',sim:'Sim',nao:'Não',statFolhas:'Folhas',statTamanho:'Tamanho final',statResolucao:'Resolução',
 artH2:'Como imprimir uma imagem ou PDF em tamanho de pôster',
 artP:'Esta ferramenta divide uma imagem ou um PDF (uma página ou todas de uma vez) em várias folhas comuns de impressora. Você imprime cada folha, recorta as margens ao longo das guias e cola as bordas para formar o pôster.',
 artLi1:'Carregue a imagem ou o PDF.',artLi2:'Escolha o papel e defina o tamanho final em centímetros ou polegadas, ou o número de folhas.',
@@ -430,6 +801,16 @@ paletaTitle:'Accent color',customTitle:'Custom',limpar:'Clear',hexAria:'Color co
 captureColor:'Pick a color from the screen',pickColor:'Choose a color',color:'Color',
 corVermelho:'Red',corLaranja:'Orange',corAmarelo:'Yellow',corVerde:'Green',corTurquesa:'Turquoise',corAzul:'Blue',corIndigo:'Indigo',corRoxo:'Purple',corRosa:'Pink',corCinza:'Gray',
 arquivo:'File',dropStrong:'Choose an image or PDF',dropSpan:'or drag it here',
+exemploBtn:'Try an example',exemploTitulo:'Sun and ridge',exemploMarca:'EXAMPLE',
+guiaBtn:'Guided setup',guiaTitulo:'Guided setup',guiaIntro:'Answer four quick questions and the panel is configured for you. Then just pick the image or PDF.',
+guiaQ1:'Which paper do you have at home?',guiaQ2:'How wide should the poster be?',guiaQ3:'Can the image be cropped at the edges?',guiaQ4:'Will you print in color?',
+guiaPequeno:'Small',guiaMedio:'Medium',guiaGrande:'Large',guiaCortar:'You can crop',guiaInteira:'Show everything',guiaColorido:'Color',guiaPB:'Black and white',guiaAplicar:'Apply',personalizar:'Customize',
+seloGratis:'Free',seloPrivado:'Private',seloOffline:'Offline',rodapeFeito:'made for printing at home',rodapeFonte:'open source (AGPLv3)',
+fechar:'Close',voltar:'Back',prosseguir:'Continue',
+caminhoTitulo:'How do you want to start?',caminhoIntro:'Choose where to go. You can change your mind later.',
+caminhoGuia:'Step by step',caminhoGuiaDesc:'Answer four questions and I set everything up.',
+caminhoPainel:'Full panel',caminhoPainelDesc:'I know what I want: I will tune each setting.',
+caminhoSalvar:'Remember my choice next time',pdfPronto:'PDF ready: {nome}',downloadIniciado:'The download has started.',
 noteDefault:'Everything is processed in your browser. You can also paste with Ctrl+V.',
 pdfPage:'PDF page',pdfOf:'of',pdfAll:'All pages',folhas:'Sheets',papel:'Paper',carta:'Letter',tabloid:'Tabloid (11×17 in)',papelCustom:'Custom',orientacao:'Orientation',retrato:'Portrait',paisagem:'Landscape',
 definirPor:'Define by',unitGroupAria:'Final size unit',unitCmAria:'Centimeters',unitInAria:'Inches',
@@ -440,15 +821,15 @@ ovHint:'Overlap repeats a strip between neighboring sheets to make gluing easier
 ajusteImagem:'Image fit',fitCover:'Fill (crops the edges)',fitContain:'Fit whole image (white space)',fitStretch:'Stretch',
 guidesLbl:'Print guides and numbering on the sheets',guiaEstilo:'Guide style',guiaTracejada:'Dashed',guiaPontilhada:'Dotted',mapaLbl:'Assembly map on the 1st page',pbLbl:'Print in black and white',
 guidesHint:'The preview always shows the divisions. Guides and map affect only the PDF; black and white also shows in the preview.',
-calibBtn:'Calibration page',calibMedidoLbl:'How long did the 100 mm line measure, in millimetres',calibMedidoPh:'measured value',calibAjudaLbl:'How calibration works',calibSalvarLbl:'Save the value for future prints',calibAjuda:'Print the calibration page at 100%, measure the reference line with a real ruler, and type here how long it measured, in millimetres. The site applies the compensation automatically to the generated PDF, so you print at 100% and the size comes out as chosen. The sheet stays paper-sized: the margin absorbs the difference, so the bigger the compensation, the less margin is left.',calibOk:'Perfect: your printer prints at actual size, no compensation needed.',calibEscala:'{pct}% compensation applied automatically to the generated PDF. Print at 100% (actual size) and the final size comes out as chosen.',calibHint:'Downloads a sheet with rulers so you can check, with a real ruler, whether your printer prints at 100% before printing the poster.',
+calibBtn:'Calibration page',calibMedidoLbl:'How long did the 100 mm line measure, in millimetres',calibMedidoPh:'Measured value',calibAjudaLbl:'How calibration works',calibSalvarLbl:'Save the value for future prints',calibAjuda:'Print the calibration page at 100%, measure the reference line with a real ruler, and type the measured value in the field next to it, in millimetres. The site applies the compensation automatically to the generated PDF, so you print at 100% and the size comes out as chosen. The sheet stays paper-sized: the margin absorbs the difference, so the bigger the compensation, the less margin is left.',calibOk:'Perfect: your printer prints at actual size, no compensation needed.',calibEscala:'{pct}% compensation applied automatically to the generated PDF. Print at 100% (actual size) and the final size comes out as chosen.',calibHint:'Downloads a sheet with rulers so you can check, with a real ruler, whether your printer prints at 100% before printing the poster.',
 calibGrp:'Printer calibration',calibTitle:'Calibration page',calibRef:'{mm} mm',calibFile:'calibration.pdf',
 calibHow:'Print this page at 100% (actual size), without “fit to page”. Measure the line below with a ruler: it is exactly {mm} mm ({inch} in). If it measures differently, adjust the scale in the print dialog. Example: if a 100 mm line measures 97 mm, print at 103% scale (100 ÷ 97 × 100).',
 enquadramento:'Framing',zoom:'Zoom',
-zoomHint:'Drag the preview to move the image and pinch with two fingers (or use the mouse wheel while this section is open) to zoom. To return to automatic framing, use "Center image".',
+zoomHint:'Drag the preview to move the image and pinch with two fingers (or use the mouse wheel) to zoom. To return to automatic framing, use "Center image".',
 go:'Generate PDF',generating:'Generating sheet {n} of {total}...',generatingPage:'Generating page {p} of {tp}, sheet {n} of {total}...',genError:'Could not generate the PDF. Please try again.',limparTitle:'Remove image and choose another',
 privText:'Everything is processed in your browser. Nothing is uploaded.',sourceLink:'Source code (AGPLv3)',
 reset:'Restore defaults',resetBtn:'Restore settings',resetTitle:'Restores the sheet and printing settings. The accent color does not change.',
-phText:'Your preview appears here, already split into sheets.',pvTitle:'Drag to move the image',centro:'Center image',girar:'Rotate 90°',girarEsq:'Rotate 90° left',girarDir:'Rotate 90° right',diminuir:'Decrease',aumentar:'Increase',novaVersao:'A new version is available.',atualizar:'Update',autoUpdLbl:'Automatic updates',recarregarLbl:'Check for updates',dlgUpdateH:'Check for updates?',dlgUpdateP:'The app will reload to fetch the newest version. If an image or PDF is loaded, the current work will be lost. Your settings stay saved.',recarregarBtn:'Reload',recarregarTitle:'Reloads the app to check for a newer version',autoUpdTitle:'Automatically check for a newer version',sim:'Yes',nao:'No',statFolhas:'Sheets',statTamanho:'Final size',statResolucao:'Resolution',
+phText:'Your preview appears here, already split into sheets.',pvTitle:'Drag to move the image',centro:'Center image',girar:'Rotate 90°',girarEsq:'Rotate 90° left',girarDir:'Rotate 90° right',travar:'Lock position',destravar:'Unlock position',diminuir:'Decrease',aumentar:'Increase',novaVersao:'A new version is available.',atualizar:'Update',autoUpdLbl:'Automatic updates',recarregarLbl:'Check for updates',dlgUpdateH:'Check for updates?',dlgUpdateP:'The app will reload to fetch the newest version. If an image or PDF is loaded, the current work will be lost. Your settings stay saved.',recarregarBtn:'Reload',recarregarTitle:'Reloads the app to check for a newer version',autoUpdTitle:'Automatically check for a newer version',sim:'Yes',nao:'No',statFolhas:'Sheets',statTamanho:'Final size',statResolucao:'Resolution',
 artH2:'How to print an image or PDF at poster size',
 artP:'This tool splits an image or a PDF (one page, or all of them at once) into several ordinary printer sheets. You print each sheet, trim the margins along the guides, and glue the edges together to form the poster.',
 artLi1:'Load the image or PDF.',artLi2:'Choose the paper and set the final size in inches or centimeters, or the number of sheets.',
@@ -493,8 +874,8 @@ const clampPaper=v=>Math.min(2000,Math.max(50,v));
 function renderPaper(){for(const [id,k] of [['paperW','w'],['paperH','h']])$(id).value=Math.round(paperMM[k]/unitF()*10)/10;}
 function syncPaper(id){const v=parseFloat($(id).value);if(isFinite(v)&&v>0)paperMM[id==='paperW'?'w':'h']=clampPaper(v*unitF());}
 function paperUI(){$('rowPaper').hidden=$('paper').value!=='custom';}
-function renderMarOv(){$('mar').value=unit==='in'?Math.round(marMM/25.4*100)/100:marMM;$('ov').value=unit==='in'?Math.round(ovMM/25.4*100)/100:ovMM;}
-function syncMarOv(id){const v=parseFloat($(id).value);if(isFinite(v)&&v>=0){const mm=unit==='in'?v*25.4:v;if(id==='mar')marMM=Math.min(30,mm);else ovMM=Math.min(40,mm);}}
+function renderMarOv(){$('mar').value=marMM;$('ov').value=ovMM;}
+function syncMarOv(id){const v=parseFloat($(id).value);if(isFinite(v)&&v>=0){if(id==='mar')marMM=Math.min(30,v);else ovMM=Math.min(40,v);}}
 let lastMsg=null, generando=null;
 function syncTema(){const r=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
   const dark=r.dataset.theme?r.dataset.theme==='dark':mq.matches;
@@ -503,9 +884,10 @@ function syncUnitUI(){
   $('ucm').setAttribute('aria-pressed',unit==='cm'); $('uin').setAttribute('aria-pressed',unit==='in');
   $('lwcm').textContent=t('width',{u:unitLbl()}); $('lhcm').textContent=t('height',{u:unitLbl()});
   $('lpaperW').textContent=t('width',{u:unitLbl()}); $('lpaperH').textContent=t('height',{u:unitLbl()});
-  $('lmar').textContent=t('margem',{u:unit==='in'?unitLbl():'mm'}); $('lov').textContent=t('sobreposicao',{u:unit==='in'?unitLbl():'mm'});
-  $('mar').max=unit==='in'?1.18:30; $('mar').step=unit==='in'?0.01:1;
-  $('ov').max=unit==='in'?1.57:40; $('ov').step=unit==='in'?0.01:1;
+  // Margem e sobreposição ficam sempre em mm: é o padrão das impressoras.
+  $('lmar').textContent=t('margem',{u:'mm'}); $('lov').textContent=t('sobreposicao',{u:'mm'});
+  $('mar').max=30; $('mar').step=1;
+  $('ov').max=40; $('ov').step=1;
   $('modoCm').textContent=t('modoCm',{u:unitLbl()});
   for(const id of ['wcm','hcm']){const e=$(id);e.min=unit==='in'?4:10;e.step=unit==='in'?0.1:1;}
   for(const id of ['paperW','paperH']){const e=$(id);e.min=unit==='in'?2:5;e.max=unit==='in'?78.7:200;e.step=0.1;}
@@ -530,6 +912,7 @@ function applyLang(l,save=true){
   const conta=$('conta'), ct=t('EyeDropper' in window?'captureColor':'pickColor');
   conta.title=ct; conta.setAttribute('aria-label',ct);
   document.querySelectorAll('#sws .sw').forEach(e=>{if(e.dataset.k){e.title=t(e.dataset.k);e.setAttribute('aria-label',t(e.dataset.k));}});
+  if(save&&(l==='en'?unit!=='in':unit!=='cm'))setUnit(l==='en'?'in':'cm',false); // trocar o idioma acompanha a unidade
   renderCus(); syncTema(); syncUnitUI();
   if(generando)$('go').textContent=t(generando.key||'generating',generando);
   if(img)preview();
@@ -625,15 +1008,24 @@ function preview(){
   const x=cv.getContext('2d');
   x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height);
   drawPoster(x,c,p,S); toGray(x,cv.width,cv.height);
-  x.strokeStyle='rgba(220,38,38,.85)'; guiaDash(x,2);
-  x.font='bold 16px system-ui'; x.fillStyle='rgba(220,38,38,.95)';
+  // Guias de corte como prova de impressão: linha fina tracejada e o número
+  // da folha em uma etiqueta de papel, legível sobre qualquer imagem.
   for(let j=0;j<c.rows;j++)for(let i=0;i<c.cols;i++){
-    x.strokeRect(i*c.sx*S,j*c.sy*S,c.pw*S,c.ph*S);
-    x.fillText(j*c.cols+i+1,i*c.sx*S+8,j*c.sy*S+22);
+    const px=i*c.sx*S, py=j*c.sy*S, n=j*c.cols+i+1, rot=String(n);
+    x.strokeStyle='rgba(194,65,12,.85)'; guiaDash(x,1.5);
+    x.strokeRect(px,py,c.pw*S,c.ph*S);
+    const bw=Math.max(24,rot.length*8+16), bh=21;
+    x.beginPath();
+    if(x.roundRect)x.roundRect(px+8,py+8,bw,bh,6);else x.rect(px+8,py+8,bw,bh);
+    x.fillStyle='rgba(255,253,248,.94)'; x.fill();
+    x.lineWidth=1.25; x.strokeStyle='rgba(194,65,12,.9)'; x.stroke();
+    x.fillStyle='#9a3412'; x.font='700 13px system-ui'; x.textAlign='center'; x.textBaseline='middle';
+    x.fillText(rot,px+8+bw/2,py+8+bh/2+.5);
+    x.textAlign='left'; x.textBaseline='alphabetic';
   }
   $('pv').hidden=false; $('ph').hidden=true;
   const ch=view.z!==1||Math.abs(view.x)>.01||Math.abs(view.y)>.01;
-  $('advt').textContent=t('advTitle'); $('centro').disabled=!ch; $('girar').disabled=busy; $('girarEsq').disabled=busy;
+  $('advt').textContent=t('advTitle'); $('centro').disabled=!ch||travado; $('girar').disabled=busy||travado; $('girarEsq').disabled=busy||travado; $('trava').disabled=busy; syncOri(); syncPaperMenu();
   const eff=Math.round(dimsEfetivas(img.naturalWidth||img.width,img.naturalHeight||img.height)[0]/(p.dw/25.4));
   // Corte do modo Preencher: fração da imagem fora da área do pôster.
   // Avisar quando é grande, para ninguém imprimir achando que coube tudo.
@@ -642,7 +1034,7 @@ function preview(){
   $('statFolhas').textContent=n+' ('+c.cols+'×'+c.rows+')';
   $('statTamanho').textContent=sizePair(c.W,c.H);
   $('statResolucao').textContent='~'+eff+' dpi';
-  $('statPapel').textContent=$('paper').selectedOptions[0].textContent;
+  $('statPapel').textContent=$('paper').selectedOptions[0].textContent.replace(/\s*\(.*\)$/,''); // "Tabloid", sem o parêntese: cabe na célula
   $('faixa').hidden=false; $('acoesInfo').hidden=false;
   msg(((c.req&&(Math.abs(c.req[0]-c.W)>5||Math.abs(c.req[1]-c.H)>5)?t('infoAdjusted',{size:sizePair(c.req[0],c.req[1])}).trim():'')
     +(lote!==null?t('infoBatch',{tp:pdf.numPages,total:lote}):'')).trim(),false);
@@ -655,7 +1047,8 @@ function preview(){
   $('aviso').hidden=!avisos.length;
 }
 function resetView(){view={z:1,x:0,y:0};}
-function setZoom(z){if(busy)return;view.z=Math.min(5,Math.max(.5,z));preview();schedRender();}
+function pvEntra(){const cv=$('pv');cv.classList.remove('entra');void cv.offsetWidth;cv.classList.add('entra');}
+function setZoom(z){if(busy||travado)return;view.z=Math.min(5,Math.max(.5,z));preview();schedRender();}
 // Grade inicial pelo formato da imagem: entre grades de 1 a 8 por lado e as
 // duas orientações, escolhe a que menos corta no Preencher, com uma pequena
 // penalidade por afastar do total de folhas atual. Só age enquanto a pessoa
@@ -697,12 +1090,14 @@ const MAXSIDE=16000, MAXPX=80e6; // limites seguros de canvas
 function msg(text,warn,key,params){lastMsg=key?{key,params,warn}:null;const av=$('aviso');if(av)av.hidden=true;for(const id of ['info','note']){const e=$(id);e.textContent=text;e.style.color=warn?'var(--warn)':'';}}
 function load(file){
   if(!file||busy)return;
+  dicaPendente=true; travado=false; syncTravaUI();
+  srcNome=file.name||'';
   if(file.type==='application/pdf'||/\.pdf$/i.test(file.name))return loadPdf(file);
   if(!file.type.startsWith('image/')){msg(t('unsupported'),true,'unsupported');return;}
   pdf=null; pdfAspects=null; capped=false; lastPdfPage=0; $('pdfbox').hidden=true; $('allpages').checked=false;
   revokeSrc();
   const im=new Image();
-  im.onload=()=>{revokeSrc();hcmManual=false;rot=0;resetView();autoH(im.naturalWidth,im.naturalHeight);gradeInteligente();img=downscaleIfHuge(im);$('go').disabled=false;preview();};
+  im.onload=()=>{revokeSrc();hcmManual=false;rot=0;resetView();autoH(im.naturalWidth,im.naturalHeight);gradeInteligente();img=downscaleIfHuge(im);$('go').disabled=false;preview();pvEntra();setTimeout(talvezCaminho,600);};
   im.onerror=()=>{revokeSrc();msg(t('imgError'),true,'imgError');};
   srcUrl=URL.createObjectURL(file); im.src=srcUrl;
 }
@@ -749,7 +1144,7 @@ async function renderPdf(){
   if(n!==lastPdfPage){lastPdfPage=n;hcmManual=false;autoH(v1.width,v1.height);}
   const r=await rasterPage(n,false,tk,(w,h)=>msg(t('rasterizing',{n,w,h}),false,'rasterizing',{n,w,h}));
   if(!r)return;
-  $('go').disabled=false; preview();
+  $('go').disabled=false; preview(); setTimeout(talvezCaminho,600);
 }
 function schedRender(){if(!pdf||busy)return;clearTimeout(rtimer);rtimer=setTimeout(renderPdf,500);}
 $('drop').onclick=()=>$('f').click();
@@ -759,12 +1154,184 @@ $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('on');};
 $('drop').ondragleave=()=>$('drop').classList.remove('on');
 $('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('on');load(e.dataTransfer.files[0]);};
 
+// Exemplo de um clique: um cartaz vetorial embutido no próprio HTML.
+// Nada para baixar e o offline continua valendo.
+function exemploSVG(){
+  const titulo=t('exemploTitulo'), marca=t('exemploMarca');
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="4800" height="3600" viewBox="0 0 1200 900">'
+    +'<rect width="1200" height="900" fill="#f2e9d8"/>'
+    +'<rect x="36" y="36" width="1128" height="828" fill="#faf5ea" stroke="#201c16" stroke-width="3"/>'
+    +'<circle cx="770" cy="300" r="150" fill="#e07a3f"/>'
+    +'<circle cx="770" cy="300" r="196" fill="none" stroke="#e07a3f" stroke-width="2" opacity=".45"/>'
+    +'<path d="M36 640 L200 430 L330 560 L480 400 L620 640 Z" fill="#d8c3a0"/>'
+    +'<path d="M300 640 L520 420 L700 640 Z" fill="#7fa39b"/>'
+    +'<path d="M560 640 L760 450 L980 640 Z" fill="#5d8f88"/>'
+    +'<path d="M36 700 L260 470 L470 700 Z" fill="#2f6f6a"/>'
+    +'<path d="M620 700 L860 500 L1080 700 Z" fill="#211d18"/>'
+    +'<rect x="36" y="700" width="1128" height="164" fill="#a7c0b7"/>'
+    +'<path d="M36 742 Q210 726 390 742 T730 742 T1104 742" fill="none" stroke="#faf5ea" stroke-width="3" opacity=".65"/>'
+    +'<path d="M36 790 Q230 776 430 790 T820 790 T1164 790" fill="none" stroke="#faf5ea" stroke-width="2.5" opacity=".45"/>'
+    +'<g fill="#211d18"><path d="M120 700 l16 -40 l16 40 z"/><path d="M150 700 l12 -30 l12 30 z"/><path d="M186 700 l14 -36 l14 36 z"/></g>'
+    +'<g fill="none" stroke="#211d18" stroke-width="3" stroke-linecap="round"><path d="M470 250 q12 -10 24 0 q12 -10 24 0"/><path d="M540 210 q10 -8 20 0 q10 -8 20 0"/></g>'
+    +'<circle cx="1090" cy="800" r="34" fill="#c2410c"/>'
+    +'<text x="1090" y="812" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-size="38" fill="#faf5ea">P</text>'
+    +'<text x="80" y="782" font-family="Georgia,\'Times New Roman\',serif" font-size="56" fill="#211d18">'+titulo+'</text>'
+    +'<text x="80" y="820" font-family="Georgia,\'Times New Roman\',serif" font-size="26" letter-spacing="9" fill="#2f2a24">'+marca+'</text>'
+    +'</svg>';
+}
+$('exemplo').onclick=()=>{
+  const svg=exemploSVG();
+  load(new File([svg],'exemplo.svg',{type:'image/svg+xml'}));
+};
+
+// Configuração guiada: assistente de uma pergunta por vez. As respostas caem
+// nos mesmos controles do painel, então tudo continua sincronizado e salvo.
+const guiaDlg=$('guiaDlg'), caminhoDlg=$('caminhoDlg');
+const guiaTotal=document.querySelectorAll('.guia-passo').length;
+let guiaPasso=0, caminhoMostrado=false, dicaPendente=true, gAlturaManual=false;
+function syncMenus(){
+  document.querySelectorAll('.guia-menu').forEach(menu=>{
+    const itens=[...menu.querySelectorAll('.menu-item')];
+    const sel=itens.find(it=>it.querySelector('input').checked)||itens[0];
+    const corpo=sel.querySelector('.menu-item-corpo'), svg=corpo.querySelector('svg');
+    menu.querySelector('.menu-txt').textContent=corpo.textContent.trim();
+    menu.querySelector('.menu-ico').innerHTML=svg?svg.outerHTML:'';
+    itens.forEach(it=>it.classList.toggle('sel',it===sel));
+    const box=menu.parentElement.querySelector('.custom');
+    if(box)box.hidden=sel.querySelector('input').value!=='custom';
+  });
+}
+function syncGuia(){
+  const radios=n=>[...document.querySelectorAll('input[name="'+n+'"]')];
+  const marca=(n,v)=>{const r=radios(n).find(x=>x.value===v);radios(n).forEach(x=>x.checked=!!r&&x===r);return !!r;};
+  if(!marca('gPaper',$('paper').value))marca('gPaper','210,297');
+  const presets=[60,90,120], larg=sizeMM.w/10, exato=presets.find(p=>Math.abs(p-larg)<.5);
+  marca('gTamanho',exato!==undefined?String(exato):'custom');
+  marca('gFit',$('fit').value); marca('gCor',$('pb').checked?'pb':'cor');
+  ['guiaPequeno','guiaMedio','guiaGrande'].forEach((k,i)=>{
+    $('gTam'+i).textContent=t(k)+' · '+(unit==='in'?'~'+Math.round(presets[i]*10/25.4)+' in':presets[i]+' cm');
+  });
+  const f=unitF();
+  $('gPapW').value=Math.round(paperMM.w/f*10)/10; $('gPapH').value=Math.round(paperMM.h/f*10)/10;
+  $('gTamW').value=Math.round(sizeMM.w/f*10)/10; $('gTamH').value=Math.round(sizeMM.h/f*10)/10;
+  const rg=$('gTamRange'), min=Math.round(100/f), max=Math.round(2000/f);
+  rg.min=min; rg.max=max; rg.step=unit==='in'?.5:1;
+  rg.value=Math.min(max,Math.max(min,parseFloat($('gTamW').value)||min));
+  $('gTamOut').textContent=rg.value+' '+unitLbl();
+  gAlturaManual=false;
+  $('gPapWL').textContent=t('width',{u:unitLbl()}); $('gPapHL').textContent=t('height',{u:unitLbl()});
+  $('gTamRL').textContent=t('width',{u:unitLbl()}); $('gTamWL').textContent=t('width',{u:unitLbl()}); $('gTamHL').textContent=t('height',{u:unitLbl()});
+  syncMenus();
+}
+// Menus compactos: uma opção na frente, a lista só quando abre.
+document.querySelectorAll('.guia-menu').forEach(menu=>{
+  const btn=menu.querySelector('.menu-btn'), lista=menu.querySelector('.menu-lista');
+  btn.onclick=()=>{
+    const abrir=lista.hidden;
+    document.querySelectorAll('.guia-menu .menu-lista').forEach(l=>{if(l!==lista)l.hidden=true;});
+    document.querySelectorAll('.guia-menu .menu-btn').forEach(b=>{if(b!==btn)b.setAttribute('aria-expanded','false');});
+    lista.hidden=!abrir; btn.setAttribute('aria-expanded',abrir);
+  };
+  menu.querySelectorAll('.menu-item input').forEach(inp=>inp.addEventListener('change',()=>{
+    lista.hidden=true; btn.setAttribute('aria-expanded','false'); syncMenus();
+  }));
+});
+document.addEventListener('click',e=>{
+  if(e.target.closest('.guia-menu'))return;
+  document.querySelectorAll('.guia-menu .menu-lista').forEach(l=>{l.hidden=true;});
+  document.querySelectorAll('.guia-menu .menu-btn').forEach(b=>b.setAttribute('aria-expanded','false'));
+});
+function sincAltura(){
+  if(gAlturaManual||!asp)return;
+  const w=parseFloat($('gTamW').value);
+  if(!isFinite(w)||w<=0)return;
+  const [aw,ah]=dimsEfetivas(asp[0],asp[1]);
+  $('gTamH').value=Math.round(w*ah/aw*10)/10;
+}
+$('gTamRange').addEventListener('input',()=>{
+  $('gTamW').value=$('gTamRange').value;
+  $('gTamOut').textContent=$('gTamRange').value+' '+unitLbl();
+  sincAltura();
+});
+$('gTamW').addEventListener('input',()=>{
+  const rg=$('gTamRange'), v=parseFloat($('gTamW').value)||+rg.min;
+  rg.value=Math.min(+rg.max,Math.max(+rg.min,v));
+  $('gTamOut').textContent=rg.value+' '+unitLbl();
+  sincAltura();
+});
+$('gTamH').addEventListener('input',()=>{gAlturaManual=true;});
+function mostraPasso(n){
+  guiaPasso=Math.max(0,Math.min(guiaTotal-1,n));
+  document.querySelectorAll('.guia-passo').forEach((e,i)=>e.hidden=i!==guiaPasso);
+  document.querySelectorAll('#guiaPontos span').forEach((e,i)=>e.classList.toggle('on',i===guiaPasso));
+  $('guiaConta').textContent=(guiaPasso+1)+' / '+guiaTotal;
+  $('guiaVoltar').disabled=guiaPasso===0;
+  $('guiaSim').textContent=t(guiaPasso===guiaTotal-1?'guiaAplicar':'prosseguir');
+}
+function abrirGuia(){if(busy)return;syncGuia();mostraPasso(0);guiaDlg.showModal();}
+$('guia').onclick=abrirGuia;
+$('guiaFechar').onclick=()=>guiaDlg.close();
+$('guiaVoltar').onclick=()=>mostraPasso(guiaPasso-1);
+$('guiaSim').onclick=()=>{
+  if(guiaPasso<guiaTotal-1){mostraPasso(guiaPasso+1);return;}
+  const v=n=>document.querySelector('input[name="'+n+'"]:checked').value;
+  const solta=(id,val)=>{const e=$(id);e.value=val;e.dispatchEvent(new Event('input',{bubbles:true}));};
+  const num=(id,def)=>{const x=parseFloat($(id).value);return isFinite(x)&&x>0?x:def;};
+  const f=unitF();
+  if(v('gPaper')==='custom'){
+    paperMM={w:clampPaper(num('gPapW',21)*f),h:clampPaper(num('gPapH',29.7)*f)};
+    $('paper').value='custom'; renderPaper();
+  }
+  solta('paper',$('paper').value);
+  solta('modo','cm');
+  const tam=v('gTamanho');
+  if(tam==='custom'){
+    hcmManual=true;
+    sizeMM={w:Math.max(100,num('gTamW',90)*f),h:Math.max(100,num('gTamH',67.5)*f)};
+    renderSize(); solta('hcm',$('hcm').value);
+  }else{
+    hcmManual=false; sizeMM.w=+tam*10; renderSize(); solta('wcm',$('wcm').value);
+  }
+  solta('fit',v('gFit'));
+  const pb=$('pb'); pb.checked=v('gCor')==='pb'; pb.dispatchEvent(new Event('input',{bubbles:true}));
+  guiaDlg.close();
+};
+guiaDlg.addEventListener('click',e=>{if(e.target===guiaDlg)guiaDlg.close();});
+
+// Tutorial de primeiro uso: dois caminhos, com a opção de lembrar a escolha.
+function talvezCaminho(){
+  if(caminhoMostrado||!dicaPendente)return;
+  let salvo=null; try{salvo=localStorage.getItem('poster-caminho');}catch(e){}
+  if(salvo)return;
+  caminhoMostrado=true; dicaPendente=false;
+  caminhoDlg.showModal();
+}
+function guardarCaminho(v){if(!$('caminhoSalvar').checked)return;try{localStorage.setItem('poster-caminho',v||'fechar');}catch(e){}}
+$('caminhoGuia').onclick=()=>{guardarCaminho('guia');caminhoDlg.close();abrirGuia();};
+$('caminhoPainel').onclick=()=>{guardarCaminho('painel');caminhoDlg.close();};
+$('caminhoFechar').onclick=()=>{guardarCaminho('fechar');caminhoDlg.close();};
+caminhoDlg.addEventListener('cancel',()=>guardarCaminho('fechar')); // Esc também respeita a caixinha
+caminhoDlg.addEventListener('click',e=>{if(e.target===caminhoDlg){guardarCaminho('fechar');caminhoDlg.close();}});
+
 $('pg').addEventListener('input',schedRender);
 $('allpages').addEventListener('change',async()=>{
   if($('allpages').checked)await ensureAspects(); // total exato do lote na linha de informação
   preview();
 });
 
+// Nome do PDF gerado a partir do arquivo de origem (sem caracteres inválidos
+// em nomes de arquivo), para não baixar sempre "poster.pdf".
+function nomeSaida(){
+  const base=(srcNome||'').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim().slice(0,60);
+  return (base||'poster')+'-poster.pdf';
+}
+// Confirmação do download: pequena faixa que some sozinha.
+let toastTimer=0;
+function toast(tit,sub){
+  $('toastTit').textContent=tit; $('toastSub').textContent=sub||'';
+  const el=$('toast'); el.hidden=false; el.classList.remove('mostra'); void el.offsetWidth; el.classList.add('mostra');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>{el.hidden=true;},6000);
+}
 // Gerador mínimo de PDF (uma imagem JPEG por página), sem bibliotecas
 function buildPDF(pages,c,g,escala){
   // A compensação escala só a área do pôster, centrada na folha: a página
@@ -915,9 +1482,10 @@ async function calibPage(c){
   return {jpg:new Uint8Array(await blob.arrayBuffer()),iw:cw,ih:ch,label:'',nog:true};
 }
 $('calib').onclick=async()=>{
+  $('calibRow').classList.add('aberto'); // revela o campo medido com animação
   const c=cfg(), page=await calibPage(c);
   const url=URL.createObjectURL(buildPDF([page],{...c,m:0,pw:c.w,ph:c.h},false,1));
-  const a=document.createElement('a'); a.href=url; a.download=t('calibFile'); a.click();
+  const a=document.createElement('a'); a.href=url; a.download=t('calibFile'); a.click(); toast(t('pdfPronto',{nome:a.download}),t('downloadIniciado'));
   setTimeout(()=>URL.revokeObjectURL(url),5000);
 };
 // Folhas de um pôster (mapa opcional + folhas) a partir da imagem atual em img.
@@ -977,7 +1545,7 @@ $('go').onclick=async()=>{
       }));
     }
     const url=URL.createObjectURL(buildPDF(pages,c,g));
-    const a=document.createElement('a'); a.href=url; a.download='poster.pdf'; a.click();
+    const a=document.createElement('a'); a.href=url; a.download=nomeSaida(); a.click(); toast(t('pdfPronto',{nome:a.download}),t('downloadIniciado'));
     setTimeout(()=>URL.revokeObjectURL(url),5000);
   }catch(e){ falhou=true; }
   img=salvo.img; asp=salvo.asp; capped=salvo.capped; sizeMM.h=salvo.h; view=salvo.view;
@@ -1032,18 +1600,67 @@ IDS.filter(i=>i!=='cor').forEach(id=>$(id).addEventListener('input',()=>{
   if(id==='modo'){hcmManual=false;if(asp){const [rw,rh]=dimsEfetivas(asp[0],asp[1]);autoH(rw,rh);}}
   modoUI();paperUI();preview();if(RASTER_IDS.has(id))schedRender();saveCfg();
 }));
+// Orientação como ícones: os botões mandam no select escondido, que continua
+// guardando a configuração e alimentando a grade inteligente.
+function syncOri(){const v=$('ori').value;$('oriP').setAttribute('aria-pressed',String(v==='p'));$('oriL').setAttribute('aria-pressed',String(v==='l'));}
+$('oriP').onclick=()=>{$('ori').value='p';$('ori').dispatchEvent(new Event('input',{bubbles:true}));syncOri();};
+$('oriL').onclick=()=>{$('ori').value='l';$('ori').dispatchEvent(new Event('input',{bubbles:true}));syncOri();};
+// Papel: o select nativo continua guardando o valor; por cima, um botão com o
+// texto rolando quando não cabe e uma lista com os nomes completos.
+let paperSig='';
+function syncPaperMenu(){
+  const sel=$('paper'), view=$('paperView'), txt=$('paperTxt'), rotulo=(sel.selectedOptions[0]||{}).textContent||'';
+  const sig=sel.value+'|'+rotulo+'|'+view.clientWidth;
+  if(sig===paperSig)return;
+  paperSig=sig;
+  const lista=$('paperList'); lista.textContent='';
+  [...sel.options].forEach(op=>{
+    const lab=document.createElement('label'); lab.className='menu-item'+(op.value===sel.value?' sel':'');
+    const inp=document.createElement('input'); inp.type='radio'; inp.name='paperVis'; inp.value=op.value; inp.checked=op.value===sel.value;
+    const corpo=document.createElement('span'); corpo.className='menu-item-corpo';
+    corpo.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14.5 2.5V7H19"/></svg>';
+    corpo.append(document.createTextNode(op.textContent));
+    lab.append(inp,corpo); lista.append(lab);
+    inp.addEventListener('change',()=>{
+      sel.value=op.value;
+      sel.dispatchEvent(new Event('input',{bubbles:true}));
+      lista.hidden=true; $('paperBtn').setAttribute('aria-expanded','false');
+    });
+  });
+  txt.textContent=rotulo;
+  $('paperBtn').setAttribute('aria-label',t('papel')+': '+rotulo);
+  view.classList.remove('rola');
+  const over=Math.ceil(txt.getBoundingClientRect().width-view.clientWidth);
+  if(over>2){view.style.setProperty('--rola',(-over-2)+'px');view.style.setProperty('--dur',Math.max(4,over/25+3)+'s');view.classList.add('rola');}
+}
+$('paperBtn').onclick=()=>{
+  const lista=$('paperList'), abrir=lista.hidden;
+  lista.hidden=!abrir; $('paperBtn').setAttribute('aria-expanded',String(abrir));
+};
+document.addEventListener('click',e=>{
+  if(e.target.closest('#paperMenu'))return;
+  $('paperList').hidden=true; $('paperBtn').setAttribute('aria-expanded','false');
+});
 $('hcm').addEventListener('input',()=>{hcmManual=true;}); // altura digitada à mão não é mais sobrescrita pela largura
 $('wcm').addEventListener('input',()=>{if(asp){const [rw,rh]=dimsEfetivas(asp[0],asp[1]);autoH(rw,rh);}preview();});
 $('cor').addEventListener('input',()=>{applyCor();saveCfg();});
-$('centro').onclick=()=>{if(busy)return;resetView();preview();schedRender();};
-function girarPara(passo){if(busy||!img)return;
+$('centro').onclick=()=>{if(busy||travado)return;resetView();preview();pvEntra();schedRender();};
+function girarPara(passo){if(busy||travado||!img)return;
   const bruta=asp?(rotImpar()?[asp[1],asp[0]]:asp):null; // asp guarda a proporção efetiva da rotação atual
   rot=(rot+passo+4)%4;resetView();
   // altura automática acompanha a nova proporção; altura manual fica como a pessoa deixou
   if(bruta){autoH(bruta[0],bruta[1]);gradeInteligente();}
-  preview();schedRender();}
+  preview();pvEntra();schedRender();}
 $('girar').onclick=()=>girarPara(1);
 $('girarEsq').onclick=()=>girarPara(-1);
+// Cadeado: congela o enquadramento (arrastar, pinça, roda e botões).
+function syncTravaUI(){
+  const b=$('trava'); b.setAttribute('aria-pressed',String(travado));
+  b.dataset.i18nTitle=travado?'destravar':'travar'; b.dataset.i18nAria=b.dataset.i18nTitle;
+  b.title=t(b.dataset.i18nTitle); b.setAttribute('aria-label',b.title);
+  $('pv').classList.toggle('travado',travado);
+}
+$('trava').onclick=()=>{if(busy)return;travado=!travado;syncTravaUI();preview();};
 function restaurarPadroes(){ // volta só os parâmetros; a imagem carregada continua
   const {cor,...padrao}=DEF; // a cor de destaque não é um parâmetro do pôster: continua como está
   hcmManual=false; gradeManual=false; if(lang==='en')padrao.paper='215.9,279.4'; setVals(padrao); sizeMM={w:600,h:600}; paperMM={w:210,h:297}; marMM=5; ovMM=0; renderSize(); renderPaper(); renderMarOv();
@@ -1054,8 +1671,8 @@ $('reset').onclick=()=>{if(dlgReset.showModal)dlgReset.showModal();else restaura
 $('resetNao').onclick=()=>dlgReset.close();
 $('resetSim').onclick=()=>{dlgReset.close();restaurarPadroes();};
 dlgReset.addEventListener('click',e=>{if(e.target===dlgReset)dlgReset.close();});
-let drag=null; const dedos=new Map(); let pinca=0;
-$('pv').addEventListener('pointerdown',e=>{if(!img)return;dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});try{$('pv').setPointerCapture(e.pointerId);}catch(_){}
+let drag=null, travado=false; const dedos=new Map(); let pinca=0;
+$('pv').addEventListener('pointerdown',e=>{if(!img||travado)return;dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});try{$('pv').setPointerCapture(e.pointerId);}catch(_){}
   if(dedos.size===2){const [a,b]=[...dedos.values()];pinca=Math.hypot(a.x-b.x,a.y-b.y);drag=null;}
   else drag={x:e.clientX,y:e.clientY};});
 $('pv').addEventListener('pointermove',e=>{
@@ -1070,7 +1687,15 @@ const soltaDedo=e=>{dedos.delete(e.pointerId);if(dedos.size<2)pinca=0;
   if(dedos.size===1){const [a]=[...dedos.values()];drag={x:a.x,y:a.y};}else{drag=null;schedRender();}};
 $('pv').addEventListener('pointerup',soltaDedo);
 $('pv').addEventListener('pointercancel',soltaDedo);
-$('pv').addEventListener('wheel',e=>{e.preventDefault();setZoom(view.z*(e.deltaY<0?1.08:1/1.08));},{passive:false});
+// Zoom pela roda em toda a área da prévia (não só no canvas): no canvas só, a
+// roda sobre a mesa ao redor rolava (ou dava zoom na) página inteira. No limite
+// do zoom, solta a roda para a página poder rolar de novo.
+document.querySelector('.table').addEventListener('wheel',e=>{
+  if(travado)return;
+  const z=Math.min(5,Math.max(.5,view.z*(e.deltaY<0?1.08:1/1.08)));
+  if(z===view.z)return;
+  e.preventDefault(); setZoom(z);
+},{passive:false});
 addEventListener('paste',e=>{ // Ctrl+V com imagem ou PDF copiado
   const f=[...(e.clipboardData?e.clipboardData.files:[])].find(f=>f.type.startsWith('image/')||f.type==='application/pdf');
   if(f){e.preventDefault();load(f);}
@@ -1116,7 +1741,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.tools')&&!e.target.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tools').classList.contains('open')){cfgPainel(false);$('engrenagem').focus();}});
 
 function removerImagem(){ // remove a imagem e volta à tela inicial
-  revokeSrc(); rot=0; img=null; pdf=null; pdfAspects=null; capped=false; asp=null; hcmManual=false; lastPdfPage=0; rtoken++; clearTimeout(rtimer);
+  revokeSrc(); rot=0; img=null; pdf=null; pdfAspects=null; capped=false; asp=null; srcNome=''; hcmManual=false; travado=false; lastPdfPage=0; rtoken++; clearTimeout(rtimer);
   resetView(); $('f').value=''; $('pv').hidden=true; $('ph').hidden=false; $('pdfbox').hidden=true; $('allpages').checked=false;
   $('go').disabled=true; $('centro').disabled=true; $('girar').disabled=true; $('girarEsq').disabled=true; $('faixa').hidden=true; $('acoesInfo').hidden=true; $('advt').textContent=t('advTitle'); $('info').textContent=''; lastMsg=null;
   $('note').textContent=t('noteDefault'); $('note').style.color='';
@@ -1147,7 +1772,7 @@ $('ok').onclick=()=>$('inst').close();
 $('inst').addEventListener('click',e=>{if(e.target===$('inst'))$('inst').close();});
 const DEF={}; IDS.forEach(i=>{const e=$(i);DEF[i]=e.type==='checkbox'?e.checked:e.value;});
 // cor salva por versões antigas vira personalizada; a cor padrão não
-loadCfg(); if(/^#[0-9a-f]{6}$/i.test($('cor').value)&&$('cor').value.toLowerCase()!==DEF.cor.toLowerCase())addCustom($('cor').value); renderCus(); applyCor(); modoUI(); paperUI();
+loadCfg(); if(/^#[0-9a-f]{6}$/i.test($('cor').value)&&$('cor').value.toLowerCase()!==DEF.cor.toLowerCase())addCustom($('cor').value); renderCus(); applyCor(); modoUI(); paperUI(); syncOri();
 $('idioma').onclick=()=>applyLang(lang==='pt'?'en':'pt');
 $('ucm').onclick=()=>setUnit('cm'); $('uin').onclick=()=>setUnit('in');
 applyLang(lang,false);
@@ -1183,7 +1808,7 @@ $('calibSalvar').addEventListener('change',()=>{
     else localStorage.removeItem('calibMedido');
   }catch(e){}
 });
-try{const cm=localStorage.getItem('calibMedido');if(cm){$('calibSalvar').checked=true;$('calibMedido').value=cm;$('calibMedido').dispatchEvent(new Event('input'));}}catch(e){}
+try{const cm=localStorage.getItem('calibMedido');if(cm){$('calibRow').classList.add('aberto');$('calibSalvar').checked=true;$('calibMedido').value=cm;$('calibMedido').dispatchEvent(new Event('input'));}}catch(e){}
 // Balão de ajuda: no PC aparece ao passar o mouse; no celular, ao tocar,
 // fica tempo suficiente para ler e some sozinho ou ao tocar fora.
 const balao=$('calibBalao'); let balaoTimer=null;

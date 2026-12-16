@@ -11,7 +11,7 @@ Roda 100% no navegador: os arquivos não saem do computador. Instalável (PWA), 
 
 ![Versão em inglês, com polegadas](docs/screenshots/english.png)
 
-![Página de calibração, com réguas e linha de referência de 100 mm](docs/screenshots/calibracao.png)
+![Tela inicial, com a área de seleção de imagem ou PDF](docs/screenshots/inicial.png)
 
 ## O que faz
 
@@ -25,14 +25,16 @@ da primeira visita.
 
 ## Recursos
 - Imagem ou PDF por seletor de arquivo, arrastar e soltar ou colar (Ctrl+V). Em PDF com várias páginas, dá para gerar uma página só ou **todas de uma vez**, em um único arquivo, com cada folha identificada pela página de origem.
-- Papel A4, A3, A5, Carta, Tabloid (11×17 pol) ou **personalizado**, em retrato ou paisagem.
+- **Exemplo embutido**: um cartaz de demonstração em um clique, sem precisar de arquivo (funciona offline).
+- **Configuração guiada**: ao carregar o arquivo, um tutorial oferece dois caminhos (passo a passo ou painel completo), com a opção de lembrar a escolha. O passo a passo pergunta papel, largura do pôster (com slider e altura opcional), recorte e cor, uma pergunta por vez, e aplica tudo no painel.
+- Papel A4, A3, A5, Carta, Tabloid (11×17 pol) ou **personalizado**, em retrato ou paisagem (orientação em botões com ícone).
 - Tamanho definido pelo número de folhas ou pelo tamanho final, em **centímetros ou polegadas** (o valor exato é guardado em milímetros; alternar a unidade não arredonda o tamanho).
-- Margem e sobreposição para colagem acompanhando a unidade escolhida, resolução de 72 a 300 dpi, ajuste preencher/caber/esticar com **faixa de aviso quando o Preencher corta uma parte grande da imagem ou a resolução está baixa**, enquadramento arrastando a prévia ou com pinça de dois dedos para dar zoom, botão **Girar 90°** e **grade inicial inteligente** pelo formato da imagem (sem desfazer escolha manual).
+- Margem e sobreposição para colagem sempre em milímetros (padrão das impressoras), resolução de 72 a 300 dpi, ajuste preencher/caber/esticar com **faixa de aviso quando o Preencher corta uma parte grande da imagem ou a resolução está baixa**, enquadramento arrastando a prévia ou com pinça de dois dedos para dar zoom (a roda do mouse também dá zoom), botão **Girar 90°**, **grade inicial inteligente** pelo formato da imagem (sem desfazer escolha manual) e **cadeado** para travar o enquadramento.
 - Guias de corte **tracejadas ou pontilhadas** e numeração nas folhas, **mapa de montagem** na primeira página de cada pôster e opção de imprimir em **preto e branco**.
-- **Página de calibração** no tamanho e na unidade do papel escolhido, com réguas e linha de referência (100 mm ou 4 pol), e **compensação automática**: informe quanto a linha mediu de verdade e o PDF gerado já sai corrigido, para imprimir em 100% e o tamanho final ser o escolhido. Dá para salvar o valor para as próximas impressões.
-- Português e inglês (abre no idioma do navegador; em inglês, os padrões já vêm em polegadas e papel Carta), tema claro/escuro e cor de destaque personalizável.
-- Seção de calibração sempre visível no painel, botões de girar para os dois lados e centralizar no canto da prévia, restaurar configurações (com confirmação), verificar atualizações no aplicativo instalado e campos numéricos com botões de aumentar/diminuir no celular e no computador.
-- Blocos de informação sempre visíveis sob a prévia (folhas, papel, tamanho final e resolução), em 2×2 no celular.
+- **Página de calibração** no tamanho e na unidade do papel escolhido, com réguas e linha de referência (100 mm ou 4 pol), e **compensação automática**: o campo do valor medido aparece ao clicar no botão; informe quanto a linha mediu de verdade e o PDF gerado já sai corrigido, para imprimir em 100% e o tamanho final ser o escolhido. Dá para salvar o valor para as próximas impressões.
+- Português e inglês (abre no idioma do navegador; em inglês, os padrões já vêm em polegadas e papel Carta; trocar o idioma pelo botão acompanha a unidade), tema claro/escuro e cor de destaque personalizável.
+- Seção de calibração sempre visível no painel, botões de girar para os dois lados, centralizar e travar o enquadramento no canto da prévia, restaurar configurações (com confirmação), verificar atualizações no aplicativo instalado e campos numéricos com botões de aumentar/diminuir no celular e no computador.
+- Blocos de informação sempre visíveis sob a prévia (folhas, papel, tamanho final e resolução), em 2×2 no celular. No celular, a prévia vem antes do painel depois de carregar o arquivo.
 - Instalável como aplicativo e offline de verdade: o leitor de PDF já vem no pacote inicial, então até o primeiro PDF abre sem internet.
 
 ## Como funciona a calibração
@@ -40,14 +42,10 @@ da primeira visita.
 Muitas impressoras encolhem o "tamanho real" em um ou dois por cento, e um pôster montado com várias folhas acumula esse erro. A calibração corrige isso:
 
 1. Na seção **Calibração da impressora** do painel, baixe a **página de calibração** — ela sai no tamanho e na unidade do papel selecionado — e imprima em 100% (tamanho real, sem "ajustar à página").
-2. Meça a linha de referência com uma régua de verdade e digite o valor no campo **valor medido**, ao lado do botão. Só inserir o valor já aplica; marcar "salvar" guarda o valor para as próximas impressões.
+2. Meça a linha de referência com uma régua de verdade e digite o valor no campo **valor medido** (ele aparece ao lado do botão depois do download). Só inserir o valor já aplica; marcar "salvar" guarda o valor para as próximas impressões. O botão **?** ao lado do título do grupo explica a conta.
 3. A compensação entra automaticamente no PDF do pôster: se a linha de 100 mm mediu 97 mm, cada folha é gerada com a área do pôster ampliada em 103,1%, centrada na folha. A página continua do tamanho do papel — é a margem que absorve a diferença, então quanto maior a compensação, menor a margem que sobra. A impressora encolhe de volta e o tamanho final sai o escolhido, imprimindo em 100% normalmente.
 
 A página de calibração em si nunca recebe a compensação: ela é a régua de referência, e ampliá-la anularia a medição. Em papéis pequenos demais para a linha de 100 mm (ou 4 pol), a referência cai para 50/25 mm (ou 2/1 pol) e o cálculo usa a referência real daquele papel.
-
-## Em breve
-
-- **Configuração guiada**: um questionário simples para quem está chegando agora — que folha você tem em casa, qual o tamanho do pôster, se a imagem pode ser cortada nas bordas, colorido ou preto e branco — e a ferramenta monta as configurações a partir das respostas. O painel completo continua disponível para quem já sabe o que quer.
 
 ## Arquivos
 - `index.html`: o aplicativo (e o texto de apoio para buscadores)
